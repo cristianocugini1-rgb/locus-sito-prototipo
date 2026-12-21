@@ -50,7 +50,8 @@ html.menu-open, body.menu-open { overflow: hidden; overscroll-behavior: none; }
   -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation;
 }
 .logo img { display: block; height: 100%; width: auto; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
-#menu { display: flex; gap: 26px; }
+/* dal 21/12/2026 le voci sono 11: su una riga sola, più strette; sotto i 1360 px si passa al menu a tendina */
+#menu { display: flex; gap: clamp(14px, 1.3vw, 26px); white-space: nowrap; }
 #menu a {
   text-decoration: none; font-size: 12px; letter-spacing: .2em; text-transform: uppercase;
   opacity: .65; position: relative; padding: 6px 0; transition: opacity .4s;
@@ -78,7 +79,7 @@ html.menu-open, body.menu-open { overflow: hidden; overscroll-behavior: none; }
 .menu-open #burger span:first-child { transform: translateY(4px) rotate(45deg); }
 .menu-open #burger span:last-child { transform: translateY(-4px) rotate(-45deg); }
 
-@media (max-width: 860px) {
+@media (max-width: 1360px) {
   #burger { display: block; }
   #menu {
     position: fixed; inset: 0; z-index: -1; flex-direction: column; justify-content: center; align-items: flex-start;
@@ -442,6 +443,15 @@ figcaption { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1
 .join-why .fee { display: flex; flex-direction: column; gap: 4px; padding: 28px 24px; margin-top: 24px; border: 1px solid var(--lime); }
 .join-why .fee span { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; opacity: .7; }
 .join-why .fee b { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 30px; color: var(--lime); font-style: normal; opacity: 1; }
+.caffe { display: grid; justify-items: start; gap: 30px; margin-top: 90px; padding-top: 60px; border-top: 1px solid rgba(245, 228, 203, .2); }
+.caffe[hidden] { display: none; }
+.caffe p { margin: 0; opacity: .82; max-width: 52ch; }
+.caffe .caffe-pre { opacity: 1; max-width: none; margin: 0 0 18px; }
+.caffe h3 { font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 5.4vw, 84px); line-height: 1; margin: 0 0 18px; }
+.caffe-cifre { display: flex; flex-wrap: wrap; gap: 12px; }
+.caffe-cifre a { min-width: 66px; padding: 14px 16px; text-align: center; border: 1px solid #fff; color: #fff; text-decoration: none; font-family: 'Anton', sans-serif; font-size: 22px; transition: background .3s, color .3s; }
+.caffe-cifre a:hover, .caffe-cifre a:focus-visible { background: #fff; color: var(--nero); }
+.caffe .caffe-nota { font-size: 13px; opacity: .6; }
 .join-form { display: grid; gap: 18px; padding: clamp(24px, 3vw, 44px); border: 1px solid rgba(245, 228, 203, .16); background: rgba(20, 4, 4, .6); backdrop-filter: blur(10px); }
 .join-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .join-form label { display: grid; gap: 6px; position: relative; }
@@ -469,6 +479,44 @@ figcaption { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1
 .send i::after { content: ''; position: absolute; right: 0; top: -4px; width: 8px; height: 8px; border-top: 1px solid; border-right: 1px solid; transform: rotate(45deg); }
 .send:hover i { width: 38px; }
 .form-msg { margin: 0; min-height: 1.4em; font-family: 'EB Garamond', serif; font-style: italic; font-size: 18px; color: var(--lime); }
+
+/* ================================================================== */
+/* scrivici (nei contatti)                                             */
+/* ================================================================== */
+.scrivici { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(30px, 6vw, 100px); margin-top: 90px; padding-top: 60px; border-top: 1px solid rgba(245, 228, 203, .2); align-items: start; }
+.scrivici-testo h3 { font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 4.6vw, 72px); line-height: 1; margin: 18px 0 22px; }
+.scrivici-testo p:not(.kicker) { margin: 0; max-width: 46ch; opacity: .82; line-height: 1.6; }
+.scrivici-form textarea { font: inherit; font-size: 17px; color: var(--crema); background: transparent; border: 1px solid rgba(245, 228, 203, .3); padding: 12px; resize: vertical; min-height: 130px; outline: none; transition: border-color .4s; }
+.scrivici-form textarea:focus { border-color: var(--lime); }
+.join-form.tried textarea:invalid { border-color: var(--rosso-vivo); }
+.scrivici-form label:has(textarea)::after { display: none; }
+.tipi { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.tipi legend { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; opacity: .65; margin-bottom: 10px; padding: 0; }
+.tipi label { display: inline-flex; }
+.tipi label::after { display: none; }
+.tipi input { position: absolute; opacity: 0; pointer-events: none; }
+.tipi label > span { font-size: 14px !important; letter-spacing: 0 !important; text-transform: none !important; opacity: 1 !important; padding: 9px 16px; border: 1px solid rgba(245, 228, 203, .35); border-radius: 30px; cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+.tipi input:checked + span { background: var(--lime); border-color: var(--lime); color: var(--nero); }
+.tipi input:focus-visible + span { outline: 2px solid var(--lime); outline-offset: 2px; }
+@media (max-width: 900px) { .scrivici { grid-template-columns: 1fr; } }
+
+/* ================================================================== */
+/* anteprima del manifesto                                             */
+/* ================================================================== */
+.manif-lista { list-style: none; padding: 0; margin: 60px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: clamp(30px, 6vw, 100px); border-top: 1px solid rgba(245, 228, 203, .2); }
+.manif-lista li { display: flex; align-items: baseline; gap: 18px; padding: 20px 0; border-bottom: 1px solid rgba(245, 228, 203, .2); font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: clamp(22px, 2.2vw, 34px); line-height: 1.05; }
+.manif-lista b { font-family: 'EB Garamond', serif; font-style: italic; font-weight: 400; text-transform: none; font-size: 20px; opacity: .55; min-width: 34px; }
+.manif-vai { margin-top: 44px; }
+@media (max-width: 760px) { .manif-lista { grid-template-columns: 1fr; } }
+
+/* ================================================================== */
+/* newsletter                                                          */
+/* ================================================================== */
+.nl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 100px); margin-top: 60px; align-items: start; }
+.nl-testo .lead { margin: 0 0 22px; }
+.nl-testo p:not(.lead) { margin: 0; max-width: 52ch; opacity: .82; line-height: 1.6; }
+.horizon .vai-nl { display: inline-block; margin-top: 10px; color: inherit; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; text-underline-offset: 4px; }
+@media (max-width: 900px) { .nl-grid { grid-template-columns: 1fr; } }
 
 /* ================================================================== */
 /* instagram                                                           */
@@ -509,6 +557,7 @@ figcaption { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1
   .rail .card { min-width: 0; }
   .grain { opacity: .035; }
   .join-grid { grid-template-columns: 1fr; }
+  .caffe-cifre a { flex: 1 0 64px; }
   .sh-dates li { grid-template-columns: 1fr; }
   .sh-dates time { grid-row: auto; }
 }

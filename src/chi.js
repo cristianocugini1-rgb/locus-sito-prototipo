@@ -213,6 +213,7 @@ function usa(attr) {
 }
 
 let fondo = null, grani = null;
+const conGrani = new URLSearchParams(location.search).get('grani') === 'si';
 if (gl) {
   // l'alone: un rettangolo che copre lo schermo
   const pf = programma(
@@ -276,6 +277,7 @@ function disegnaFondo() {
   usa(fondo.attr);
   gl.drawArrays(gl.TRIANGLES, 0, 6);
   gl.disableVertexAttribArray(fondo.attr[0].loc);
+  if (!conGrani) return; // dal 21/12/2026 le "stelline" sono spente; ?grani=si le riaccende per confrontare
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE); // grani che si sommano alla luce, come prima
   gl.useProgram(grani.p);
@@ -588,3 +590,60 @@ join.addEventListener('submit', async (e) => {
 });
 
 
+
+/* ------------------------------------------------------------------ */
+/* newsletter: l'email entra nella tabella newsletter; se c'è già, va bene lo stesso */
+/* ------------------------------------------------------------------ */
+const nl = $('#nl');
+const nlMsg = $('#nl-msg');
+nl?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!nl.checkValidity()) {
+    nl.classList.add('tried');
+    nlMsg.textContent = nl.email.validity.valid ? 'Serve il consenso per iscriverti.' : 'Controlla l\'indirizzo email.';
+    nl.querySelector(':invalid')?.focus();
+    return;
+  }
+  const email = nl.email.value.trim();
+  const bottone = nl.querySelector('button');
+  bottone.disabled = true;
+  nlMsg.textContent = 'Invio in corso…';
+  try {
+    await inserisci('newsletter', { email, nome: nl.nome.value.trim() || null, consenso: true, provenienza: 'chi-siamo' });
+    segnala('chi-siamo', 'iscrizione-newsletter');
+    nl.reset(); nl.classList.remove('tried');
+    nlMsg.textContent = `Fatto. Il primo numero arriva a ${email}.`;
+  } catch (err) {
+    if (String(err.message).includes('409')) { nl.reset(); nlMsg.textContent = 'Questa email è già iscritta: il prossimo numero arriva lì.'; }
+    else nlMsg.textContent = 'L\'iscrizione non è andata a buon fine. Riprova tra poco o scrivici a locus.parma@gmail.com.';
+  } finally { bottone.disabled = false; }
+});
+
+/* ------------------------------------------------------------------ */
+/* scrivici: il messaggio entra nella tabella messaggi e si legge nel gestionale */
+/* ------------------------------------------------------------------ */
+const mf = $('#msg-form');
+const mEsito = $('#msg-esito');
+mf?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!mf.checkValidity() || mf.testo.value.trim().length < 2) {
+    mf.classList.add('tried');
+    mEsito.textContent = mf.testo.value.trim().length < 2 ? 'Scrivi il tuo messaggio prima di inviarlo.' : 'Controlla l\'indirizzo email.';
+    return;
+  }
+  const bottone = mf.querySelector('button');
+  bottone.disabled = true;
+  mEsito.textContent = 'Invio in corso…';
+  try {
+    await inserisci('messaggi', {
+      tipo: mf.tipo.value, testo: mf.testo.value.trim(), nome: mf.nome.value.trim() || null,
+      email: mf.email.value.trim() || null, pagina: 'chi-siamo',
+    });
+    segnala('chi-siamo', 'messaggio');
+    const conRisposta = !!mf.email.value.trim();
+    mf.reset(); mf.classList.remove('tried');
+    mEsito.textContent = conRisposta ? 'Grazie, lo leggiamo presto e ti rispondiamo per email.' : 'Grazie, lo leggiamo presto.';
+  } catch (err) {
+    mEsito.textContent = 'Il messaggio non è partito. Riprova tra poco o scrivici a locus.parma@gmail.com.';
+  } finally { bottone.disabled = false; }
+});

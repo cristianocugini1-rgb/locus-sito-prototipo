@@ -86,7 +86,7 @@ for (const a of lista) {
 }
 
 const voci = [
-  ['', oggi], ['chi-siamo.html', oggi], ['diario.html', oggi],
+  ['', oggi], ['chi-siamo.html', oggi], ['diario.html', oggi], ['manifesto.html', oggi],
   ...lista.map((a) => [`articoli/${a.slug}/`, String(a.pubblicato_il || oggi).slice(0, 10)]),
 ];
 await writeFile(new URL('sitemap.xml', DIST), `<?xml version="1.0" encoding="UTF-8"?>

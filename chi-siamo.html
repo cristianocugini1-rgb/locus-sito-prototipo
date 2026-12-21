@@ -28,12 +28,14 @@
     <nav id="menu" data-lenis-prevent>
       <a href="#chi">Chi siamo</a>
       <a href="#cosa">Cosa facciamo</a>
+      <a href="manifesto.html">Il manifesto</a>
       <a href="#format">Format</a>
+      <a href="#eventi">Eventi</a>
+      <a href="#squadra">La squadra</a>
+      <a href="#futuro">Futuro</a>
       <a href="#come-si-entra">Come si entra</a>
       <a href="#tesserati" class="hl">Tesserati</a>
-      <a href="#eventi">Eventi</a>
-      <a href="diario.html">Diario</a>
-      <a href="#futuro">Futuro</a>
+      <a href="#newsletter">Newsletter</a>
       <a href="#contatti">Contatti</a>
     </nav>
     <button id="burger" aria-label="menu"><span></span><span></span></button>
@@ -83,6 +85,24 @@
       </div>
     </section>
 
+    <!-- IL MANIFESTO: anteprima; il testo intero sta in manifesto.html (src/manifesto.js, costante IMPEGNI). Se cambiano i titoli, cambiarli anche qui -->
+    <section id="manifesto" class="block manif" data-tone="1">
+      <p class="kicker" data-r>Il manifesto</p>
+      <h2 class="title" data-split>In cosa crediamo.</h2>
+      <p class="lead narrow" data-r>Otto impegni che prendiamo con il nostro lavoro, scritti da chi fa Locus ogni giorno.</p>
+      <ol class="manif-lista">
+        <li data-r><b>01</b>Partire dai dati</li>
+        <li data-r style="--d:.05s"><b>02</b>Parlare di quello che conta</li>
+        <li data-r style="--d:.1s"><b>03</b>Unire le bolle</li>
+        <li data-r style="--d:.15s"><b>04</b>Tenere le porte aperte</li>
+        <li data-r style="--d:.2s"><b>05</b>Abbracciare la complessità</li>
+        <li data-r style="--d:.25s"><b>06</b>Guardare oltre l'algoritmo</li>
+        <li data-r style="--d:.3s"><b>07</b>Costruire il ponte con chi decide</li>
+        <li data-r style="--d:.35s"><b>08</b>Restare liberi</li>
+      </ol>
+      <a class="follow manif-vai" data-r href="manifesto.html"><span>Leggi il manifesto</span><i>&rarr;</i></a>
+    </section>
+
     <!-- I FORMAT -->
     <section id="format" class="block" data-tone="1">
       <p class="kicker" data-r>Incontra</p>
@@ -113,6 +133,86 @@
           <p>Una serata tranquilla per conoscersi e ritrovarsi, con musica, ospiti e qualcosa da bere insieme.</p>
           <span class="open">apri <i>+</i></span>
         </article>
+      </div>
+    </section>
+
+    <!-- GLI EVENTI -->
+    <section id="eventi" class="block" data-tone="2">
+      <p class="kicker" data-r>Cosa abbiamo fatto</p>
+      <h2 class="title" data-split>Gli eventi.</h2>
+      <div class="split">
+        <ol class="timeline">
+          <li data-r><time>26 febbraio 2026</time><h3>La Grande Bolla: Il Perdono</h3><p>Borgo Santa Brigida 5/A.</p></li>
+          <li data-r><time>19 marzo 2026</time><h3>Il primo Giovedì del Locus</h3><p>La serata del lancio. Borgo Santa Brigida 5A.</p></li>
+          <li data-r><time>23 aprile 2026</time><h3>La Grande Bolla: Libertà</h3><p>"Pensati libero. Poi iscriviti." Borgo Santa Brigida 5/a.</p></li>
+          <li data-r><time>Primavera 2026</time><h3>Il Giovedì del Locus al Bar AlRovescio</h3><p>Al circolo Raquette, con The Parmigianer e il jazz dal vivo.</p></li>
+          <li data-r><time>25 giugno 2026</time><h3>La Grande Bolla vol. 10: La Bellezza</h3><p>Da Avèrt, al Parco Vero Pellegrini.</p></li>
+          <li data-r><time>25 ottobre 2026</time><h3>Torneo di burraco</h3><p>Al Bicér: pranzo con salumi e anolini in brodo, poi il torneo.</p></li>
+          <li data-r><time>29 ottobre 2026</time><h3>La Grande Bolla vol. 11: Il Cibo</h3><p>Una serata di tavoli, palco e confronto con persone nuove. Ospiti di The Hub.</p></li>
+        </ol>
+        <div class="photos">
+          <figure data-r><div class="img tall" data-speed="0.18"><img src="/img/evento-palco.jpg" alt="Il palco e i tavoli durante una serata di Locus" loading="lazy" /></div></figure>
+          <figure data-r style="--d:.2s"><div class="img" data-speed="0.08"><img src="/img/tavoli-cibo.jpg" alt="I tavoli della Grande Bolla Il Cibo" loading="lazy" /></div></figure>
+        </div>
+      </div>
+      <div class="numbers" data-r>
+        <div><b data-count="1500">1.500</b><span>presenze ai format</span></div>
+        <div><b data-count="500" data-plus>500+</b><span>iscritti alla mailing list</span></div>
+        <div><b data-count="90">90</b><span>soci tesserati</span></div>
+        <div><b data-count="35">35</b><span>volontari attivi</span></div>
+      </div>
+      <p class="source" data-r>Fonte: dati interni Locus, ottobre 2026</p>
+    </section>
+
+    <!-- LA SQUADRA -->
+    <section id="squadra" class="block" data-tone="2">
+      <p class="kicker" data-r>La squadra</p>
+      <h2 class="title" data-split>Chi siamo.</h2>
+      <p class="lead narrow" data-r>Il direttivo è stato eletto il 10 ottobre 2026 e resta in carica fino al 2029. Con noi lavorano 35 volontari che si occupano di comunicazione, organizzazione ed eventi.</p>
+      <ul class="team">
+        <li data-r><b>Filippo Mazzieri</b><span>Presidente</span></li>
+        <li data-r style="--d:.05s"><b>Letizia Zanoletti</b><span>Vicepresidente</span></li>
+        <li data-r style="--d:.1s"><b>Emanuele Costa</b><span>Segretario</span></li>
+        <li data-r style="--d:.15s"><b>Giuseppe Cipollina</b><span>Tesoriere</span></li>
+        <li data-r style="--d:.2s"><b>Fatima Di Prima</b><span>Consigliera</span></li>
+        <li data-r style="--d:.25s"><b>Maria Bergamaschi</b><span>Consigliera</span></li>
+        <li data-r style="--d:.3s"><b>Simona Mora</b><span>Consigliera</span></li>
+      </ul>
+    </section>
+
+    <!-- IL FUTURO -->
+    <section id="futuro" class="block future" data-tone="3">
+      <p class="kicker" data-r>Il futuro</p>
+      <h2 class="title" data-split>Cosa arriva.</h2>
+      <p class="lead narrow" data-r>Gli appuntamenti in calendario e quello che stiamo costruendo.</p>
+      <!-- appuntamenti: scrivili in qualunque ordine, con data-date="AAAA-MM-GG". Il sito li mette dal più vicino e toglie da solo quelli passati (src/chi.js) -->
+      <div class="upcoming" id="upcoming">
+        <article data-r data-date="2026-11-07">
+          <div class="d"><b>7</b><span>nov</span></div>
+          <div class="t"><p class="when">Sabato, dalle 14.30 <em class="count"></em></p><h3>Meet Up: Conosci. Incontra. Costruisci.</h3><p>Un pomeriggio insieme: Locus si presenta e incontra chi vuole far parte del progetto. Sala Civica Cittadella, via Antonio Bizzozero 15. L'iscrizione è obbligatoria, dal link nel profilo Instagram.</p></div>
+        </article>
+        <article data-r data-date="2026-11-14">
+          <div class="d"><b>14</b><span>nov</span></div>
+          <div class="t"><p class="when">Sabato, ore 15.00 <em class="count"></em></p><h3>In piazza con Spazio8</h3><p>Barriera Santa Croce. Con le nostre bandiere e quelle di nessun altro. Per aderire scrivici un messaggio su Instagram.</p></div>
+        </article>
+        <article data-r>
+          <div class="d"><b>nov</b><span>2026</span></div>
+          <div class="t"><p class="when">Nuovo format</p><h3>Speed Debate</h3><p>Un dopocena per conoscersi discutendo.</p></div>
+        </article>
+      </div>
+      <div class="horizon">
+        <article data-r style="--d:.1s"><time>Gennaio 2027</time><h3>La newsletter</h3><p>Una newsletter che racconta le storie e le idee dei giovani di Parma. <a class="vai-nl" href="#newsletter">Iscriviti ora &rarr;</a></p></article>
+        <article data-r style="--d:.2s" class="hot"><time>7, 8 e 9 maggio 2027</time><h3>Il Festival, edizione zero</h3><p>Le proposte nate in Locus vengono presentate pubblicamente a chi decide, nell'anno di Parma Capitale europea dei giovani.</p></article>
+        <article data-r style="--d:.3s"><time>Ottobre 2027</time><h3>Locus Media House</h3><p>Un percorso di formazione per capire il linguaggio dei nuovi media.</p></article>
+      </div>
+      <div class="goals" data-r>
+        <p class="kicker">Obiettivi 2027</p>
+        <ul>
+          <li><b>8.000</b> follower</li>
+          <li><b>3.000</b> presenze ai format</li>
+          <li><b>150</b> soci</li>
+          <li><b>3</b> proposte portate ai decisori</li>
+        </ul>
       </div>
     </section>
 
@@ -193,86 +293,43 @@
           <p class="form-msg" id="join-msg" aria-live="polite"></p>
         </form>
       </div>
-    </section>
-
-    <!-- GLI EVENTI -->
-    <section id="eventi" class="block" data-tone="2">
-      <p class="kicker" data-r>Cosa abbiamo fatto</p>
-      <h2 class="title" data-split>Gli eventi.</h2>
-      <div class="split">
-        <ol class="timeline">
-          <li data-r><time>26 febbraio 2026</time><h3>La Grande Bolla: Il Perdono</h3><p>Borgo Santa Brigida 5/A.</p></li>
-          <li data-r><time>19 marzo 2026</time><h3>Il primo Giovedì del Locus</h3><p>La serata del lancio. Borgo Santa Brigida 5A.</p></li>
-          <li data-r><time>23 aprile 2026</time><h3>La Grande Bolla: Libertà</h3><p>"Pensati libero. Poi iscriviti." Borgo Santa Brigida 5/a.</p></li>
-          <li data-r><time>Primavera 2026</time><h3>Il Giovedì del Locus al Bar AlRovescio</h3><p>Al circolo Raquette, con The Parmigianer e il jazz dal vivo.</p></li>
-          <li data-r><time>25 giugno 2026</time><h3>La Grande Bolla vol. 10: La Bellezza</h3><p>Da Avèrt, al Parco Vero Pellegrini.</p></li>
-          <li data-r><time>25 ottobre 2026</time><h3>Torneo di burraco</h3><p>Al Bicér: pranzo con salumi e anolini in brodo, poi il torneo.</p></li>
-          <li data-r><time>29 ottobre 2026</time><h3>La Grande Bolla vol. 11: Il Cibo</h3><p>Una serata di tavoli, palco e confronto con persone nuove. Ospiti di The Hub.</p></li>
-        </ol>
-        <div class="photos">
-          <figure data-r><div class="img tall" data-speed="0.18"><img src="/img/evento-palco.jpg" alt="Il palco e i tavoli durante una serata di Locus" loading="lazy" /></div></figure>
-          <figure data-r style="--d:.2s"><div class="img" data-speed="0.08"><img src="/img/tavoli-cibo.jpg" alt="I tavoli della Grande Bolla Il Cibo" loading="lazy" /></div></figure>
+      <!-- nascosto finché Locus non ha un PayPal.me: sostituire PAYPAL_NOME e togliere hidden -->
+      <div class="caffe" data-r hidden>
+        <div>
+          <p class="kicker caffe-pre">Se non ti senti ancora prontə a fare la tessera…</p>
+          <h3>Offri un caffè a Locus</h3>
+          <p>Non serve essere soci per darci una mano. Scegli tu quanto: anche un euro tiene accese le luci di un Meet Up.</p>
         </div>
-      </div>
-      <div class="numbers" data-r>
-        <div><b data-count="1500">1.500</b><span>presenze ai format</span></div>
-        <div><b data-count="500" data-plus>500+</b><span>iscritti alla mailing list</span></div>
-        <div><b data-count="90">90</b><span>soci tesserati</span></div>
-        <div><b data-count="35">35</b><span>volontari attivi</span></div>
-      </div>
-      <p class="source" data-r>Fonte: dati interni Locus, ottobre 2026</p>
-    </section>
-
-    <!-- IL FUTURO -->
-    <section id="futuro" class="block future" data-tone="3">
-      <p class="kicker" data-r>Il futuro</p>
-      <h2 class="title" data-split>Cosa arriva.</h2>
-      <p class="lead narrow" data-r>Gli appuntamenti in calendario e quello che stiamo costruendo.</p>
-      <!-- appuntamenti: scrivili in qualunque ordine, con data-date="AAAA-MM-GG". Il sito li mette dal più vicino e toglie da solo quelli passati (src/chi.js) -->
-      <div class="upcoming" id="upcoming">
-        <article data-r data-date="2026-11-07">
-          <div class="d"><b>7</b><span>nov</span></div>
-          <div class="t"><p class="when">Sabato, dalle 14.30 <em class="count"></em></p><h3>Meet Up: Conosci. Incontra. Costruisci.</h3><p>Un pomeriggio insieme: Locus si presenta e incontra chi vuole far parte del progetto. Sala Civica Cittadella, via Antonio Bizzozero 15. L'iscrizione è obbligatoria, dal link nel profilo Instagram.</p></div>
-        </article>
-        <article data-r data-date="2026-11-14">
-          <div class="d"><b>14</b><span>nov</span></div>
-          <div class="t"><p class="when">Sabato, ore 15.00 <em class="count"></em></p><h3>In piazza con Spazio8</h3><p>Barriera Santa Croce. Con le nostre bandiere e quelle di nessun altro. Per aderire scrivici un messaggio su Instagram.</p></div>
-        </article>
-        <article data-r>
-          <div class="d"><b>nov</b><span>2026</span></div>
-          <div class="t"><p class="when">Nuovo format</p><h3>Speed Debate</h3><p>Un dopocena per conoscersi discutendo.</p></div>
-        </article>
-      </div>
-      <div class="horizon">
-        <article data-r style="--d:.1s"><time>Gennaio 2027</time><h3>La newsletter</h3><p>Una newsletter che racconta le storie e le idee dei giovani di Parma.</p></article>
-        <article data-r style="--d:.2s" class="hot"><time>7, 8 e 9 maggio 2027</time><h3>Il Festival, edizione zero</h3><p>Le proposte nate in Locus vengono presentate pubblicamente a chi decide, nell'anno di Parma Capitale europea dei giovani.</p></article>
-        <article data-r style="--d:.3s"><time>Ottobre 2027</time><h3>Locus Media House</h3><p>Un percorso di formazione per capire il linguaggio dei nuovi media.</p></article>
-      </div>
-      <div class="goals" data-r>
-        <p class="kicker">Obiettivi 2027</p>
-        <ul>
-          <li><b>8.000</b> follower</li>
-          <li><b>3.000</b> presenze ai format</li>
-          <li><b>150</b> soci</li>
-          <li><b>3</b> proposte portate ai decisori</li>
-        </ul>
+        <div class="caffe-cifre">
+          <a href="https://paypal.me/PAYPAL_NOME/1EUR" target="_blank" rel="noopener">1 €</a>
+          <a href="https://paypal.me/PAYPAL_NOME/2EUR" target="_blank" rel="noopener">2 €</a>
+          <a href="https://paypal.me/PAYPAL_NOME/3EUR" target="_blank" rel="noopener">3 €</a>
+          <a href="https://paypal.me/PAYPAL_NOME/5EUR" target="_blank" rel="noopener">5 €</a>
+          <a href="https://paypal.me/PAYPAL_NOME/10EUR" target="_blank" rel="noopener">10 €</a>
+          <a href="https://paypal.me/PAYPAL_NOME/15EUR" target="_blank" rel="noopener">15 €</a>
+          <a href="https://paypal.me/PAYPAL_NOME/20EUR" target="_blank" rel="noopener">20 €</a>
+        </div>
+        <p class="caffe-nota">Il pagamento passa da PayPal. È una donazione libera, non una quota associativa.</p>
       </div>
     </section>
 
-    <!-- LA SQUADRA -->
-    <section id="squadra" class="block" data-tone="2">
-      <p class="kicker" data-r>La squadra</p>
-      <h2 class="title" data-split>Chi siamo.</h2>
-      <p class="lead narrow" data-r>Il direttivo è stato eletto il 10 ottobre 2026 e resta in carica fino al 2029. Con noi lavorano 35 volontari che si occupano di comunicazione, organizzazione ed eventi.</p>
-      <ul class="team">
-        <li data-r><b>Filippo Mazzieri</b><span>Presidente</span></li>
-        <li data-r style="--d:.05s"><b>Letizia Zanoletti</b><span>Vicepresidente</span></li>
-        <li data-r style="--d:.1s"><b>Emanuele Costa</b><span>Segretario</span></li>
-        <li data-r style="--d:.15s"><b>Giuseppe Cipollina</b><span>Tesoriere</span></li>
-        <li data-r style="--d:.2s"><b>Fatima Di Prima</b><span>Consigliera</span></li>
-        <li data-r style="--d:.25s"><b>Maria Bergamaschi</b><span>Consigliera</span></li>
-        <li data-r style="--d:.3s"><b>Simona Mora</b><span>Consigliera</span></li>
-      </ul>
+    <!-- NEWSLETTER: le iscrizioni entrano nella tabella newsletter di Supabase (src/chi.js) -->
+    <section id="newsletter" class="block nl" data-tone="3">
+      <p class="kicker" data-r>Newsletter</p>
+      <h2 class="title" data-split>Parma, ogni mese.</h2>
+      <div class="nl-grid">
+        <div class="nl-testo" data-r>
+          <p class="lead">Da gennaio 2027 Locus manda una newsletter che racconta le storie e le idee dei giovani di Parma.</p>
+          <p>Ogni numero porta i dati della città spiegati in modo semplice, gli appuntamenti del mese e le voci delle persone che incontriamo ai format. Arriva una volta al mese e ti puoi cancellare quando vuoi.</p>
+        </div>
+        <form class="join-form nl-form" id="nl" data-r style="--d:.15s" novalidate>
+          <label><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+          <label><span>Nome (se vuoi)</span><input name="nome" autocomplete="given-name" maxlength="80" /></label>
+          <label class="check"><input type="checkbox" name="consenso" required /><span>Acconsento a ricevere la newsletter di Locus e al trattamento della mia email per questo scopo. [link all'informativa privacy]</span></label>
+          <button type="submit" class="send"><span>Iscriviti</span><i></i></button>
+          <p class="form-msg" id="nl-msg" aria-live="polite"></p>
+        </form>
+      </div>
     </section>
 
     <!-- CONTATTI -->
@@ -283,6 +340,30 @@
       <div class="links">
         <a data-r href="mailto:locus.parma@gmail.com"><span>Email</span><b>locus.parma@gmail.com</b></a>
         <a data-r style="--d:.1s" href="https://www.instagram.com/locus_parma/" target="_blank" rel="noopener"><span>Instagram</span><b>@locus_parma</b></a>
+      </div>
+      <!-- SCRIVICI: i messaggi entrano nella tabella messaggi di Supabase e si leggono nel gestionale, scheda Messaggi (src/chi.js) -->
+      <div class="scrivici" id="scrivici">
+        <div class="scrivici-testo" data-r>
+          <p class="kicker">Scrivici</p>
+          <h3>Dicci cosa ne pensi.</h3>
+          <p>Un suggerimento, un'impressione su una serata, un'idea per un format nuovo: leggiamo tutto quello che ci scrivete e lo portiamo nel direttivo. Il nome e l'email servono solo se vuoi una risposta.</p>
+        </div>
+        <form class="join-form scrivici-form" id="msg-form" data-r style="--d:.15s" novalidate>
+          <fieldset class="tipi">
+            <legend>Di cosa si tratta</legend>
+            <label><input type="radio" name="tipo" value="suggerimento" checked /><span>Un suggerimento</span></label>
+            <label><input type="radio" name="tipo" value="impressione" /><span>Un'impressione</span></label>
+            <label><input type="radio" name="tipo" value="idea" /><span>Un'idea</span></label>
+            <label><input type="radio" name="tipo" value="altro" /><span>Altro</span></label>
+          </fieldset>
+          <label><span>Il tuo messaggio</span><textarea name="testo" rows="5" maxlength="3000" required></textarea></label>
+          <div class="row">
+            <label><span>Nome (se vuoi)</span><input name="nome" autocomplete="given-name" maxlength="80" /></label>
+            <label><span>Email (se vuoi una risposta)</span><input name="email" type="email" autocomplete="email" maxlength="200" /></label>
+          </div>
+          <button type="submit" class="send"><span>Invia</span><i></i></button>
+          <p class="form-msg" id="msg-esito" aria-live="polite"></p>
+        </form>
       </div>
     </section>
 

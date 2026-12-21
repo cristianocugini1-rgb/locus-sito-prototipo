@@ -104,6 +104,9 @@ html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent
   transition: opacity 1.6s ease, visibility 1.6s;
 }
 #gate.out { opacity: 0; visibility: hidden; }
+/* dal 21/12/2026 il fondo del caricamento è quello di Chi siamo (src/fondo-rosso.js) */
+#gate { isolation: isolate; }
+#gate-fondo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .mirino { position: relative; padding: 18px 30px; }
 .mirino b {
   font-family: 'EB Garamond', serif; font-weight: 500;

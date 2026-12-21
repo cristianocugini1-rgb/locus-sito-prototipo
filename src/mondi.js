@@ -4,6 +4,7 @@
 // Attraversando ogni cerchio cambia anche il cielo: un fondo sfumato intonato agli oggetti.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { ALONI_GLSL, ROSSO_LOCUS, mouseMorbido, avanzaMouse } from './fondo-rosso.js';
 
 const Q = new URLSearchParams(location.search);
 export const FILO_ORO = Q.get('filo') !== 'rosso'; // dal 10/11 d'oro; rossi con ?filo=rosso
@@ -110,15 +111,23 @@ export function creaMondi(scene, { ringZ, small }) {
   const [z1, z2, z3] = ringZ;
 
   /* cielo ------------------------------------------------------------ */
-  const skyUni = { uTop: { value: AMB[0].top.clone() }, uMid: { value: AMB[0].mid.clone() }, uBot: { value: AMB[0].bot.clone() } };
+  // dal 21/12/2026 il cielo è il fondo di Chi siamo (aloni rossi sullo schermo, src/fondo-rosso.js) lungo tutto il percorso
+  const skyUni = { uTop: { value: AMB[0].top.clone() }, uMid: { value: AMB[0].mid.clone() }, uBot: { value: AMB[0].bot.clone() },
+    uAloni: { value: 1 }, uTime: { value: 0 }, uAsp: { value: 1 }, uMouse: { value: new THREE.Vector2(0.5, 0.5) }, uTinta: { value: new THREE.Vector3(...ROSSO_LOCUS) } };
   const sky = new THREE.Mesh(new THREE.SphereGeometry(80, 48, 24), new THREE.ShaderMaterial({
     uniforms: skyUni, side: THREE.BackSide, depthWrite: false,
-    vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: /* glsl */ `
-      uniform vec3 uTop, uMid, uBot; varying vec3 vD;
+    vertexShader: `varying vec3 vD; varying vec4 vClip; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); vClip = gl_Position; }`,
+    fragmentShader: /* glsl */ ALONI_GLSL + `
+      uniform vec3 uTop, uMid, uBot, uTinta; uniform float uAloni, uTime, uAsp; uniform vec2 uMouse; varying vec3 vD; varying vec4 vClip;
       void main(){
         float y = vD.y;
         vec3 c = y > 0.0 ? mix(uMid, uTop, smoothstep(0.0, 0.55, y)) : mix(uMid, uBot, smoothstep(0.0, 0.55, -y));
+        if (uAloni > 0.001) {
+          vec2 uv = vClip.xy / vClip.w * 0.5 + 0.5;
+          // gli aloni escono nei colori dello schermo: qui si torna ai valori lineari, che il sito converte alla fine
+          vec3 a = pow(aloni(uv, uAsp, uMouse, uTime, 0.0, uTinta), vec3(2.2));
+          c = mix(c, a, uAloni);
+        }
         gl_FragColor = vec4(c, 1.0);
       }`,
   }));
@@ -306,10 +315,17 @@ export function creaMondi(scene, { ringZ, small }) {
     // il mondo in cui sei: quanti cerchi hai attraversato
     const k = ringZ.filter((z) => cz < z).length;
     const m = 1 - Math.exp(-dt * 1.6);
-    skyUni.uTop.value.lerp(AMB[k].top, m);
-    skyUni.uMid.value.lerp(AMB[k].mid, m);
-    skyUni.uBot.value.lerp(AMB[k].bot, m);
+    // dal 21/12/2026 il cielo resta il rosso di Chi siamo per tutto il percorso (scelta di Cristiano: i cieli
+    // seppia, velluto e viola dei mondi sono tolti); dei mondi cambiano ancora la polvere e la luce dei cerchi
+    skyUni.uTop.value.lerp(AMB[0].top, m);
+    skyUni.uMid.value.lerp(AMB[0].mid, m);
+    skyUni.uBot.value.lerp(AMB[0].bot, m);
     bg.copy(skyUni.uMid.value);
+    skyUni.uAloni.value += (1 - skyUni.uAloni.value) * m;
+    avanzaMouse();
+    skyUni.uTime.value = t;
+    skyUni.uAsp.value = innerWidth / innerHeight;
+    skyUni.uMouse.value.set(mouseMorbido[0], mouseMorbido[1]);
     dustMat.color.lerp(AMB[k].dust, m);
     ringLight.color.lerp(AMB[k].light, m);
     sky.position.copy(camera.position);

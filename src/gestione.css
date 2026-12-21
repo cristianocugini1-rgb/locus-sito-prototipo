@@ -158,3 +158,11 @@ tr.spento td { opacity: .45; }
 /* dal 12/11: dalla schermata di accesso si torna al sito */
 .indietro { justify-self: start; margin-top: 4px; font-size: 14px; color: inherit; opacity: .75; text-decoration: none; padding: 8px 0; }
 .indietro:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+
+/* messaggi dal riquadro Scrivici (dal 21/12/2026) */
+.messaggio { padding: 16px 18px; margin: 0 0 12px; border: 1px solid var(--linea); border-radius: 6px; }
+.messaggio.nuovo { border-left: 4px solid var(--vivo); }
+.messaggio .testo-msg { font-size: 16px; line-height: 1.5; margin: 8px 0 12px; white-space: normal; }
+.messaggio .azioni { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.messaggio a.primo { text-decoration: none; padding: 8px 14px; border: 1px solid var(--crema); border-radius: 4px; background: var(--crema); color: var(--nero); font-size: 14px; }
+.messaggio .azioni button { padding: 8px 12px; }

@@ -75,6 +75,7 @@ async function entra() {
 const SCHEDE = [
   { id: 'articoli', nome: 'Articoli', livelli: ['redazione', 'completo'], apri: () => listaArticoli() },
   { id: 'eventi', nome: 'Eventi', livelli: ['redazione', 'completo'], apri: () => eventi() },
+  { id: 'messaggi', nome: 'Messaggi', livelli: ['redazione', 'completo'], apri: () => messaggi() },
   { id: 'tessere', nome: 'Tessere', livelli: ['completo'], apri: () => tessere() },
   { id: 'bandi', nome: 'Bandi', livelli: ['completo'], apri: () => bandi() },
   { id: 'statistiche', nome: 'Statistiche', livelli: ['completo'], apri: () => statistiche() },
@@ -100,6 +101,7 @@ function costruisciSchede() {
   nav.children[Math.max(0, dalLink)].click();
   aggiornaConteggio();
   contaBandi();
+  contaMessaggi();
 }
 
 /* ------------------------------------------------------------------ */
@@ -820,6 +822,56 @@ async function contaBandi(n) {
   if (!b) return;
   if (n === undefined) {
     const { count } = await sb.from('bandi').select('id', { count: 'exact', head: true }).eq('stato', 'da valutare').eq('origine', 'automatico');
+    n = count || 0;
+  }
+  b.querySelector('.conta')?.remove();
+  if (n) b.insertAdjacentHTML('beforeend', ` <span class="conta">${n}</span>`);
+}
+
+/* ------------------------------------------------------------------ */
+/* messaggi (dal 21/12/2026): quello che le persone scrivono dal       */
+/* riquadro "Scrivici" in chi-siamo. Nuovi in alto; letti e archiviati */
+/* restano, niente cancellazioni.                                      */
+/* ------------------------------------------------------------------ */
+const TIPO_MSG = { suggerimento: 'suggerimento', impressione: 'impressione', idea: 'idea', altro: 'altro' };
+async function messaggi() {
+  vista.innerHTML = `<div class="testa"><div><h2>Messaggi</h2>
+      <p class="aiuto">Quello che le persone scrivono dal riquadro "Scrivici" in fondo a Chi siamo. Chi lascia l'email aspetta una risposta.</p></div></div>
+    <div id="m-box">Carico…</div>`;
+  const { data, error } = await sb.from('messaggi').select('*').order('creato_il', { ascending: false });
+  if (error) return ($('#m-box').textContent = spiegaErrore(error));
+  const nuovi = data.filter((m) => !m.letto && !m.archiviato);
+  const letti = data.filter((m) => m.letto && !m.archiviato);
+  const archivio = data.filter((m) => m.archiviato);
+  contaMessaggi(nuovi.length);
+  const quando = (t) => new Date(t).toLocaleString('it-IT', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const scheda = (m) => `<article class="messaggio${m.letto ? '' : ' nuovo'}" data-id="${m.id}">
+      <p class="aiuto"><span class="stato ${m.letto ? '' : 'attesa'}">${TIPO_MSG[m.tipo] || m.tipo}</span> ${quando(m.creato_il)}${m.nome ? ` · ${esc(m.nome)}` : ''}</p>
+      <p class="testo-msg">${esc(m.testo).replace(/\n/g, '<br>')}</p>
+      <div class="azioni">
+        ${m.email ? `<a class="primo" href="mailto:${esc(m.email)}?subject=${encodeURIComponent('La tua risposta da Locus')}">Rispondi a ${esc(m.email)}</a>` : '<span class="aiuto">nessuna email: non aspetta risposta</span>'}
+        ${m.letto ? '<button data-azione="nonletto">Segna come da leggere</button>' : '<button data-azione="letto">Segna come letto</button>'}
+        ${m.archiviato ? '<button data-azione="ripristina">Rimetti tra i letti</button>' : '<button data-azione="archivia">Archivia</button>'}
+      </div></article>`;
+  $('#m-box').innerHTML = `
+    <h3>Da leggere <span class="quanti">${nuovi.length}</span></h3>${nuovi.length ? nuovi.map(scheda).join('') : '<p class="vuoto">Nessun messaggio nuovo.</p>'}
+    ${letti.length ? `<h3>Letti <span class="quanti">${letti.length}</span></h3>${letti.map(scheda).join('')}` : ''}
+    ${archivio.length ? `<details><summary>Archivio (${archivio.length})</summary>${archivio.map(scheda).join('')}</details>` : ''}`;
+  $('#m-box').querySelectorAll('button[data-azione]').forEach((b) => {
+    b.onclick = async () => {
+      const id = b.closest('[data-id]').dataset.id;
+      const riga = { letto: { letto: true }, nonletto: { letto: false }, archivia: { archiviato: true, letto: true }, ripristina: { archiviato: false } }[b.dataset.azione];
+      const { error: e } = await sb.from('messaggi').update(riga).eq('id', id);
+      if (e) return alert(spiegaErrore(e));
+      messaggi();
+    };
+  });
+}
+async function contaMessaggi(n) {
+  const b = [...$('#schede').children].find((x) => x.dataset.id === 'messaggi');
+  if (!b) return;
+  if (n === undefined) {
+    const { count } = await sb.from('messaggi').select('id', { count: 'exact', head: true }).eq('letto', false).eq('archiviato', false);
     n = count || 0;
   }
   b.querySelector('.conta')?.remove();
