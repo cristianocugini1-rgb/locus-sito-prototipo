@@ -651,7 +651,7 @@ figcaption { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1
 .ang {
   --s: clamp(12px, 1.3vw, 20px); --r: calc(var(--s) * 1.9);
   position: absolute; box-sizing: border-box; width: 30%; height: 26%;
-  border: 0 solid #8a0603; border-top-width: var(--s); border-left-width: var(--s); border-top-left-radius: var(--r);
+  border: 0 solid #f3eeea; border-top-width: var(--s); border-left-width: var(--s); border-top-left-radius: var(--r);
   filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .55)) drop-shadow(0 0 16px rgba(208, 70, 46, .3));
   transition: translate .8s var(--ease);
 }

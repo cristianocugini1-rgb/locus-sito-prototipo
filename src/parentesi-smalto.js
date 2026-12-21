@@ -43,16 +43,22 @@ export function avviaSmalto({ margineAlto = () => 22 } = {}) {
     if (PANNELLO) light(9, 4.2, '#ffe4c8', PANNELLO, [0, 1.4, 6]);
     return pmrem.fromScene(s, 0).texture;
   })();
-  scene.add(new THREE.AmbientLight('#ffd9c0', 0.25));
-  const key = new THREE.DirectionalLight('#ffb27a', 1.6); key.position.set(0.5, 0.6, 1); scene.add(key);
-  const rim = new THREE.DirectionalLight('#ff2a10', 2.2); rim.position.set(-0.6, -0.4, -0.5); scene.add(rim);
+  // smalto bianco di serie (dal 21/12, scelta di Cristiano); ?smalto=rosso torna allo smalto rosso della L
+  const ROSSO = Q.get('smalto') === 'rosso';
+  scene.add(new THREE.AmbientLight(ROSSO ? '#ffd9c0' : '#ffffff', ROSSO ? 0.25 : 0.35));
+  const key = new THREE.DirectionalLight(ROSSO ? '#ffb27a' : '#ffffff', ROSSO ? 1.6 : 1.3); key.position.set(0.5, 0.6, 1); scene.add(key);
+  const rim = new THREE.DirectionalLight('#ff2a10', ROSSO ? 2.2 : 0.5); rim.position.set(-0.6, -0.4, -0.5); scene.add(rim);
 
-  // lo smalto rosso lucido della L (lMat in main.js), trasparente solo per farlo sparire e ricomparire
-  const smalto = new THREE.MeshPhysicalMaterial({
+  // stessa vernice della L (lMat in main.js), bianca o rossa; trasparente solo per farlo sparire e ricomparire
+  const smalto = new THREE.MeshPhysicalMaterial(ROSSO ? {
     color: '#8a0603', metalness: 0, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.03,
     specularIntensity: 1, specularColor: new THREE.Color('#ffd9c8'),
     sheen: 0.4, sheenColor: new THREE.Color('#ff5030'), sheenRoughness: 0.4,
     iridescence: 0.12, iridescenceIOR: 1.4, envMapIntensity: 1.5, transparent: true,
+  } : {
+    color: '#f6f4f2', metalness: 0, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.03,
+    specularIntensity: 1, specularColor: new THREE.Color('#ffffff'),
+    envMapIntensity: 0.45, transparent: true,
   });
 
   // camera in prospettiva sistemata in modo che il piano z = 0 coincida con i pixel della pagina:
