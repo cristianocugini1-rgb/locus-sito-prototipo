@@ -900,10 +900,14 @@ const tmpV2 = new THREE.Vector3();
 /* 4. IL BATTISTERO DI GRANI                                           */
 /* ------------------------------------------------------------------ */
 const battZ = -76;
+// 21/12 in prova: i grani solo sulle linee dell'edificio (cornici, colonnine, pilastri, spigoli del tetto, portali ad arco),
+// niente riempimento di parete, falda e lanterna; ?montanti=0 riporta il riempimento di prima
+const MONTANTI = Q.get('montanti') !== '0';
 function battisteroPoints(N, dense = false) {
   // dense (pallini rossi, 12/11): più punti sulle linee e meno sparsi sulla parete, linee più spesse
   const soglie = dense ? [0.38, 0.74, 0.79, 0.93, 0.985] : [0.32, 0.6, 0.75, 0.88, 0.97];
-  const sp = dense ? 2.2 : 1; // spessore delle linee (?spessore= per provarne altri)
+  // spessore delle linee (?spessore= per provarne altri); dal 21/12 in prova 1 con MONTANTI (prima 2,2): linee più sottili e piene
+  const sp = dense ? (MONTANTI ? 1 : 2.2) : 1;
   const spessore = Number(new URLSearchParams(location.search).get('spessore'));
   const spF = dense && spessore ? spessore : sp;
   // ottagono con le logge sovrapposte: cornici, colonnine, pilastri d'angolo, tetto basso
@@ -926,6 +930,15 @@ function battisteroPoints(N, dense = false) {
       const band = 1 + Math.floor(Math.random() * 4);
       y = lerp(levels[band], levels[band + 1], Math.random());
       v = onSide(k, (j + 0.5) / 5 + (Math.random() - 0.5) * 0.02 * spF, R * 0.97);
+    } else if (r < soglie[2] && MONTANTI) { // 21/12: niente parete piena, solo i portali: due stipiti e un arco a tutto sesto
+      const kk = [0, 2, 4, 6][Math.floor(Math.random() * 4)];
+      const ra = 0.16, rw = ra * 2 * R * Math.sin(Math.PI / 8), top = -2.15; // raggio dell'arco in parti di lato e in metri
+      const gamba = top - y0, arco = Math.PI * rw, s = Math.random() * (2 * gamba + arco);
+      let t;
+      if (s < 2 * gamba) { t = s < gamba ? 0.5 - ra : 0.5 + ra; y = y0 + (s % gamba); }
+      else { const a = Math.PI * (s - 2 * gamba) / arco; t = 0.5 + ra * Math.cos(a); y = top + rw * Math.sin(a); }
+      v = onSide(kk, t + (Math.random() - 0.5) * 0.012 * spF, R * 1.01);
+      y += (Math.random() - 0.5) * 0.03 * spF;
     } else if (r < soglie[2]) { // parete del basamento, con tre portali
       y = lerp(y0, levels[1], Math.random());
       const t = Math.random();
@@ -939,7 +952,11 @@ function battisteroPoints(N, dense = false) {
     } else if (r < soglie[4]) { // tetto ottagonale basso
       const t = Math.random();
       y = lerp(2.45, 3.0, t);
-      v = onSide(k, Math.random(), lerp(R, 0.7, t));
+      // con MONTANTI solo gli otto spigoli che salgono alla lanterna, non la falda piena
+      v = MONTANTI ? vtx(k, lerp(R, 0.7, t)) : onSide(k, Math.random(), lerp(R, 0.7, t));
+    } else if (MONTANTI) { // lanterna: due anelli e i montanti
+      if (Math.random() < 0.65) { y = Math.random() < 0.5 ? 3.0 : 3.45; v = onSide(k, Math.random(), 0.45); }
+      else { y = lerp(3.0, 3.45, Math.random()); v = vtx(k, 0.45); }
     } else { // lanterna in cima
       y = lerp(3.0, 3.45, Math.random());
       v = onSide(k, Math.random(), 0.45);
@@ -949,6 +966,172 @@ function battisteroPoints(N, dense = false) {
   }
   return out;
 }
+// 21/12 in prova: il Battistero ridisegnato sulle foto vere (Wikimedia Commons, foto di Zairon, CC BY-SA 4.0).
+// Più stretto e alto, basamento alto con tre portali strombati e archi ciechi sugli altri lati, larghe lesene agli angoli,
+// quattro logge con quattro colonnine per lato, fascia di archetti in cima, tetto basso con le edicole agli angoli.
+// I grani si posano a caso lungo queste linee (non in fila), con lo spessore di ?spessore=. ?fedele=0 torna al disegno di prima.
+function battisteroFedele(N, spF) {
+  // 21/12 sera: rivisto sulle immagini di Gemini di Cristiano (render 3D del Battistero, frontale, tre quarti e pianta)
+  // 21/12: più largo e più basso (prima R 2,0, da -3,3 a 2,1): Cristiano lo sentiva una torre
+  const R = 2.45, y0 = -3.0, corn = 1.85;
+  const LAT = 2 * R * Math.sin(Math.PI / 8);
+  const baseTop = -1.2;
+  const piani = [baseTop, -0.56, 0.08, 0.72, 1.36]; // pavimenti delle quattro logge e base della fascia di archetti
+  const ang = (k) => k * Math.PI / 4 + Math.PI / 8;
+  const p2 = (k, r) => new THREE.Vector2(Math.cos(ang(k)) * r, Math.sin(ang(k)) * r);
+  const side = (k, t, r) => p2(k, r).lerp(p2(k + 1, r), t);
+  const P = (v, y) => new THREE.Vector3(v.x, y, v.y);
+  const segs = [];
+  const add = (a, b) => segs.push([a, b]);
+  const anello = (y, r) => { for (let k = 0; k < 8; k++) add(P(p2(k, r), y), P(p2(k + 1, r), y)); };
+  // arco sul lato k: centro in tc, mezza larghezza hw in metri, imposta a quota y; con le gambe fino a yGiu
+  const arco = (k, tc, hw, y, yGiu, r, n = 14) => {
+    const ht = hw / LAT;
+    let prev = null;
+    for (let s = 0; s <= n; s++) {
+      const a = Math.PI * s / n;
+      const p = P(side(k, tc + ht * Math.cos(a), r), y + hw * Math.sin(a));
+      if (prev) add(prev, p);
+      prev = p;
+    }
+    if (yGiu != null) {
+      add(P(side(k, tc - ht, r), yGiu), P(side(k, tc - ht, r), y));
+      add(P(side(k, tc + ht, r), yGiu), P(side(k, tc + ht, r), y));
+    }
+  };
+  const verticale = (k, t, r, ya, yb) => add(P(side(k, t, r), ya), P(side(k, t, r), yb));
+  const L0 = 0.17, L1 = 0.83; // larghe lesene d'angolo
+  // fasce orizzontali: zoccolo, fregio, cima del basamento, pavimenti delle logge (spessi), cornice
+  anello(y0, R * 1.05); anello(-2.45, R * 1.03);
+  for (const y of piani) anello(y, R * 1.04);
+  anello(corn, R * 1.06);
+  for (let k = 0; k < 8; k++) {
+    // lesene: i due bordi interni, dal fregio alla fascia di archetti
+    verticale(k, L0, R * 1.02, y0, piani[4]);
+    verticale(k, L1, R * 1.02, y0, piani[4]);
+    // logge: quattro colonnine per lato tra le lesene
+    for (let b = 0; b < 4; b++) {
+      for (let j = 0; j < 4; j++) verticale(k, L0 + (L1 - L0) * (j + 0.5) / 4, R * 0.99, piani[b] + 0.02, piani[b + 1] - 0.1);
+    }
+    // fascia alta: otto archetti su colonnine lungo tutto il lato
+    for (let i = 0; i < 6; i++) {
+      const tc = 0.06 + 0.88 * (i + 0.5) / 6, hw = 0.88 / 12 * LAT * 0.75;
+      arco(k, tc, hw, corn - 0.18 - hw, piani[4] + 0.02, R * 1.0, 8);
+    }
+    // basamento
+    const hwMax = (L1 - L0) * LAT * 0.48;
+    if (k === 0 || k === 2 || k === 4) {
+      // portale strombato: cinque archi concentrici con i loro stipiti (le colonnine), architrave sotto la lunetta, porta
+      for (let a = 0; a < 4; a++) {
+        const f = 1 - a * 0.16;
+        arco(k, 0.5, hwMax * f, -2.0, y0, R * (1.015 - a * 0.02));
+      }
+      const hp = hwMax * 0.42;
+      add(P(side(k, 0.5 - hp / LAT, R * 0.92), -2.0), P(side(k, 0.5 + hp / LAT, R * 0.92), -2.0));
+      verticale(k, 0.5 - hp / LAT, R * 0.92, y0, -2.0);
+      verticale(k, 0.5 + hp / LAT, R * 0.92, y0, -2.0);
+    } else {
+      // arco cieco con due colonne sotto e la nicchia al centro
+      arco(k, 0.5, hwMax, -2.05, -2.45, R * 1.01);
+      for (const t of [0.5 - 0.11, 0.5 + 0.11]) verticale(k, t, R * 1.03, y0, -2.05);
+    }
+    // parapetto sopra la cornice (21/12, sulla prima immagine di Gemini): ringhiera ad archetti, corrimano e base
+    add(P(p2(k, R * 0.98), corn + 0.3), P(p2(k + 1, R * 0.98), corn + 0.3));
+    for (let i = 0; i < 5; i++) arco(k, 0.18 + 0.64 * (i + 0.5) / 5, 0.64 / 10 * LAT * 0.7, corn + 0.18, corn + 0.02, R * 0.98, 6);
+    // edicola d'angolo, alta e slanciata come nell'immagine: quattro colonnine, la guglia a cono, la croce
+    const e = p2(k, R * 0.99), q = 0.12;
+    for (const [dx, dz] of [[q, q], [-q, q], [q, -q], [-q, -q]]) {
+      add(P(new THREE.Vector2(e.x + dx, e.y + dz), corn), P(new THREE.Vector2(e.x + dx, e.y + dz), corn + 0.6));
+      add(P(new THREE.Vector2(e.x + dx, e.y + dz), corn + 0.6), P(e, corn + 1.1));
+    }
+    add(P(e, corn + 1.1), P(e, corn + 1.24));
+  }
+  // tetto: sedici spicchi dritti (non curvi, 21/12 Cristiano) dalla base dentro il parapetto alla punta centrale, più alta
+  const punta = new THREE.Vector3(0, corn + 0.58, 0); // 21/12: un terzo dell'altezza di prova (era corn + 1,35)
+  for (let c = 0; c < 16; c++) {
+    const a = c * Math.PI / 8 + Math.PI / 8;
+    add(new THREE.Vector3(Math.cos(a) * R * 0.9, corn + 0.2, Math.sin(a) * R * 0.9), punta);
+  }
+  anello(corn + 0.2, R * 0.9);
+  // i grani si posano a caso lungo le linee, in proporzione alla loro lunghezza, con un poco di spessore
+  const lens = segs.map(([a, b]) => a.distanceTo(b));
+  const cum = [];
+  let tot = 0;
+  for (const l of lens) { tot += l; cum.push(tot); }
+  const out = new Float32Array(N * 3), tmp = new THREE.Vector3(), sp = 0.035 * spF;
+  for (let i = 0; i < N; i++) {
+    const d = Math.random() * tot;
+    let lo = 0, hi = cum.length - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m] < d) lo = m + 1; else hi = m; }
+    const [a, b] = segs[lo];
+    tmp.copy(a).lerp(b, Math.random());
+    out.set([tmp.x + (Math.random() - 0.5) * sp, tmp.y + (Math.random() - 0.5) * sp, tmp.z + (Math.random() - 0.5) * sp], i * 3);
+  }
+  return out;
+}
+// dal 21/12 in prova (?battistero=filo): il Battistero come disegno. Gli spigoli sono segmenti veri; i pallini ci si
+// posano sopra in fila, a passo regolare (prima erano sparsi a caso e non facevano linea), e quando sono posati
+// lungo gli stessi spigoli si accende un filo di luce crema, che stacca la forma dal fondo rosso.
+const BATT_FILO = Q.get('battistero') === 'filo';
+function battisteroSegmenti() {
+  const R = 2.4, y0 = -3.3, lv = [-3.3, -1.7, -0.7, 0.3, 1.3, 2.4];
+  const ang = (k) => k * Math.PI / 4 + Math.PI / 8;
+  const p2 = (k, r) => new THREE.Vector2(Math.cos(ang(k)) * r, Math.sin(ang(k)) * r);
+  const side = (k, t, r) => p2(k, r).lerp(p2(k + 1, r), t);
+  const v3 = (v, y) => new THREE.Vector3(v.x, y, v.y);
+  const segs = [];
+  const add = (a, b) => segs.push([a, b]);
+  for (let k = 0; k < 8; k++) {
+    // cornici: un anello per ogni piano
+    for (const y of lv) add(v3(p2(k, R * 1.02), y), v3(p2(k + 1, R * 1.02), y));
+    // colonnine delle logge, cinque per lato
+    for (let b = 1; b < 5; b++) {
+      // tre per lato e non cinque: con cinque, fatte di pallini in fila, la loggia diventava una griglia
+      for (let j = 0; j < 3; j++) { const c = side(k, (j + 0.5) / 3, R * 0.97); add(v3(c, lv[b]), v3(c, lv[b + 1])); }
+    }
+    // pilastri d'angolo, oltre il tetto
+    add(v3(p2(k, R * 1.03), y0), v3(p2(k, R * 1.03), 3.25));
+    // tetto basso: gli spigoli che salgono alla lanterna
+    add(v3(p2(k, R * 1.02), 2.45), v3(p2(k, 0.7), 3.0));
+    // lanterna: due anelli e i montanti
+    add(v3(p2(k, 0.45), 3.0), v3(p2(k + 1, 0.45), 3.0));
+    add(v3(p2(k, 0.45), 3.45), v3(p2(k + 1, 0.45), 3.45));
+    add(v3(p2(k, 0.45), 3.0), v3(p2(k, 0.45), 3.45));
+    // portali sui lati pari: due stipiti e l'arco
+    if (k % 2 === 0) {
+      const top = -2.05;
+      add(v3(side(k, 0.34, R * 1.01), y0), v3(side(k, 0.34, R * 1.01), top));
+      add(v3(side(k, 0.66, R * 1.01), y0), v3(side(k, 0.66, R * 1.01), top));
+      const archi = 10;
+      for (let s = 0; s < archi; s++) {
+        const a0 = Math.PI * s / archi, a1 = Math.PI * (s + 1) / archi;
+        add(v3(side(k, 0.5 + 0.16 * Math.cos(a0), R * 1.01), top + 0.22 * Math.sin(a0)),
+            v3(side(k, 0.5 + 0.16 * Math.cos(a1), R * 1.01), top + 0.22 * Math.sin(a1)));
+      }
+    }
+  }
+  return segs;
+}
+// i pallini in fila: la lunghezza totale degli spigoli divisa in parti uguali, un pallino per parte
+function battisteroInFila(N, segs) {
+  const lens = segs.map(([a, b]) => a.distanceTo(b));
+  const tot = lens.reduce((s, l) => s + l, 0);
+  const out = new Float32Array(N * 3);
+  const passo = tot / N, tmp = new THREE.Vector3();
+  let si = 0, fatto = 0; // fatto = lunghezza già percorsa fino all'inizio del segmento si
+  for (let i = 0; i < N; i++) {
+    const d = (i + 0.5) * passo;
+    while (si < segs.length - 1 && d > fatto + lens[si]) { fatto += lens[si]; si++; }
+    const [a, b] = segs[si];
+    tmp.copy(a).lerp(b, Math.min(1, (d - fatto) / lens[si]));
+    // un filo di disordine, così la fila sembra posata a mano e non tirata col righello
+    // ?disperdi= per provare quanto si allontanano dalla linea (0,022 la prima prova; 0,09 su richiesta di Cristiano)
+    const j = Number(Q.get('disperdi')) || 0.09;
+    out.set([tmp.x + (Math.random() - 0.5) * j, tmp.y + (Math.random() - 0.5) * j, tmp.z + (Math.random() - 0.5) * j], i * 3);
+  }
+  return out;
+}
+const BATT_SEGMENTI = BATT_FILO ? battisteroSegmenti() : null;
 // dall'11/11, sul modello della terza scena di Igloo: grani su tutte le superfici, come palline opache illuminate,
 // che arrivano da una nuvola a vortice e si compongono. ?battistero=luce torna ai grani di luce sugli spigoli.
 // dall'11/11 sera di nuovo i grani di luce (le "stelline"), scelta di Cristiano in attesa del soggetto definitivo:
@@ -1021,15 +1204,23 @@ const STELLE_BASE = LEGGERO ? 5000 : small ? 7500 : 15000;
 // dal 12/11 le stelle diventano pallini rossi di Locus (tondi netti, non aloni di luce); ?grani=luce riporta le stelle
 const PALLINI_ROSSI = !BATT_SOLIDO && Q.get('grani') !== 'luce';
 // con i pallini rossi il 70% di punti in più, così le linee spesse restano piene
-const STELLE = Number(Q.get('stelle')) || Math.round(STELLE_BASE * (PALLINI_ROSSI ? 1.2 : 1));
+// il Battistero fedele ha più linee: il 25% di grani in più, così restano piene (21/12)
+const STELLE = Number(Q.get('stelle')) || Math.round(STELLE_BASE * (PALLINI_ROSSI ? 1.2 : 1) * (PALLINI_ROSSI && MONTANTI && Q.get('fedele') !== '0' && !Q.has('battistero') ? 1.25 : 1));
 // rosso spento, come mattone o smalto invecchiato (12/11; prima '#d0180c', '#a80a05', '#e8402a')
 // dal 12/11 pomeriggio rosso profondo e lucido, come lacca o granato; ?rosso=prima riporta il mattone di stamattina
 const ROSSO_PRIMA = Q.get('rosso') === 'prima';
 const ROSSI_LOCUS = (ROSSO_PRIMA ? ['#a8473c', '#8c3a31', '#bf6457'] : ['#8a1712', '#6a0e0b', '#a3241a']).map((h) => new THREE.Color(h));
+// i colori del Battistero in fila: il rosa corallo degli anelli, un rosso vivo e la crema del logo, chiari sul fondo rosso
+// bianco caldo, come una candela (21/12: prima bianco puro, Cristiano li voleva più caldi); ?caldo=ffd9a8 per provarne altri
+const BIANCO = new THREE.Color('#' + (Q.get('caldo') || 'ffe2b8'));
+const FILO_COLORI = ['#ffa898', '#e0503a', '#f5e4cb'].map((h) => new THREE.Color(h));
 const BN = BATT_SOLIDO ? (LEGGERO ? 14000 : small ? 26000 : 60000) : STELLE;
 const bGeo = new THREE.BufferGeometry();
 const bSolido = BATT_SOLIDO ? battisteroSolido(BN) : null;
-const bTarget = BATT_SOLIDO ? bSolido.pos : battisteroPoints(BN, PALLINI_ROSSI);
+const BATT_FEDELE = !BATT_SOLIDO && !BATT_FILO && PALLINI_ROSSI && MONTANTI && Q.get('fedele') !== '0';
+const BATT_INCLINA = BATT_FEDELE ? (Q.has('inclina') ? Number(Q.get('inclina')) : 0) : 0; // 21/12: Cristiano lo vuole nella prospettiva di prima
+const bTarget = BATT_SOLIDO ? bSolido.pos : BATT_FILO ? battisteroInFila(BN, BATT_SEGMENTI)
+  : BATT_FEDELE ? battisteroFedele(BN, Number(Q.get('spessore')) || 1) : battisteroPoints(BN, PALLINI_ROSSI);
 if (BATT_SOLIDO) bGeo.setAttribute('aNormal', new THREE.BufferAttribute(bSolido.nor, 3));
 const bRand = new Float32Array(BN * 3);
 const bSeed = new Float32Array(BN);
@@ -1043,6 +1234,9 @@ for (let i = 0; i < BN; i++) {
   // con il Battistero solido: il marmo rosa di Verona, in tre toni; prima crema e qualche grano rosso
   const c = BATT_SOLIDO
     ? MARMO[Math.random() < 0.6 ? 0 : Math.random() < 0.75 ? 1 : 2]
+    : Q.has('bianchi') || (BATT_FEDELE && !Q.has('rossi')) ? BIANCO // dal 21/12 i grani del Battistero sono bianco caldo; ?rossi riporta i rossi
+    : BATT_FILO && !PALLINI_ROSSI ? BIANCO // grani di luce in fila: solo bianchi, niente rossi (21/12, Cristiano)
+    : BATT_FILO && PALLINI_ROSSI ? FILO_COLORI[Math.random() < 0.5 ? 0 : Math.random() < 0.6 ? 1 : 2]
     : PALLINI_ROSSI ? ROSSI_LOCUS[Math.random() < 0.6 ? 0 : Math.random() < 0.6 ? 1 : 2]
     : Math.random() < 0.8 ? COL.crema : COL.rossoVivo;
   bColor.set([c.r, c.g, c.b], i * 3);
@@ -1056,7 +1250,15 @@ const bUni = {
   uMouse: { value: new THREE.Vector3(0, 0, 999) }, uPixel: { value: renderer.getPixelRatio() },
   uHeat: { value: COL.ambra }, uCenter: { value: new THREE.Vector3(0, 0, battZ) },
   // con più stelle ognuna brilla un po' meno, così l'insieme non diventa una macchia bianca
-  uLuce: { value: Math.min(1, Math.sqrt(18000 / BN) * 1.15) },
+  // pallini un poco più grandi nel Battistero in fila, così si toccano e la linea la fanno loro
+  // Battistero di sempre: dal 21/12 in prova grani del 30% più piccoli (pesano meno sul telefono); ?grana=1 riporta quelli di prima
+  // il lato dietro del Battistero fedele si vede appena (21/12): 1 = tutto uguale, come prima
+  uRetro: { value: BATT_FEDELE ? 0.16 : 1 },
+  // 21/12, Cristiano: "più sognante, più evanescente": grani dal bordo morbido che respirano, base che sfuma, qualcuno che si stacca; ?sogno=0 per tornare a prima
+  uSogno: { value: BATT_FEDELE && Q.get('sogno') !== '0' ? 1 : 0 },
+  uGrana: { value: BATT_FILO ? 1.35 : (Number(Q.get('grana')) || 0.7) },
+  // nel Battistero in fila i grani brillano la metà (21/12, Cristiano); ?brilla= per provare altri valori
+  uLuce: { value: Math.min(1, Math.sqrt(18000 / BN) * 1.15) * (BATT_FILO ? (Number(Q.get('brilla')) || 0.5) : 1) },
 };
 // grani solidi: palline opache con luce e ombra, che arrivano girando a vortice
 const battSolidoMat = new THREE.ShaderMaterial({
@@ -1116,13 +1318,20 @@ const batt = new THREE.Points(bGeo, BATT_SOLIDO ? battSolidoMat : new THREE.Shad
   defines: PALLINI_ROSSI ? (ROSSO_PRIMA ? { PALLINI: 1, ROSSO_PRIMA: 1 } : { PALLINI: 1 }) : {},
   vertexShader: /* glsl */ `
     attribute vec3 aRandom; attribute float aSeed; attribute vec3 aColor;
-    uniform float uTime, uForm, uBurst, uPixel;
+    uniform float uTime, uForm, uBurst, uPixel, uGrana, uRetro, uSogno;
     uniform vec3 uMouse, uCenter;
-    varying vec3 vColor; varying float vHeat; varying float vA;
+    varying vec3 vColor; varying float vHeat; varying float vA; varying float vProf; varying float vSogno;
     void main(){
       float f = smoothstep(0.0, 1.0, clamp(uForm * 1.5 - aSeed * 0.5, 0.0, 1.0));
       vec3 p = mix(aRandom, position, f);
-      p += vec3(sin(uTime*0.7 + aSeed*40.0), cos(uTime*0.6 + aSeed*31.0), sin(uTime*0.5 + aSeed*17.0)) * (0.025 + (1.0-f)*0.25);
+      // sogno: un grano su dieci si stacca dalla linea e fluttua piano attorno, salendo appena
+      float sciolto = uSogno * step(0.9, fract(aSeed * 7.31));
+      p += vec3(sin(uTime*0.7 + aSeed*40.0), cos(uTime*0.6 + aSeed*31.0), sin(uTime*0.5 + aSeed*17.0)) * (0.025 + (1.0-f)*0.25 + sciolto * 0.32);
+      p.y += sciolto * fract(uTime * 0.04 + aSeed * 3.0) * 0.6 * f;
+      // sogno: la base si scioglie nel buio, l'edificio galleggia; i grani respirano, ognuno col suo tempo
+      float base = mix(1.0, smoothstep(-3.1, -1.5, position.y), f);
+      float respiro = 0.6 + 0.4 * sin(uTime * (0.5 + aSeed * 0.7) + aSeed * 60.0);
+      vSogno = mix(1.0, (0.2 + 0.8 * base) * respiro * (1.0 - sciolto * 0.45), uSogno);
       vec4 wp = modelMatrix * vec4(p, 1.0);
       vec2 d = wp.xy - uMouse.xy;
       float dist = length(d);
@@ -1133,17 +1342,21 @@ const batt = new THREE.Points(bGeo, BATT_SOLIDO ? battSolidoMat : new THREE.Shad
       wp.xyz += normalize(wp.xyz - uCenter + 1e-4) * uBurst * (1.0 + aSeed * 4.0);
       vec4 mv = viewMatrix * wp;
       gl_Position = projectionMatrix * mv;
-      gl_PointSize = (2.2 + aSeed * 2.2) * uPixel * (10.0 / -mv.z);
+      // quanto il grano sta davanti rispetto al centro dell'edificio: dietro, più piccolo e tenue
+      float cz = (viewMatrix * vec4(uCenter, 1.0)).z;
+      vProf = mix(1.0, smoothstep(-1.1, 0.9, mv.z - cz), f);
+      gl_PointSize = (2.2 + aSeed * 2.2) * uGrana * uPixel * (10.0 / -mv.z) * mix(1.0 - (1.0 - uRetro) * 0.45, 1.0, vProf) * (1.0 + 0.7 * uSogno);
       vColor = aColor; vHeat = push; vA = 0.45 + aSeed * 0.55;
     }`,
   fragmentShader: /* glsl */ `
-    uniform vec3 uHeat; uniform float uOpacity, uLuce;
-    varying vec3 vColor; varying float vHeat; varying float vA;
+    uniform vec3 uHeat; uniform float uOpacity, uLuce, uRetro, uSogno;
+    varying vec3 vColor; varying float vHeat; varying float vA; varying float vProf; varying float vSogno;
     void main(){
       float r = length(gl_PointCoord - 0.5);
     #ifdef PALLINI
       // pallino pieno con il bordo appena morbido e un punto di luce in alto a sinistra, come lo smalto della L
-      float a = smoothstep(0.5, 0.42, r);
+      // sogno: il bordo si fa alone, il grano non è più una perla ma un punto di luce velato
+      float a = mix(smoothstep(0.5, 0.42, r), pow(smoothstep(0.5, 0.0, r), 1.6), uSogno);
      #ifdef ROSSO_PRIMA
       float lucido = smoothstep(0.22, 0.0, length(gl_PointCoord - vec2(0.36, 0.34)));
       vec3 c = mix(vColor, uHeat, vHeat * 0.5) + vec3(1.0, 0.8, 0.72) * lucido * 0.18;
@@ -1160,7 +1373,7 @@ const batt = new THREE.Points(bGeo, BATT_SOLIDO ? battSolidoMat : new THREE.Shad
       vec3 c = base * diff + vColor * vec3(1.6, 0.55, 0.45) * dentro;
       c += vec3(1.0, 0.86, 0.78) * spec * (0.25 + 0.55 * vA);
      #endif
-      gl_FragColor = vec4(c, a * uOpacity);
+      gl_FragColor = vec4(c, a * uOpacity * mix(uRetro, 1.0, vProf) * vSogno);
     #else
       float a = smoothstep(0.5, 0.0, r);
       vec3 c = mix(vColor, uHeat * 1.6, vHeat);
@@ -1170,6 +1383,26 @@ const batt = new THREE.Points(bGeo, BATT_SOLIDO ? battSolidoMat : new THREE.Shad
 }));
 batt.position.z = battZ;
 scene.add(batt);
+// il filo di luce del Battistero disegnato: figlio di batt, così gira con lui; si accende quando i pallini sono posati
+let battFilo = null;
+if (BATT_FILO) {
+  const fp = new Float32Array(BATT_SEGMENTI.length * 6);
+  BATT_SEGMENTI.forEach(([a, b], i) => fp.set([a.x, a.y, a.z, b.x, b.y, b.z], i * 6));
+  const fg = new THREE.BufferGeometry();
+  fg.setAttribute('position', new THREE.BufferAttribute(fp, 3));
+  // crema un poco sopra la soglia del bagliore, così il filo brilla senza diventare bianco.
+  // Le linee del lato dietro si vedono appena: tutte uguali sembrava una gabbia, così torna la profondità
+  battFilo = new THREE.LineSegments(fg, new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: COL.crema.clone().multiplyScalar(1.25) }, uOpacity: { value: 0 }, uZc: { value: 0 } },
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `uniform float uZc; varying float vDavanti;
+      void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vDavanti = smoothstep(-1.2, 1.2, mv.z - uZc); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform vec3 uColor; uniform float uOpacity; varying float vDavanti;
+      void main(){ gl_FragColor = vec4(uColor, uOpacity * mix(0.18, 1.0, vDavanti)); }`,
+  }));
+  battFilo.userData.centro = new THREE.Vector3();
+  batt.add(battFilo);
+}
 
 // scintille: quando il puntatore esce dal Battistero, una manciata di grani schizza via.
 // Sono grani a parte, la struttura resta intera.
@@ -1739,8 +1972,17 @@ function frame(time) {
     bUni.uForm.value = ease(seg(p, 0.7, 0.86));
     bUni.uOpacity.value = seg(p, 0.66, 0.74) * (1 - seg(p, 0.92, 0.98) * 0.7);
     bUni.uBurst.value *= 0.93;
+    // il filo si accende nell'ultimo tratto, quando i pallini sono quasi tutti posati; se il Battistero scoppia, si spegne
+    if (battFilo) {
+      // solo un bagliore dietro i pallini (0,22): pieno faceva righe e i pallini sparivano
+      battFilo.material.uniforms.uOpacity.value = 0.11 * seg(bUni.uForm.value, 0.82, 1) * bUni.uOpacity.value * Math.max(0, 1 - bUni.uBurst.value * 2);
+      // profondità del centro dell'edificio vista dalla camera: ciò che sta più lontano è il lato dietro
+      const c = battFilo.userData.centro.copy(batt.position).applyMatrix4(camera.matrixWorldInverse);
+      battFilo.material.uniforms.uZc.value = c.z;
+    }
     batt.rotation.y += dt * 0.08;
-    batt.rotation.x = mouseS.y * 0.12;
+    // 21/12: il Battistero fedele si inclina verso chi guarda, come nella prima immagine di Gemini, così si vedono cupola e parapetto; ?inclina= per provare
+    batt.rotation.x = mouseS.y * 0.12 + BATT_INCLINA;
     ray.setFromCamera(mouse, camera);
     if (pointerSeen && ray.ray.intersectPlane(battPlane, tmpV)) {
       bUni.uMouse.value.lerp(tmpV, 0.25);
