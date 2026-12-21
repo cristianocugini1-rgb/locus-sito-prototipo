@@ -255,6 +255,7 @@ figcaption { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1
 .foot { padding: 14vh var(--pad) 8vh; text-align: center; }
 .foot .motto { font-family: 'EB Garamond', serif; font-size: clamp(24px, 2.6vw, 38px); margin: 0 0 20px; }
 .foot p { font-size: 12px; opacity: .5; letter-spacing: .04em; }
+.foot .crediti { margin-top: -4px; opacity: .4; }
 .foot a { display: inline-block; margin-top: 28px; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; text-decoration: none; border: 1px solid rgba(245, 228, 203, .35); padding: 14px 24px; transition: background .6s, color .6s; }
 .foot a:hover { background: var(--crema); color: var(--nero); }
 

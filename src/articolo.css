@@ -21,4 +21,5 @@ a { color: inherit; }
 .attesa { font-family: 'EB Garamond', serif; font-style: italic; font-size: 22px; opacity: .7; }
 .piede { text-align: center; padding: 8vh var(--pad) 10vh; border-top: 1px solid rgba(245, 228, 203, .15); }
 .piede .motto { font-family: 'EB Garamond', serif; font-size: 24px; margin: 0 0 18px; }
+.piede .crediti { font-size: 12px; letter-spacing: .04em; opacity: .4; margin: 0 0 22px; }
 .piede a { font-size: 12px; letter-spacing: .28em; text-transform: uppercase; text-decoration: none; opacity: .75; }
