@@ -45,14 +45,27 @@ export const FORMATI = {
       ['150', 'persone a serata'],
       ['1.500', 'presenze in dieci edizioni'],
     ],
+    // la cronologia: data, tema, luogo, locandina. Date e luoghi dalle locandine (Drive di Locus, COMUNICAZIONE; il Successo dal post Instagram del 3/12/2026).
+    // "Il Bere": la locandina dice 16 gennaio 2024, ma è un giovedì solo nel 2025 e così il Cibo torna l'undicesima (2025 approvato da Cristiano il 21/12).
+    // "La Protesta": la cartella del Drive dice 20.09.2025, la locandina 20 novembre 2025 (un giovedì): vale la locandina.
+    datesTitle: 'Tutte le edizioni',
+    datesNote: 'Tocca una locandina per vederla intera.',
     dates: [
-      ['26 febbraio 2026', 'Il Perdono', 'Borgo Santa Brigida 5/A.'],
-      ['23 aprile 2026', 'Libertà', '"Pensati libero. Poi iscriviti." Borgo Santa Brigida 5/a.'],
-      ['25 giugno 2026', 'Vol. 10: La Bellezza', 'Da Avèrt, al Parco Vero Pellegrini.'],
-      ['29 ottobre 2026', 'Vol. 11: Il Cibo', 'Ospiti di The Hub.'],
+      ['3 ottobre 2024', "L'Intelligenza Artificiale", 'Italia Veloce, via Dalmazia 3. Con Dailab.', img('bolla/2024-10-ai.jpg')],
+      ['16 gennaio 2025', 'Il Bere', 'Colonne 28.', img('bolla/2025-01-bere.jpg')],
+      ['27 marzo 2025', 'La Felicità', 'Colonne 28.', img('bolla/2025-03-felicita.jpg')],
+      ['26 giugno 2025', 'Il Sesso', 'Colonne 28.', img('bolla/2025-06-sesso.jpg')],
+      ['24 luglio 2025', 'La Droga', 'Da Avèrt. Con Dailab.', img('bolla/2025-07-droga.jpg')],
+      ['23 ottobre 2025', 'I Soldi', 'Colonne 28.', img('bolla/2025-10-soldi.jpg')],
+      ['20 novembre 2025', 'La Protesta', 'Colonne 28.', img('bolla/2025-11-protesta.jpg')],
+      ['26 febbraio 2026', 'Il Perdono', 'Borgo Santa Brigida 5/A.', img('bolla/2026-02-perdono.jpg')],
+      ['23 aprile 2026', 'Libertà', '"Pensati libero. Poi iscriviti." Borgo Santa Brigida 5/a.', img('locandina-liberta.jpg')],
+      ['25 giugno 2026', 'Vol. 10: La Bellezza', 'Da Avèrt, al Parco Vero Pellegrini.', img('locandina-bellezza.jpg')],
+      ['29 ottobre 2026', 'Vol. 11: Il Cibo', 'Ospiti di The Hub.', img('locandina-cibo.jpg')],
+      ['9 dicembre 2026', 'Vol. 12: Il Successo', 'Conquista, equilibrio o trappola? Da The Hub.', img('bolla/2026-12-successo.jpg')],
     ],
-    photos: [img('locandina-perdono.jpg'), img('locandina-liberta.jpg'), img('locandina-bellezza.jpg'), img('locandina-cibo.jpg'), img('tavoli-cibo.jpg'), img('grazie-bolla-11.jpg'), img('evento-palco.jpg')],
-    source: 'Fonte: Locus, presentazione agli stakeholder, ottobre 2026 (numeri) · post Instagram @locus_parma (date e luoghi)',
+    photos: [img('tavoli-cibo.jpg'), img('grazie-bolla-11.jpg'), img('evento-palco.jpg')],
+    source: 'Fonte: Locus, presentazione agli stakeholder, ottobre 2026 (numeri) · locandine delle edizioni e post Instagram @locus_parma (date e luoghi)',
     cta: [['Gli appuntamenti', '#futuro'], ['Gli eventi passati', '#eventi']],
   },
 

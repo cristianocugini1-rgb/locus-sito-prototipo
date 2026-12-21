@@ -320,7 +320,8 @@ figcaption { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1
   border: 1px solid rgba(245, 228, 203, .45); background: rgba(20, 4, 4, .55); backdrop-filter: blur(8px);
   opacity: 0; transform: translateX(-24px) scale(.8); transition: opacity .6s .5s, transform .9s .5s var(--ease), background .4s;
 }
-@media (max-width: 560px) { .sheet-x { width: 54px; height: 54px; margin-top: -27px; left: 8px; } }
+/* sul telefono, a metà schermo copriva il testo delle righe: dal 21/12 sta in alto a destra */
+@media (max-width: 560px) { .sheet-x { width: 50px; height: 50px; top: calc(14px + env(safe-area-inset-top)); margin-top: 0; left: auto; right: 14px; transform: translateY(-16px) scale(.8); } }
 #sheet.open .sheet-x { opacity: 1; transform: none; }
 .sheet-x:hover { background: var(--crema); }
 .sheet-x span { position: absolute; left: 30%; right: 28%; top: 50%; height: 1.5px; margin-top: -.75px; background: var(--crema); transition: background .4s, border-color .4s; }
@@ -368,6 +369,23 @@ figcaption { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1
 .sh-dates time { grid-row: span 2; font-family: 'EB Garamond', serif; font-style: italic; font-size: 20px; opacity: .75; }
 .sh-dates h3 { font-size: 22px; margin: 0 0 4px; }
 .sh-dates p { margin: 0; opacity: .78; }
+/* cronologia con le locandine (Grande Bolla): miniatura a destra, intera al tocco */
+.sh-dates-note { margin: -6px 0 22px; font-family: 'EB Garamond', serif; font-style: italic; font-size: 18px; opacity: .65; }
+.sh-dates.con-locandine li { grid-template-columns: 220px 1fr auto; align-items: center; }
+.sh-dates.con-locandine time { align-self: center; }
+.sh-dates.con-locandine h3 { align-self: end; }
+.sh-dates.con-locandine p { align-self: start; }
+.sh-loc { grid-column: 3; grid-row: 1 / span 2; width: clamp(76px, 7vw, 104px); padding: 0; line-height: 0; /* proporzioni vere: quadrate o 4:5, niente tagli */ border: 1px solid rgba(245, 228, 203, .22); background: #140404; overflow: hidden; cursor: zoom-in; transition: transform .6s var(--ease), border-color .4s; }
+.sh-loc img { width: 100%; height: auto; display: block; transition: transform 1s var(--ease); }
+.sh-dates li:hover .sh-loc, .sh-loc:focus-visible { transform: rotate(-2deg) scale(1.06); border-color: rgba(245, 228, 203, .6); }
+.sh-loc:hover img { transform: scale(1.08); }
+.sh-loc:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.sh-zoom { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 6vh 5vw; background: rgba(20, 4, 4, .88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: 0; transition: opacity .35s; cursor: zoom-out; }
+.sh-zoom.on { opacity: 1; }
+.sh-zoom img { max-width: min(88vw, 720px); max-height: 82vh; width: auto; height: auto; object-fit: contain; box-shadow: 0 30px 80px rgba(0, 0, 0, .55); transform: scale(.94); transition: transform .45s var(--ease); }
+.sh-zoom.on img { transform: none; }
+.sh-zoom-x { position: absolute; top: calc(22px + env(safe-area-inset-top)); right: 22px; padding: 12px 20px; background: none; border: 1px solid rgba(245, 228, 203, .5); color: #f5e4cb; font-size: 12px; letter-spacing: .25em; text-transform: uppercase; cursor: pointer; }
+.sh-zoom-x:hover, .sh-zoom-x:focus-visible { background: #f5e4cb; color: var(--nero); }
 .sh-photos { display: flex; gap: 18px; margin: 12vh calc(var(--pad) * -1) 0; padding: 20px var(--pad) 40px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .sh-photos::-webkit-scrollbar { display: none; }
 .sh-photos figure { flex: 0 0 min(340px, 72vw); aspect-ratio: 4 / 5; margin: 0; overflow: hidden; scroll-snap-align: center; transform: rotate(calc(var(--k) * 1.5deg)) translateY(calc(var(--k) * 14px)); transition: transform 1s var(--ease); }
@@ -561,6 +579,10 @@ figcaption { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1
   .caffe-cifre a { flex: 1 0 64px; }
   .sh-dates li { grid-template-columns: 1fr; }
   .sh-dates time { grid-row: auto; }
+  /* sul telefono la locandina resta a destra, accanto a data, tema e luogo uno sotto l'altro */
+  .sh-dates.con-locandine li { grid-template-columns: 1fr auto; column-gap: 18px; }
+  .sh-dates.con-locandine time, .sh-dates.con-locandine h3, .sh-dates.con-locandine p { grid-column: 1; align-self: auto; }
+  .sh-loc { grid-column: 2; grid-row: 1 / span 3; align-self: center; width: 78px; }
 }
 @media (max-width: 560px) {
   .nav { padding-top: calc(16px + env(safe-area-inset-top)); }

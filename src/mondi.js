@@ -7,6 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { ALONI_GLSL, ROSSO_LOCUS, mouseMorbido, avanzaMouse } from './fondo-rosso.js';
 
 const Q = new URLSearchParams(location.search);
+const OMBRA = Q.has('ombra') ? Number(Q.get('ombra')) : null;
 export const FILO_ORO = Q.get('filo') !== 'rosso'; // dal 10/11 d'oro; rossi con ?filo=rosso
 const MODELLI = `${import.meta.env.BASE_URL}modelli/`;
 
@@ -113,12 +114,12 @@ export function creaMondi(scene, { ringZ, small }) {
   /* cielo ------------------------------------------------------------ */
   // dal 21/12/2026 il cielo è il fondo di Chi siamo (aloni rossi sullo schermo, src/fondo-rosso.js) lungo tutto il percorso
   const skyUni = { uTop: { value: AMB[0].top.clone() }, uMid: { value: AMB[0].mid.clone() }, uBot: { value: AMB[0].bot.clone() },
-    uAloni: { value: 1 }, uTime: { value: 0 }, uAsp: { value: 1 }, uMouse: { value: new THREE.Vector2(0.5, 0.5) }, uTinta: { value: new THREE.Vector3(...ROSSO_LOCUS) } };
+    uAloni: { value: 1 }, uTime: { value: 0 }, uAsp: { value: 1 }, uMouse: { value: new THREE.Vector2(0.5, 0.5) }, uTinta: { value: new THREE.Vector3(...ROSSO_LOCUS) }, uOmbra: { value: OMBRA ?? (innerWidth < innerHeight ? 1 : 0) } };
   const sky = new THREE.Mesh(new THREE.SphereGeometry(80, 48, 24), new THREE.ShaderMaterial({
     uniforms: skyUni, side: THREE.BackSide, depthWrite: false,
     vertexShader: `varying vec3 vD; varying vec4 vClip; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); vClip = gl_Position; }`,
     fragmentShader: /* glsl */ ALONI_GLSL + `
-      uniform vec3 uTop, uMid, uBot, uTinta; uniform float uAloni, uTime, uAsp; uniform vec2 uMouse; varying vec3 vD; varying vec4 vClip;
+      uniform vec3 uTop, uMid, uBot, uTinta; uniform float uAloni, uTime, uAsp, uOmbra; uniform vec2 uMouse; varying vec3 vD; varying vec4 vClip;
       void main(){
         float y = vD.y;
         vec3 c = y > 0.0 ? mix(uMid, uTop, smoothstep(0.0, 0.55, y)) : mix(uMid, uBot, smoothstep(0.0, 0.55, -y));
@@ -127,6 +128,9 @@ export function creaMondi(scene, { ringZ, small }) {
           // gli aloni escono nei colori dello schermo: qui si torna ai valori lineari, che il sito converte alla fine
           vec3 a = pow(aloni(uv, uAsp, uMouse, uTime, 0.0, uTinta), vec3(2.2));
           c = mix(c, a, uAloni);
+          // ombra morbida al centro, dietro la L: sul telefono l'alone rosso le finiva dietro e la L rossa spariva
+          vec2 q = (uv - 0.5) * vec2(uAsp, 1.0);
+          c *= mix(1.0 - 0.72 * uOmbra, 1.0, smoothstep(0.06, 0.4, length(q)));
         }
         gl_FragColor = vec4(c, 1.0);
       }`,
@@ -326,6 +330,9 @@ export function creaMondi(scene, { ringZ, small }) {
     skyUni.uTime.value = t;
     skyUni.uAsp.value = innerWidth / innerHeight;
     skyUni.uMouse.value.set(mouseMorbido[0], mouseMorbido[1]);
+    // dal 21/12: ombra dietro la L solo con lo schermo in verticale e solo prima del primo cerchio (?ombra=0 la toglie, ?ombra=1 la forza)
+    const ombraVuole = (OMBRA ?? (innerWidth < innerHeight ? 1 : 0)) * (k === 0 ? 1 : 0);
+    skyUni.uOmbra.value += (ombraVuole - skyUni.uOmbra.value) * m;
     dustMat.color.lerp(AMB[k].dust, m);
     ringLight.color.lerp(AMB[k].light, m);
     sky.position.copy(camera.position);

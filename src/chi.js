@@ -479,9 +479,12 @@ function sheetHTML(f) {
     <div class="sh-block" data-sr>${f.numbersTitle ? `<p class="kicker">${f.numbersTitle}</p>` : ''}
       <div class="sh-nums${f.numbersList ? ' list' : ''}">${f.numbers.map(([n, l], i) => `<div data-sr style="--d:${0.1 * i}s"><b>${n}</b><span>${l}</span></div>`).join('')}</div></div>` : '';
   const quote = f.quote ? `<blockquote class="sh-quote" data-sr>${f.quote}</blockquote>` : '';
+  // la quarta voce di una data, se c'è, è la locandina: si vede piccola accanto e intera al tocco
+  const conLocandine = f.dates?.some((d) => d[3]);
   const dates = f.dates ? `
-    <div class="sh-block" data-sr><p class="kicker">Le date</p>
-      <ol class="sh-dates">${f.dates.map(([d, h, p], i) => `<li data-sr style="--d:${0.08 * i}s"><time>${d}</time><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></div>` : '';
+    <div class="sh-block" data-sr><p class="kicker">${f.datesTitle || 'Le date'}</p>${f.datesNote && conLocandine ? `<p class="sh-dates-note">${f.datesNote}</p>` : ''}
+      <ol class="sh-dates${conLocandine ? ' con-locandine' : ''}">${f.dates.map(([d, h, p, loc], i) => `<li data-sr style="--d:${Math.min(i, 5) * 0.06}s"><time>${d}</time><h3>${h}</h3><p>${p}</p>${loc ? `<button type="button" class="sh-loc" data-loc="${loc}" data-alt="La locandina di ${h.replace(/"/g, '&quot;')}" aria-label="Vedi la locandina di ${h.replace(/"/g, '&quot;')}"><img src="${loc}" alt="" loading="lazy" /></button>` : ''}</li>`).join('')}</ol></div>
+    ${conLocandine ? '<div class="sh-zoom" hidden><img alt="" /><button type="button" class="sh-zoom-x" aria-label="Chiudi la locandina">Chiudi</button></div>' : ''}` : '';
   const photos = f.photos ? `
     <div class="sh-photos" data-sr>${f.photos.map((src, i) => `<figure style="--k:${(i % 3) - 1}"><img src="${src}" alt="" loading="lazy" /></figure>`).join('')}</div>` : '';
   const cta = f.cta ? `<div class="sh-cta" data-sr>${f.cta.map(([l, h]) => `<a href="${h}" ${h.startsWith('http') ? 'target="_blank" rel="noopener"' : 'data-sheet-go'}>${l}</a>`).join('')}</div>` : '';
@@ -526,6 +529,38 @@ function openSheet(card) {
     setTimeout(() => vai(a.getAttribute('href')), 700);
   }));
   setTimeout(() => $('.sheet-x', sheet).focus({ preventScroll: true }), 500);
+  // locandine della cronologia: un tocco la apre intera, un altro tocco (o Esc) la richiude
+  const zoom = $('.sh-zoom', sheetBody);
+  if (zoom) {
+    const zImg = $('img', zoom);
+    $$('.sh-loc', sheetBody).forEach((b) => b.addEventListener('click', () => {
+      zImg.src = b.dataset.loc;
+      zImg.alt = b.dataset.alt;
+      zoom.hidden = false;
+      zoom.dataset.da = String($$('.sh-loc', sheetBody).indexOf(b));
+      requestAnimationFrame(() => zoom.classList.add('on'));
+      $('.sh-zoom-x', zoom).focus({ preventScroll: true });
+      // anche la locandina aperta è un passo della cronologia: sul telefono il tasto indietro chiude lei, non la scheda
+      history.pushState({ ...(history.state || {}), loc: 1 }, '');
+    }));
+    zoom.addEventListener('click', () => chiudiLocandina());
+    // con la locandina aperta il Tab resta sul tasto Chiudi, non va sotto il velo
+    zoom.addEventListener('keydown', (e) => { if (e.key === 'Tab') { e.preventDefault(); $('.sh-zoom-x', zoom).focus(); } });
+  }
+}
+function chiudiLocandina() {
+  const zoom = $('.sh-zoom', sheetBody);
+  if (!zoom || zoom.hidden) return false;
+  if (history.state?.loc) history.back(); // il popstate la nasconde
+  else nascondiLocandina();
+  return true;
+}
+function nascondiLocandina() {
+  const zoom = $('.sh-zoom', sheetBody);
+  if (!zoom || zoom.hidden) return;
+  zoom.classList.remove('on');
+  setTimeout(() => { zoom.hidden = true; }, 350);
+  $$('.sh-loc', sheetBody)[Number(zoom.dataset.da)]?.focus({ preventScroll: true });
 }
 // la scheda aperta è un passo della cronologia: il tasto indietro la chiude invece di cambiare pagina
 function closeSheet() {
@@ -535,7 +570,9 @@ function closeSheet() {
 }
 addEventListener('popstate', (e) => {
   const s = e.state || {};
-  if (sheetOpen && !s.sheet) { chiudi(); return; }
+  if (sheetOpen && !s.sheet) { nascondiLocandina(); chiudi(); return; }
+  if (sheetOpen && !s.loc) nascondiLocandina();
+  if (sheetOpen) return;
   // avanti e indietro tra ingresso e stanze
   const st = 'stanza' in s ? s.stanza : (leggiAncora(location.hash)?.stanza ?? null);
   if (!s.sheet && st !== stanzaOra) { passa(st, { storia: false, sezione: leggiAncora(location.hash)?.sezione || null }); return; }
@@ -557,7 +594,7 @@ $$('.card[data-format]').forEach((c) => {
   c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet(c); } });
 });
 $('.sheet-x', sheet).addEventListener('click', closeSheet);
-addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !chiudiLocandina()) closeSheet(); });
 // nella scheda la copertina si allontana scorrendo
 sheetScroll.addEventListener('scroll', () => {
   sheet.style.setProperty('--sy', sheetScroll.scrollTop.toFixed(1));
