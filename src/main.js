@@ -359,8 +359,8 @@ const lMat = new THREE.MeshPhysicalMaterial({
 // dal 21/12: sul telefono la L restava ferma con la faccia in ombra (niente mouse che la gira verso le luci)
 // e spariva rosso su rosso. Lì lo smalto brilla un poco da dentro; ?accesa=0 la spegne, ?accesa=1 la accende anche sul computer
 const L_ACCESA = Q.has('accesa') ? Q.get('accesa') !== '0' : (isTouch || innerWidth < innerHeight);
-// 21/12 pomeriggio: da 0,55 a 0,4, Cristiano la voleva appena più scura sul telefono (sotto lo 0,3 si rischia di nuovo rosso su rosso)
-if (L_ACCESA) { lMat.emissive.set('#c0180c'); lMat.emissiveIntensity = 0.4; }
+// 21/12 pomeriggio: da 0,55 a 0,4 e poi a 0,32, Cristiano la voleva più scura sul telefono (sotto lo 0,3 si rischia di nuovo rosso su rosso)
+if (L_ACCESA) { lMat.emissive.set('#c0180c'); lMat.emissiveIntensity = 0.32; }
 // dall'11/11 in prova: la L di carta, la stessa carta rossa dei cigni (cotta in Blender, blender/carta-texture.py).
 // Spigoli netti, come un cartoncino piegato; niente riflessi dello studio.
 // Il 10/11 Cristiano ha preferito lo smalto: la carta resta solo per confronto, con ?l=carta.
