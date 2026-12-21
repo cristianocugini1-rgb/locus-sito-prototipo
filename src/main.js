@@ -342,9 +342,11 @@ function makeL(seg = 12) {
 const lMat = new THREE.MeshPhysicalMaterial({
   color: '#8a0603',
   metalness: 0,
-  roughness: 0.22,
+  // dal 21/12: con la vernice a 0,03 lo smusso sottile degli spigoli faceva un filo di luce più stretto di un pixel,
+  // che lo schermo spezzava in trattini chiari (soprattutto sul telefono). Un poco più morbida, il filo diventa continuo
+  roughness: 0.26,
   clearcoat: 1,
-  clearcoatRoughness: 0.03,
+  clearcoatRoughness: 0.1,
   specularIntensity: 1,
   specularColor: new THREE.Color('#ffd9c8'),
   sheen: 0.4,
@@ -410,7 +412,10 @@ hero.add(backGlow);
 
 // gli angoli del mirino, come nel logo
 const brackets = new THREE.Group();
-const brMat = lMat; // stesso smalto rosso della L
+// stesso smalto rosso della L, ma con la vernice lucida di prima del 21/12: più morbida, su di loro tirava all'arancione
+const brMat = lMat.clone();
+brMat.roughness = 0.22;
+brMat.clearcoatRoughness = 0.03;
 const corners = [];
 [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([sx, sy]) => {
   const g = new THREE.Group();
@@ -672,6 +677,9 @@ RINGS.forEach((r, i) => {
   // dal 10/11 i cerchi sono tubi a sezione tonda, nello stesso smalto rosso della L (con ?luce si torna ai cerchi di luce)
   const tubeMat = lMat.clone();
   tubeMat.transparent = true;
+  // la vernice più morbida del 21/12 serve solo alla L: sui cerchi tirava all'arancione, qui resta quella lucida di prima
+  tubeMat.roughness = 0.22;
+  tubeMat.clearcoatRoughness = 0.03;
   // un po' di luce sul lato interno del tubo, quello che guarda il centro del cerchio, come su Igloo
   const uInner = { value: new THREE.Color() };
   tubeMat.onBeforeCompile = (sh) => {
