@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#210605" />
+  <meta name="robots" content="noindex" />
+  <title>Locus beta · Dicci cosa va e cosa no</title>
+  <meta name="description" content="Stai provando la versione beta del sito di Locus. Qui ci racconti cosa funziona, cosa no e cosa cambieresti." />
+  <meta property="og:title" content="Locus beta · Dicci cosa va e cosa no" />
+  <meta property="og:description" content="Prova il nuovo sito di Locus e raccontaci tutto: bastano due minuti." />
+  <meta property="og:image" content="https://cristianocugini1-rgb.github.io/locus-sito-prototipo/anteprima-social.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232b0d0c'/%3E%3Cpath d='M9 6h6v16h9v4H9z' fill='%23d0462e'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/src/beta.css" />
+</head>
+<body>
+  <div class="aloni" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <header class="testata">
+    <a class="marchio" href="./" aria-label="Apri il sito di Locus">
+      <img src="/img/logo-locus-bianco.png" alt="Locus" />
+    </a>
+    <span class="bollino">Beta</span>
+  </header>
+
+  <main>
+    <!-- apertura -->
+    <section class="apertura">
+      <p class="kicker">Versione beta · dicembre 2026</p>
+      <h1>Il sito è nuovo.<br /><span>Mettilo alla prova.</span></h1>
+      <p class="sotto">Stai vedendo Locus prima di tutti. Ci serve il tuo occhio: quello che funziona, quello che si inceppa, quello che non si capisce. Anche le cose piccole. Soprattutto quelle.</p>
+      <div class="bottoni">
+        <a class="btn pieno" href="./" target="_blank" rel="noopener">Apri il sito beta <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="#segnala">Lascia una segnalazione</a>
+      </div>
+    </section>
+
+    <!-- come funziona -->
+    <section class="passi" aria-label="Come funziona">
+      <article>
+        <b>01</b>
+        <h2>Esplora</h2>
+        <p>Apri il sito in un'altra scheda e giraci come faresti di solito. Dal telefono e, se puoi, anche dal computer.</p>
+      </article>
+      <article>
+        <b>02</b>
+        <h2>Segnala</h2>
+        <p>Ogni volta che qualcosa ti colpisce, nel bene o nel male, torna qui e scrivilo. Una cosa per volta, quante ne vuoi.</p>
+      </article>
+      <article>
+        <b>03</b>
+        <h2>Chiudi</h2>
+        <p>Alla fine lasciaci un giudizio d'insieme: un voto, la cosa che ti è piaciuta di più e quella che cambieresti per prima.</p>
+      </article>
+    </section>
+
+    <!-- chi sei -->
+    <section class="riquadro chi" aria-labelledby="t-chi">
+      <div class="riquadro-testa">
+        <p class="kicker">Facoltativo</p>
+        <h2 id="t-chi">Chi sei</h2>
+        <p class="aiuto">Se lasci nome ed email possiamo chiederti un dettaglio o dirti quando abbiamo sistemato. Li ricordiamo su questo dispositivo, così non li riscrivi.</p>
+      </div>
+      <div class="campi due">
+        <label>Nome<input id="nome" type="text" maxlength="80" autocomplete="name" placeholder="Come ti chiami" /></label>
+        <label>Email<input id="email" type="email" maxlength="200" autocomplete="email" placeholder="nome@esempio.it" /></label>
+      </div>
+    </section>
+
+    <!-- segnalazione -->
+    <section class="riquadro" id="segnala" aria-labelledby="t-segnala">
+      <div class="riquadro-testa">
+        <p class="kicker">Una cosa per volta</p>
+        <h2 id="t-segnala">Nuova segnalazione</h2>
+      </div>
+
+      <form id="modulo" novalidate>
+        <fieldset>
+          <legend><span class="n">1</span> Dove l'hai notato?</legend>
+          <div class="scelte" id="pagine" role="radiogroup" aria-label="Pagina"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n">2</span> Di che cosa si tratta?</legend>
+          <div class="tipi" id="tipi" role="radiogroup" aria-label="Tipo di segnalazione"></div>
+        </fieldset>
+
+        <fieldset id="blocco-gravita" hidden>
+          <legend><span class="n">3</span> Quanto pesa?</legend>
+          <div class="gravita" id="gravita" role="radiogroup" aria-label="Gravità"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n" id="n-racconta">3</span> Raccontaci</legend>
+          <textarea id="testo" rows="6" maxlength="4000" placeholder="Scegli prima dove e che cosa: ti suggeriamo come raccontarlo."></textarea>
+          <p class="conta"><span id="caratteri">0</span> / 4000</p>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="n" id="n-dispositivo">4</span> Da cosa stai guardando?</legend>
+          <div class="scelte" id="dispositivi" role="radiogroup" aria-label="Dispositivo"></div>
+          <p class="aiuto">L'abbiamo riconosciuto da soli: cambialo se non è giusto.</p>
+        </fieldset>
+
+        <label class="miele" aria-hidden="true">Non compilare<input id="miele" type="text" tabindex="-1" autocomplete="off" /></label>
+
+        <div class="invio">
+          <button class="btn pieno" type="submit" id="invia">Invia segnalazione</button>
+          <p class="esito" id="esito" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="inviate" id="inviate" hidden>
+        <h3>Le tue segnalazioni <span class="quante" id="quante">0</span></h3>
+        <ol id="lista"></ol>
+      </div>
+    </section>
+
+    <!-- giudizio finale -->
+    <section class="riquadro finale" id="giudizio" aria-labelledby="t-giudizio">
+      <div class="riquadro-testa">
+        <p class="kicker">Quando hai finito</p>
+        <h2 id="t-giudizio">Il tuo giudizio</h2>
+        <p class="aiuto">Un voto all'esperienza nel suo insieme, più due righe. Bastano due minuti.</p>
+      </div>
+      <form id="modulo-finale" novalidate>
+        <fieldset>
+          <legend>Nel complesso, com'è il sito?</legend>
+          <div class="voti" id="voti" role="radiogroup" aria-label="Voto da 1 a 5"></div>
+          <p class="voto-detto" id="voto-detto">&nbsp;</p>
+        </fieldset>
+        <div class="campi">
+          <label>La cosa che ti è piaciuta di più<textarea id="piaciuto" rows="3" maxlength="1500" placeholder="Un momento, una pagina, un dettaglio"></textarea></label>
+          <label>La prima cosa che cambieresti<textarea id="cambieresti" rows="3" maxlength="1500" placeholder="Se potessi sistemare una cosa sola"></textarea></label>
+          <label>Lo consiglieresti a un amico? Perché?<textarea id="consiglio" rows="2" maxlength="900" placeholder="Facoltativo"></textarea></label>
+        </div>
+        <div class="invio">
+          <button class="btn pieno" type="submit" id="invia-finale">Invia il giudizio</button>
+          <p class="esito" id="esito-finale" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="piede">
+    <p><b>Cosa raccogliamo.</b> Quello che scrivi, più tipo di dispositivo, browser e dimensione dello schermo, che ci servono per rifare il problema. Un codice casuale tiene insieme le segnalazioni dello stesso dispositivo, senza sapere chi sei. Niente cookie, niente tracciamento. Le segnalazioni le leggono solo le persone del direttivo che curano il sito.</p>
+    <p>Problemi con questa pagina? Scrivici a <a href="mailto:locus.parma@gmail.com">locus.parma@gmail.com</a></p>
+    <p class="firma">Locus · Parma</p>
+  </footer>
+
+  <div class="avviso" id="avviso" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/beta.js"></script>
+</body>
+</html>

@@ -14,6 +14,7 @@ export default defineConfig({
         diario: resolve(__dirname, 'diario.html'),
         manifesto: resolve(__dirname, 'manifesto.html'),
         gestione: resolve(__dirname, 'gestione.html'),
+        beta: resolve(__dirname, 'beta.html'),
       },
     },
   },

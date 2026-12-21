@@ -76,6 +76,7 @@ const SCHEDE = [
   { id: 'articoli', nome: 'Articoli', livelli: ['redazione', 'completo'], apri: () => listaArticoli() },
   { id: 'eventi', nome: 'Eventi', livelli: ['redazione', 'completo'], apri: () => eventi() },
   { id: 'messaggi', nome: 'Messaggi', livelli: ['redazione', 'completo'], apri: () => messaggi() },
+  { id: 'beta', nome: 'Beta', livelli: ['redazione', 'completo'], apri: () => beta() },
   { id: 'tessere', nome: 'Tessere', livelli: ['completo'], apri: () => tessere() },
   { id: 'bandi', nome: 'Bandi', livelli: ['completo'], apri: () => bandi() },
   { id: 'statistiche', nome: 'Statistiche', livelli: ['completo'], apri: () => statistiche() },
@@ -102,6 +103,7 @@ function costruisciSchede() {
   aggiornaConteggio();
   contaBandi();
   contaMessaggi();
+  contaBeta();
 }
 
 /* ------------------------------------------------------------------ */
@@ -872,6 +874,85 @@ async function contaMessaggi(n) {
   if (!b) return;
   if (n === undefined) {
     const { count } = await sb.from('messaggi').select('id', { count: 'exact', head: true }).eq('letto', false).eq('archiviato', false);
+    n = count || 0;
+  }
+  b.querySelector('.conta')?.remove();
+  if (n) b.insertAdjacentHTML('beforeend', ` <span class="conta">${n}</span>`);
+}
+
+/* ------------------------------------------------------------------ */
+/* beta (dal 21/12/2026): le segnalazioni dei tester da beta.html.     */
+/* Riepilogo in alto, filtri, stato e nota interna per ognuna.         */
+/* Niente cancellazioni: si archivia.                                  */
+/* ------------------------------------------------------------------ */
+const TIPI_BETA = { 'non funziona': '#ff5a3c', lento: '#FD7303', 'non si capisce': '#f2b84b', aspetto: '#c58cff', testo: '#7fc8ff', idea: '#ECFE02', 'mi piace': '#7be0a2', giudizio: '#F5E4CB' };
+const STATI_BETA = ['nuova', 'vista', 'in lavorazione', 'risolta', 'non si fa'];
+const filtroBeta = { stato: 'aperte', tipo: '', pagina: '' };
+async function beta() {
+  vista.innerHTML = `<div class="testa"><div><h2>Beta</h2>
+      <p class="aiuto">Le segnalazioni di chi prova il sito dalla pagina <a href="beta.html" target="_blank" rel="noopener">beta.html</a> (link da mandare ai tester). Gravità: 1 fastidio, 2 ostacola, 3 blocca.</p></div></div>
+    <div id="b-box">Carico…</div>`;
+  const { data, error } = await sb.from('beta_segnalazioni').select('*').order('creato_il', { ascending: false });
+  if (error) return ($('#b-box').textContent = spiegaErrore(error));
+  contaBeta(data.filter((r) => r.stato === 'nuova' && !r.archiviata).length);
+  const vive = data.filter((r) => !r.archiviata);
+  const conta = (k) => vive.reduce((m, r) => ((m[r[k]] = (m[r[k]] || 0) + 1), m), {});
+  const perTipo = conta('tipo'); const perPagina = conta('pagina');
+  const giudizi = vive.filter((r) => r.voto);
+  const media = giudizi.length ? (giudizi.reduce((a, r) => a + r.voto, 0) / giudizi.length).toFixed(1).replace('.', ',') : '·';
+  const tester = new Set(vive.map((r) => r.tester).filter(Boolean)).size;
+  const bloccanti = vive.filter((r) => r.gravita === 3 && !['risolta', 'non si fa'].includes(r.stato)).length;
+  const opz = (o, v) => Object.keys(o).sort((a, b) => o[b] - o[a]).map((k) => `<option value="${esc(k)}" ${k === v ? 'selected' : ''}>${esc(k)} (${o[k]})</option>`).join('');
+  const quando = (t) => new Date(t).toLocaleString('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const mostrate = data.filter((r) => (filtroBeta.stato === 'archivio' ? r.archiviata : !r.archiviata && (filtroBeta.stato === 'aperte' ? !['risolta', 'non si fa'].includes(r.stato) : filtroBeta.stato === 'tutte' || r.stato === filtroBeta.stato))
+    && (!filtroBeta.tipo || r.tipo === filtroBeta.tipo) && (!filtroBeta.pagina || r.pagina === filtroBeta.pagina))
+    .sort((a, b) => (b.gravita || 0) - (a.gravita || 0) || new Date(b.creato_il) - new Date(a.creato_il));
+  const scheda = (r) => `<article class="messaggio beta-s${r.stato === 'nuova' ? ' nuovo' : ''}" data-id="${r.id}" style="--c:${TIPI_BETA[r.tipo] || '#F5E4CB'}">
+      <p class="aiuto"><span class="stato tipo-b">${esc(r.tipo)}</span> <b>${esc(r.pagina)}</b>
+        ${r.gravita ? ` · gravità ${r.gravita}` : ''}${r.voto ? ` · voto ${r.voto}/5` : ''}
+        · ${quando(r.creato_il)} · ${esc(r.dispositivo || '?')} ${esc(r.schermo || '')}
+        ${r.nome ? ` · ${esc(r.nome)}` : ''} · tester ${esc(r.tester || '?')}</p>
+      <p class="testo-msg">${esc(r.testo).replace(/\n/g, '<br>')}</p>
+      <div class="azioni">
+        <select data-stato>${STATI_BETA.map((s) => `<option ${s === r.stato ? 'selected' : ''}>${s}</option>`).join('')}</select>
+        <input data-nota maxlength="2000" placeholder="nota interna (cosa si è fatto)" value="${esc(r.nota || '')}" />
+        <button data-azione="salva">Salva</button>
+        ${r.email ? `<a class="primo" href="mailto:${esc(r.email)}?subject=${encodeURIComponent('La tua segnalazione sul sito di Locus')}">Scrivi a ${esc(r.email)}</a>` : ''}
+        <button data-azione="${r.archiviata ? 'ripristina' : 'archivia'}">${r.archiviata ? 'Ripristina' : 'Archivia'}</button>
+        <span class="msg"></span>
+      </div></article>`;
+  $('#b-box').innerHTML = `
+    <div class="beta-numeri">
+      <div><b>${vive.length}</b><span>segnalazioni</span></div>
+      <div><b>${tester}</b><span>tester</span></div>
+      <div><b>${bloccanti}</b><span>bloccanti aperte</span></div>
+      <div><b>${media}</b><span>voto medio (${giudizi.length})</span></div>
+    </div>
+    <div class="beta-filtri">
+      <label>Stato<select data-f="stato">${[['aperte', 'aperte'], ['tutte', 'tutte'], ...STATI_BETA.map((s) => [s, s]), ['archivio', 'archiviate']].map(([v, n]) => `<option value="${v}" ${v === filtroBeta.stato ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+      <label>Tipo<select data-f="tipo"><option value="">tutti</option>${opz(perTipo, filtroBeta.tipo)}</select></label>
+      <label>Pagina<select data-f="pagina"><option value="">tutte</option>${opz(perPagina, filtroBeta.pagina)}</select></label>
+    </div>
+    <h3>Mostrate <span class="quanti">${mostrate.length}</span></h3>
+    ${mostrate.length ? mostrate.map(scheda).join('') : '<p class="vuoto">Nessuna segnalazione con questi filtri.</p>'}`;
+  $('#b-box').querySelectorAll('[data-f]').forEach((s) => { s.onchange = () => { filtroBeta[s.dataset.f] = s.value; beta(); }; });
+  $('#b-box').querySelectorAll('button[data-azione]').forEach((b) => {
+    b.onclick = async () => {
+      const art = b.closest('[data-id]');
+      const riga = b.dataset.azione === 'salva'
+        ? { stato: art.querySelector('[data-stato]').value, nota: art.querySelector('[data-nota]').value.trim() || null }
+        : { archiviata: b.dataset.azione === 'archivia' };
+      const { error: e } = await sb.from('beta_segnalazioni').update(riga).eq('id', art.dataset.id);
+      if (e) return scrivi(art.querySelector('.msg'), spiegaErrore(e), 'no');
+      beta();
+    };
+  });
+}
+async function contaBeta(n) {
+  const b = [...$('#schede').children].find((x) => x.dataset.id === 'beta');
+  if (!b) return;
+  if (n === undefined) {
+    const { count } = await sb.from('beta_segnalazioni').select('id', { count: 'exact', head: true }).eq('stato', 'nuova').eq('archiviata', false);
     n = count || 0;
   }
   b.querySelector('.conta')?.remove();
