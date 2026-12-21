@@ -359,7 +359,8 @@ const lMat = new THREE.MeshPhysicalMaterial({
 // dal 21/12: sul telefono la L restava ferma con la faccia in ombra (niente mouse che la gira verso le luci)
 // e spariva rosso su rosso. Lì lo smalto brilla un poco da dentro; ?accesa=0 la spegne, ?accesa=1 la accende anche sul computer
 const L_ACCESA = Q.has('accesa') ? Q.get('accesa') !== '0' : (isTouch || innerWidth < innerHeight);
-if (L_ACCESA) { lMat.emissive.set('#c0180c'); lMat.emissiveIntensity = 0.55; }
+// 21/12 pomeriggio: da 0,55 a 0,4, Cristiano la voleva appena più scura sul telefono (sotto lo 0,3 si rischia di nuovo rosso su rosso)
+if (L_ACCESA) { lMat.emissive.set('#c0180c'); lMat.emissiveIntensity = 0.4; }
 // dall'11/11 in prova: la L di carta, la stessa carta rossa dei cigni (cotta in Blender, blender/carta-texture.py).
 // Spigoli netti, come un cartoncino piegato; niente riflessi dello studio.
 // Il 10/11 Cristiano ha preferito lo smalto: la carta resta solo per confronto, con ?l=carta.
@@ -416,6 +417,9 @@ const brackets = new THREE.Group();
 const brMat = lMat.clone();
 brMat.roughness = 0.22;
 brMat.clearcoatRoughness = 0.03;
+// la luce da dentro del telefono (L_ACCESA) resta solo sulla L: sugli angoli, col bagliore, tirava all'arancione
+brMat.emissive.set(0x000000);
+brMat.emissiveIntensity = 1;
 const corners = [];
 [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([sx, sy]) => {
   const g = new THREE.Group();
