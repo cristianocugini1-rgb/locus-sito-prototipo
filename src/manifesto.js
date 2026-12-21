@@ -1,21 +1,64 @@
-// La pagina del Manifesto di Locus: gli impegni dell'associazione come un libro da sfogliare.
+// La pagina del Manifesto di Locus: il manifesto programmatico come un libro da sfogliare.
 // È il libro del Diario (stessa copertina rigida, pagine che si curvano, sommario trascinabile, src/diario.css),
-// con il testo scritto qui sotto invece degli articoli dell'archivio. Ogni impegno è una doppia pagina:
-// a sinistra il numero e l'impegno, a destra il titolo e cosa vuol dire in pratica.
+// con il testo scritto qui sotto invece degli articoli dell'archivio. Ogni capitolo è una doppia pagina:
+// a sinistra il numero e una frase del capitolo, a destra il titolo e il testo intero.
 // ?modo=rigida mostra le pagine che girano senza curvarsi; ?p=3 apre il libro a quella pagina.
 import { esc } from './testo.js';
 
-// IL TESTO DEL MANIFESTO: si cambia qui. Bozza del 21/12/2026, da rivedere con il direttivo.
-const IMPEGNI = [
-  { titolo: 'Partire dai dati', impegno: 'Ci impegniamo a raccontare Parma con i numeri, verificati e con la fonte sempre in vista.', pratica: 'Ogni carosello e ogni articolo dice da dove viene il dato. Se un numero non lo troviamo, non lo inventiamo.' },
-  { titolo: 'Parlare di quello che conta', impegno: 'Ci impegniamo a portare nel dibattito pubblico i temi di chi ha meno di 35 anni.', pratica: 'Casa, lavoro, salute mentale, costo della vita e clima: sono i temi di cui la politica parla poco e da cui partiamo noi.' },
-  { titolo: 'Unire le bolle', impegno: 'Ci impegniamo a mettere allo stesso tavolo persone che di solito non si incontrano.', pratica: 'La Grande Bolla e il Meet Up sono serate in cui ci si confronta con chi la pensa in un altro modo e si resta in contatto.' },
-  { titolo: 'Tenere le porte aperte', impegno: 'Ci impegniamo a fare di Locus un posto in cui si entra anche senza conoscere nessuno.', pratica: 'Il Meet Up è aperto a tutti, la tessera costa 15 euro l\'anno e nessun posto è per sempre: si entra e si esce da ogni livello.' },
-  { titolo: 'Abbracciare la complessità', impegno: 'Ci impegniamo a non semplificare quello che è complicato e ad ascoltare prima di rispondere.', pratica: 'Nei nostri format ognuno porta la sua idea, e lo scopo è capire meglio, non vincere la discussione.' },
-  { titolo: 'Guardare oltre l\'algoritmo', impegno: 'Ci impegniamo a fare un media che informa, invece di inseguire i like.', pratica: 'Scegliamo un tema perché riguarda la vita di chi abita a Parma, anche quando non è quello che fa più numeri.' },
-  { titolo: 'Costruire il ponte con chi decide', impegno: 'Ci impegniamo a portare le proposte nate in Locus davanti a chi governa la città.', pratica: 'A maggio 2027 il Festival, edizione zero, presenterà pubblicamente le nostre proposte a chi decide, nell\'anno di Parma Capitale europea dei giovani.' },
-  { titolo: 'Restare liberi', impegno: 'Ci impegniamo a parlare con tutti, senza portare la bandiera di nessuno.', pratica: 'Locus è un\'associazione di promozione sociale e risponde ai suoi soci, che eleggono il direttivo e approvano il bilancio.' },
-];
+// IL TESTO DEL MANIFESTO: il "Manifesto programmatico di Locus" del direttivo, parola per parola (arrivato il 21/12/2026).
+// Diviso in capitoli per il libro: i titoli e le frasi in evidenza sono presi dal testo stesso.
+const MANIFESTO = {
+  "citazione": "Pertanto così mi pare da credere sia l’uomo nato, certo non per marcire giacendo, ma per stare facendo…",
+  "autore": "L. B. Alberti",
+  "capitoli": [
+    {
+      "titolo": "Riempire il vuoto",
+      "frase": "rimettere al centro l’unico spazio in cui concretamente si costruisce il futuro: la città.",
+      "testo": [
+        "Locus è un’associazione culturale nata a Parma da un gruppo di ragazze e ragazzi in cerca di uno spazio per le proprie idee. Locus vuole rispondere a un bisogno: riempire il vuoto. Vogliamo trasformare questa mancanza di esperienze, spazi e comunità in occasione di incontro e creazione di una nuova collettività. La soluzione che proponiamo è rimettere al centro l’unico spazio in cui concretamente si costruisce il futuro: la città. Questo pensiero che ci guida noi lo chiamiamo pedagogia dei luoghi."
+      ]
+    },
+    {
+      "titolo": "Libero ma non vuoto",
+      "frase": "in un mondo di corsa, noi scegliamo di prendere fiato, guardarci intorno, parlarci e conoscere.",
+      "testo": [
+        "Il progetto nasce per coloro che sentono di non avere ancora costruito il proprio luogo e di non avere luoghi da costruire. L’obiettivo che guida Locus è dunque la creazione di uno spazio cittadino libero ma non vuoto, in cui ogni singola persona abbia modo di esprimere le proprie opinioni, conoscere e far conoscere ciò che è locale in tutte le sue forme, creare una comunità che include e contamina. Questa comunità avrà al centro il tempo libero, organizzato e condiviso: in un mondo di corsa, noi scegliamo di prendere fiato, guardarci intorno, parlarci e conoscere."
+      ]
+    },
+    {
+      "titolo": "La città, anzitutto",
+      "frase": "prendersi la responsabilità di trattare le sfide del futuro anzitutto nella dimensione locale",
+      "testo": [
+        "Nell’opinione dei soci, fondare un’associazione oggi vuol dire prendersi la responsabilità di trattare le sfide del futuro anzitutto nella dimensione locale, traducendo la riflessione in attività funzionali alla crescita della comunità cittadina. Questo obiettivo verrà perseguito con l’apertura di spazi di condivisione allo stesso tempo liberi e protetti. In particolare, Locus si propone di gestire e organizzare il tempo libero all’interno degli spazi cittadini, al fine di:"
+      ]
+    },
+    {
+      "titolo": "Gli spazi della città",
+      "frase": "gestire e organizzare il tempo libero all’interno degli spazi cittadini",
+      "testo": [],
+      "lista": [
+        "organizzare eventi che abbiano al centro la valorizzazione degli spazi, tramite mostre, concerti, attività performative ed artistiche, momenti conviviali in genere;",
+        "coinvolgere le energie degli associati e della cittadinanza per la riqualificazione degli spazi urbani;",
+        "creare un luogo che sia punto d’incontro, di contaminazione ed inclusione di tutte le persone che sentono l’esigenza di esprimersi e non hanno altri luoghi per farlo."
+      ]
+    },
+    {
+      "titolo": "Libera e paritaria",
+      "frase": "ogni energia è necessaria a costruire il nuovo che vogliamo.",
+      "testo": [
+        "La partecipazione all’associazione è assolutamente libera e paritaria. Dato il carattere in divenire del progetto, nessuna persona verrà respinta o marginalizzata perché ogni energia è necessaria a costruire il nuovo che vogliamo. È obbligatorio, coerentemente con questa visione, che nessuna associata e nessun associato discrimini, respinga, marginalizzi."
+      ]
+    },
+    {
+      "titolo": "Viva, comune, croccante",
+      "frase": "Vogliamo rendere questa città di nuovo viva, comune, croccante.",
+      "testo": [
+        "Vogliamo rendere questa città di nuovo viva, comune, croccante. Ciò che ci guida è il pensiero che ciò che c’è là fuori è anche nostro e che dipende solo da noi costruirlo. Nessuna energia nella nostra città deve andare sprecata per mancanza di spazi. Solo lavorando tutti insieme riusciremo ad imparare cosa siamo, dove viviamo e cosa ci unisce: solo così la città diventerà veramente il nostro luogo."
+      ]
+    }
+  ]
+};
+const CAPITOLI = MANIFESTO.capitoli;
 
 const BASE = import.meta.env.BASE_URL;
 const due = (n) => String(n).padStart(2, '0');
@@ -31,17 +74,20 @@ const K = 14; // strisce della pagina che si curva
 let elementi = [];
 let N = 0;
 
+// la frase in evidenza: se comincia a metà periodo, la apre il segno di omissione
+const virgolette = (f) => `«${/^[a-zà-ù]/.test(f) ? '…' : ''}${esc(f)}»`;
 function sinistra(e) {
   if (e.tipo === 'chiuso') return '';
   if (e.tipo === 'copertina') return `<div class="pg sx"></div>`; // il risguardo: carta bianca
-  if (e.tipo === 'fine') return `<div class="pg sx"><span class="grande">${due(IMPEGNI.length)}</span><p class="somm">impegni, scritti da chi fa Locus ogni giorno.</p><p class="leggi">Il manifesto di Locus · Parma</p></div>`;
-  return `<div class="pg sx"><span class="grande">${due(e.n)}</span><p class="somm impegno">${esc(e.impegno)}</p><div class="piede"><span>Il manifesto di Locus</span><span>${due(e.n)} di ${due(IMPEGNI.length)}</span></div></div>`;
+  if (e.tipo === 'fine') return `<div class="pg sx"><span class="grande">${due(CAPITOLI.length)}</span><p class="somm">capitoli, scritti da chi ha fondato Locus.</p><p class="leggi">Manifesto programmatico di Locus · Parma</p></div>`;
+  return `<div class="pg sx"><span class="grande">${due(e.n)}</span><p class="somm impegno">${virgolette(e.frase)}</p><div class="piede"><span>Il manifesto di Locus</span><span>${due(e.n)} di ${due(CAPITOLI.length)}</span></div></div>`;
 }
 function destra(e) {
   if (e.tipo === 'chiuso') return '';
-  if (e.tipo === 'copertina') return `<div class="pg dx copertina"><p class="meta" style="margin:0">Locus · Parma</p><span class="grande">Il mani&shy;festo.</span><p class="somm">Quello che ci impegniamo a fare con il nostro lavoro.</p><div class="piede"><span>dal 2026</span><span>sfoglia &rarr;</span></div></div>`;
+  if (e.tipo === 'copertina') return `<div class="pg dx copertina"><p class="meta" style="margin:0">Manifesto programmatico</p><span class="grande">Il mani&shy;festo.</span><blockquote class="epigrafe"><p>${esc(MANIFESTO.citazione)}</p><cite>${esc(MANIFESTO.autore)}</cite></blockquote><div class="piede"><span>Locus · Parma</span><span>sfoglia &rarr;</span></div></div>`;
   if (e.tipo === 'fine') return `<div class="pg dx fine"><h2>Se ti ritrovi in queste righe, c'è un posto per te.</h2><p class="somm" style="margin-top:8%">Vieni al Meet Up, il primo sabato del mese, oppure fai la tessera.</p><p class="leggi"><a href="chi-siamo.html#tesserati">Entra in Locus &rarr;</a></p><p class="leggi" style="margin-top:4%"><a href="chi-siamo.html#scrivici">Cosa ne pensi? Scrivici &rarr;</a></p></div>`;
-  return `<div class="pg dx impegno"><p class="meta">Impegno ${due(e.n)}</p><h2>${esc(e.titolo)}.</h2><p class="occ">In pratica</p><p class="somm">${esc(e.pratica)}</p></div>`;
+  const corpo = e.testo.map((t) => `<p>${esc(t)}</p>`).join('') + (e.lista ? `<ul>${e.lista.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '');
+  return `<div class="pg dx impegno"><p class="meta">Capitolo ${due(e.n)}</p><h2>${esc(e.titolo)}.</h2><div class="corpo">${corpo}</div></div>`;
 }
 
 /* ---------------- misure ---------------- */
@@ -68,7 +114,7 @@ function costruisci() {
     if (j === 0) {
       // la copertina: un piatto rigido, anche quando le pagine si curvano
       f.classList.add('piatto-copertina');
-      f.innerHTML = `<div class="faccia fronte"><div class="tavola"><img src="${BASE}img/logo-locus-bianco.png" alt="locus" /><p class="t-tit">Manifesto</p><p class="t-motto">Uniamo delle bolle. Creiamo nuovi spazi. Abbracciamo la complessità.</p></div><i class="ombra"></i></div>`
+      f.innerHTML = `<div class="faccia fronte"><div class="tavola"><img src="${BASE}img/logo-locus-bianco.png" alt="locus" /><p class="t-tit">Manifesto</p><p class="t-motto">viva, comune, croccante</p></div><i class="ombra"></i></div>`
         + `<div class="faccia retro"><div class="risguardo">${retro}</div><i class="ombra"></i></div>`;
       f._strisce = null;
     } else if (modo === 'rigida') {
@@ -270,7 +316,7 @@ function prepara() {
   elementi = [
     { tipo: 'chiuso', voce: 'Copertina' },
     { tipo: 'copertina', voce: 'Il manifesto' },
-    ...IMPEGNI.map((x, i) => ({ tipo: 'impegno', voce: x.titolo, n: i + 1, ...x })),
+    ...CAPITOLI.map((x, i) => ({ tipo: 'impegno', voce: x.titolo, n: i + 1, ...x })),
     { tipo: 'fine', voce: 'Un posto per te' },
   ];
   N = elementi.length;
