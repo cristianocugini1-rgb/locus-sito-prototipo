@@ -1,4 +1,5 @@
 import Lenis from 'lenis';
+import { avviaSmalto } from './parentesi-smalto.js';
 import { FORMATI } from './formati.js';
 import { storia } from './storia.js';
 import { leggi, inserisci, segnala, indirizzoCopertina, appuntamenti } from './dati.js';
@@ -19,18 +20,7 @@ const lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
 const nav = $('.nav');
 const progress = $('#progress');
 
-$$('#menu a, .scroll-hint').forEach((a) => {
-  a.addEventListener('click', (e) => {
-    const id = a.getAttribute('href');
-    if (!id.startsWith('#')) return;
-    e.preventDefault();
-    menu(false);
-    // ogni sezione raggiunta dal menu è un passo della cronologia
-    history.replaceState({ ...(history.state || {}), y: scrollY }, '');
-    history.pushState({ sec: id }, '', id);
-    lenis.scrollTo(id, { duration: 1.8, offset: -40, easing: (t) => 1 - Math.pow(1 - t, 4) });
-  });
-});
+// i collegamenti interni (menu, freccia scorri, rimandi tra sezioni) li gestisce il blocco "stanze" più sotto
 // a menù aperto la pagina sotto resta ferma (sul telefono prima continuava a scorrere sotto la tendina)
 function menu(aperto) {
   document.body.classList.toggle('menu-open', aperto);
@@ -45,14 +35,95 @@ const links = new Map($$('#menu a').map((a) => [a.getAttribute('href').slice(1),
 const io = new IntersectionObserver((entries) => {
   entries.forEach((en) => {
     if (!en.isIntersecting) return;
-    let id = en.target.id;
-    if (id === 'squadra' || id === 'instagram') id = 'contatti';
+    // la voce accesa è la stanza in cui si trova la sezione
+    const st = stanzaDi(en.target);
     links.forEach((a) => a.classList.remove('on'));
-    links.get(id)?.classList.add('on');
+    if (st) links.get(st)?.classList.add('on');
     tone.target = +(en.target.dataset.tone || 0);
   });
 }, { rootMargin: '-45% 0px -45% 0px' });
 sections.forEach((s) => io.observe(s));
+
+/* ------------------------------------------------------------------ */
+/* stanze (dal 21/12/2026): la pagina si apre con l'apertura e quattro porte nelle parentesi del logo;
+   ogni porta apre una stanza con le sue sezioni. Le vecchie ancore (#tesserati, #scrivici, #eventi...) aprono
+   la stanza giusta e scendono alla sezione. Prova di partenza: prove-ingresso.html                      */
+/* ------------------------------------------------------------------ */
+const STANZE = ['conosci', 'incontra', 'costruisci', 'posto'];
+const vistaIngresso = $('.vista-ingresso');
+const passaggio = $('#passaggio');
+// gli angoli in 3D nello smalto della L; se il WebGL non parte restano quelli disegnati in CSS
+const smalto = avviaSmalto({ margineAlto: () => nav.getBoundingClientRect().bottom + 14 });
+let stanzaOra = null; // la stanza aperta; null = l'ingresso
+let inCorso = false;
+function stanzaDi(el) { return el?.closest?.('.stanza')?.dataset.stanza || null; }
+// da un'ancora: la stanza da aprire e la sezione a cui scendere
+function leggiAncora(h) {
+  const id = (h || '').replace('#', '');
+  if (!id) return { stanza: null, sezione: null };
+  if (STANZE.includes(id)) return { stanza: id, sezione: null };
+  const el = document.getElementById(id);
+  if (!el) return null;
+  return { stanza: stanzaDi(el), sezione: el };
+}
+function mostra(id) {
+  stanzaOra = id;
+  vistaIngresso.hidden = !!id;
+  $$('.stanza').forEach((s) => { s.hidden = s.dataset.stanza !== id; });
+  document.body.classList.toggle('in-stanza', !!id);
+  links.forEach((a, k) => a.classList.toggle('on', !!id && k === id));
+  if (id) smalto?.senza(); else smalto?.mostra();
+  lenis.resize();
+}
+const salta = (dove) => lenis.scrollTo(dove ?? 0, { immediate: true, force: true, offset: dove ? -40 : 0 });
+const nelloSchermo = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 80 && r.top < innerHeight - 40; };
+// il passaggio: dalla porta un velo si allarga a tutto schermo e i suoi angoli volano ai bordi; altrimenti dissolvenza
+function passa(id, { da = null, sezione = null, storia = true } = {}) {
+  if (inCorso) return;
+  inCorso = true;
+  menu(false);
+  const W = innerWidth, H = innerHeight;
+  passaggio.classList.add('on');
+  let anim;
+  if (da && nelloSchermo(da)) {
+    const r = da.getBoundingClientRect();
+    smalto?.apri(da, 1100);
+    anim = passaggio.animate({ clipPath: [`inset(${r.top}px ${W - r.right}px ${H - r.bottom}px ${r.left}px round 18px)`, 'inset(0px 0px 0px 0px round 0px)'] },
+      { duration: 1100, easing: 'cubic-bezier(.7, 0, .2, 1)' });
+  } else {
+    anim = passaggio.animate({ opacity: [0, 1] }, { duration: 450, easing: 'ease-out' });
+  }
+  anim.onfinish = () => {
+    mostra(id);
+    salta(sezione || (id ? null : $('#scelta')));
+    if (storia) {
+      const url = sezione ? '#' + sezione.id : id ? '#' + id : location.pathname + location.search;
+      history.pushState({ stanza: id }, '', url);
+    }
+    passaggio.animate({ opacity: [1, 0] }, { duration: 650, easing: 'ease-in-out' }).onfinish = () => {
+      passaggio.classList.remove('on');
+      inCorso = false;
+    };
+  };
+}
+function vai(h) {
+  const dove = leggiAncora(h);
+  if (!dove) return false;
+  menu(false);
+  if (dove.stanza === stanzaOra) {
+    lenis.scrollTo(dove.sezione || 0, { duration: 1.8, offset: dove.sezione ? -40 : 0, easing: (t) => 1 - Math.pow(1 - t, 4) });
+  } else {
+    passa(dove.stanza, { da: dove.stanza && !stanzaOra && !dove.sezione ? $(`.porta[data-stanza="${dove.stanza}"]`) : null, sezione: dove.sezione });
+  }
+  return true;
+}
+document.addEventListener('click', (e) => {
+  const porta = e.target.closest('.porta');
+  if (porta) { passa(porta.dataset.stanza, { da: porta }); return; }
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.defaultPrevented) return;
+  if (vai(a.getAttribute('href'))) e.preventDefault();
+});
 
 /* ------------------------------------------------------------------ */
 /* comparse: titoli parola per parola, blocchi che salgono, numeri     */
@@ -349,8 +420,11 @@ storia();
 addEventListener('pageshow', (e) => { if (e.persisted) lenis.start(); });
 requestAnimationFrame(() => setTimeout(() => veil.classList.remove('on'), 60));
 if (location.hash) {
-  const target = location.hash;
-  setTimeout(() => lenis.scrollTo(target, { duration: 2.2, offset: -40 }), 700);
+  const dove = leggiAncora(location.hash);
+  if (dove) {
+    if (dove.stanza) { mostra(dove.stanza); history.replaceState({ ...(history.state || {}), stanza: dove.stanza }, ''); }
+    if (dove.sezione) setTimeout(() => lenis.scrollTo(dove.sezione, { duration: 2.2, offset: -40 }), 700);
+  }
 }
 
 
@@ -444,7 +518,7 @@ function openSheet(card) {
   $$('[data-sheet-go]', sheetBody).forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
     closeSheet();
-    setTimeout(() => lenis.scrollTo(a.getAttribute('href'), { duration: 1.8, offset: -40 }), 700);
+    setTimeout(() => vai(a.getAttribute('href')), 700);
   }));
   setTimeout(() => $('.sheet-x', sheet).focus({ preventScroll: true }), 500);
 }
@@ -457,6 +531,9 @@ function closeSheet() {
 addEventListener('popstate', (e) => {
   const s = e.state || {};
   if (sheetOpen && !s.sheet) { chiudi(); return; }
+  // avanti e indietro tra ingresso e stanze
+  const st = 'stanza' in s ? s.stanza : (leggiAncora(location.hash)?.stanza ?? null);
+  if (!s.sheet && st !== stanzaOra) { passa(st, { storia: false, sezione: leggiAncora(location.hash)?.sezione || null }); return; }
   if (typeof s.y === 'number') lenis.scrollTo(s.y, { duration: 1.4 });
   else if (s.sec) lenis.scrollTo(s.sec, { duration: 1.4, offset: -40 });
 });

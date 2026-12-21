@@ -26,22 +26,19 @@
   <header class="nav">
     <a class="logo" href="./" data-dissolve aria-label="torna all'inizio"><img src="/img/logo-locus-bianco.png" alt="locus" /></a>
     <nav id="menu" data-lenis-prevent>
-      <a href="#chi">Chi siamo</a>
-      <a href="#cosa">Cosa facciamo</a>
+      <!-- dal 21/12/2026 la pagina è un ingresso con quattro stanze (src/chi.js, blocco "stanze") -->
+      <a href="#conosci">Conosci</a>
+      <a href="#incontra">Incontra</a>
+      <a href="#costruisci">Costruisci</a>
+      <a href="#posto">Trova il tuo posto</a>
       <a href="manifesto.html">Il manifesto</a>
-      <a href="#format">Format</a>
-      <a href="#eventi">Eventi</a>
-      <a href="#squadra">La squadra</a>
-      <a href="#futuro">Futuro</a>
-      <a href="#come-si-entra">Come si entra</a>
       <a href="#tesserati" class="hl">Tesserati</a>
-      <a href="#newsletter">Newsletter</a>
-      <a href="#contatti">Contatti</a>
     </nav>
     <button id="burger" aria-label="menu"><span></span><span></span></button>
   </header>
 
   <main>
+    <div class="vista-ingresso">
     <!-- APERTURA -->
     <section id="chi" class="hero" data-tone="0">
       <div class="rullino">
@@ -55,9 +52,49 @@
       <h1 class="display" data-split>Il ponte tra le persone e chi decide.</h1>
       <p class="lead" data-r style="--d:.5s">Locus è un media che guarda oltre l'algoritmo, uno spazio in cui discutere del presente e una voce autorevole per chi ha meno di 35 anni a Parma.</p>
       <p class="note" data-r style="--d:.7s">Associazione di promozione sociale iscritta al RUNTS, nata il 19 marzo 2026.</p>
-      <a class="scroll-hint" href="#cosa"><span>scorri</span><i></i></a>
+      <a class="scroll-hint" href="#scelta"><span>scorri</span><i></i></a>
     </section>
 
+    <!-- LA SCELTA: quattro porte nelle parentesi del logo, in smalto 3D come la L (src/parentesi-smalto.js) -->
+    <section id="scelta" class="block scelta" data-tone="0">
+      <p class="kicker" data-r>Da dove vuoi entrare?</p>
+      <div class="parentesi" data-r style="--d:.1s">
+        <button class="porta" type="button" data-stanza="conosci">
+          <i class="ang a1"><b></b></i><i class="ang a2"><b></b></i><i class="ang a3"><b></b></i><i class="ang a4"><b></b></i>
+          <span class="n">01</span>
+          <span class="nome">Conosci</span>
+          <span class="frase">Chi siamo, cosa pensiamo e chi fa Locus.</span>
+        </button>
+        <button class="porta" type="button" data-stanza="incontra">
+          <i class="ang a1"><b></b></i><i class="ang a2"><b></b></i><i class="ang a3"><b></b></i><i class="ang a4"><b></b></i>
+          <span class="n">02</span>
+          <span class="nome">Incontra</span>
+          <span class="frase">Le serate, i format e i prossimi appuntamenti.</span>
+        </button>
+        <button class="porta" type="button" data-stanza="costruisci">
+          <i class="ang a1"><b></b></i><i class="ang a2"><b></b></i><i class="ang a3"><b></b></i><i class="ang a4"><b></b></i>
+          <span class="n">03</span>
+          <span class="nome">Costruisci</span>
+          <span class="frase">Come si entra in Locus e come si resta in contatto.</span>
+        </button>
+        <button class="porta" type="button" data-stanza="posto">
+          <i class="ang a1"><b></b></i><i class="ang a2"><b></b></i><i class="ang a3"><b></b></i><i class="ang a4"><b></b></i>
+          <span class="n">04</span>
+          <span class="nome">Trova il tuo posto</span>
+          <span class="frase">I contatti di Locus e il modo più rapido per scriverci.</span>
+        </button>
+      </div>
+    </section>
+    </div>
+
+    <!-- STANZA 1: CONOSCI -->
+    <div class="stanza" id="conosci" data-stanza="conosci" hidden>
+      <header class="stanza-testa" data-tone="1">
+        <a class="torna-ingresso" href="#scelta">&larr; Torna all'ingresso</a>
+        <p class="kicker">Stanza 1 di 4</p>
+        <h2 class="display">Conosci</h2>
+        <p class="lead">Chi siamo, cosa pensiamo e chi fa Locus.</p>
+      </header>
     <!-- LA RISPOSTA -->
     <section id="cosa" class="block" data-tone="1">
       <p class="kicker" data-r>La risposta</p>
@@ -84,7 +121,6 @@
         </article>
       </div>
     </section>
-
     <!-- IL MANIFESTO: anteprima; il testo intero sta in manifesto.html (src/manifesto.js, costante MANIFESTO). Se cambiano i titoli dei capitoli, cambiarli anche qui -->
     <section id="manifesto" class="block manif" data-tone="1">
       <p class="kicker" data-r>Il manifesto</p>
@@ -101,7 +137,38 @@
       </ol>
       <a class="follow manif-vai" data-r href="manifesto.html"><span>Leggi il manifesto</span><i>&rarr;</i></a>
     </section>
+    <!-- LA SQUADRA -->
+    <section id="squadra" class="block" data-tone="2">
+      <p class="kicker" data-r>La squadra</p>
+      <h2 class="title" data-split>Chi siamo.</h2>
+      <p class="lead narrow" data-r>Il direttivo è stato eletto il 10 ottobre 2026 e resta in carica fino al 2029. Con noi lavorano 35 volontari che si occupano di comunicazione, organizzazione ed eventi.</p>
+      <ul class="team">
+        <li data-r><b>Filippo Mazzieri</b><span>Presidente</span></li>
+        <li data-r style="--d:.05s"><b>Letizia Zanoletti</b><span>Vicepresidente</span></li>
+        <li data-r style="--d:.1s"><b>Emanuele Costa</b><span>Segretario</span></li>
+        <li data-r style="--d:.15s"><b>Giuseppe Cipollina</b><span>Tesoriere</span></li>
+        <li data-r style="--d:.2s"><b>Fatima Di Prima</b><span>Consigliera</span></li>
+        <li data-r style="--d:.25s"><b>Maria Bergamaschi</b><span>Consigliera</span></li>
+        <li data-r style="--d:.3s"><b>Simona Mora</b><span>Consigliera</span></li>
+      </ul>
+    </section>
+      <nav class="stanza-altre" aria-label="le altre stanze">
+        <span>Le altre stanze</span>
+          <a href="#incontra">Incontra</a>
+          <a href="#costruisci">Costruisci</a>
+          <a href="#posto">Trova il tuo posto</a>
+        <a class="torna" href="#scelta">&larr; Ingresso</a>
+      </nav>
+    </div>
 
+    <!-- STANZA 2: INCONTRA -->
+    <div class="stanza" id="incontra" data-stanza="incontra" hidden>
+      <header class="stanza-testa" data-tone="1">
+        <a class="torna-ingresso" href="#scelta">&larr; Torna all'ingresso</a>
+        <p class="kicker">Stanza 2 di 4</p>
+        <h2 class="display">Incontra</h2>
+        <p class="lead">Le serate, i format e i prossimi appuntamenti.</p>
+      </header>
     <!-- I FORMAT -->
     <section id="format" class="block" data-tone="1">
       <p class="kicker" data-r>Incontra</p>
@@ -134,7 +201,6 @@
         </article>
       </div>
     </section>
-
     <!-- GLI EVENTI -->
     <section id="eventi" class="block" data-tone="2">
       <p class="kicker" data-r>Cosa abbiamo fatto</p>
@@ -162,23 +228,6 @@
       </div>
       <p class="source" data-r>Fonte: dati interni Locus, ottobre 2026</p>
     </section>
-
-    <!-- LA SQUADRA -->
-    <section id="squadra" class="block" data-tone="2">
-      <p class="kicker" data-r>La squadra</p>
-      <h2 class="title" data-split>Chi siamo.</h2>
-      <p class="lead narrow" data-r>Il direttivo è stato eletto il 10 ottobre 2026 e resta in carica fino al 2029. Con noi lavorano 35 volontari che si occupano di comunicazione, organizzazione ed eventi.</p>
-      <ul class="team">
-        <li data-r><b>Filippo Mazzieri</b><span>Presidente</span></li>
-        <li data-r style="--d:.05s"><b>Letizia Zanoletti</b><span>Vicepresidente</span></li>
-        <li data-r style="--d:.1s"><b>Emanuele Costa</b><span>Segretario</span></li>
-        <li data-r style="--d:.15s"><b>Giuseppe Cipollina</b><span>Tesoriere</span></li>
-        <li data-r style="--d:.2s"><b>Fatima Di Prima</b><span>Consigliera</span></li>
-        <li data-r style="--d:.25s"><b>Maria Bergamaschi</b><span>Consigliera</span></li>
-        <li data-r style="--d:.3s"><b>Simona Mora</b><span>Consigliera</span></li>
-      </ul>
-    </section>
-
     <!-- IL FUTURO -->
     <section id="futuro" class="block future" data-tone="3">
       <p class="kicker" data-r>Il futuro</p>
@@ -214,7 +263,34 @@
         </ul>
       </div>
     </section>
+    <!-- INSTAGRAM -->
+    <section id="instagram" class="block insta" data-tone="1">
+      <div class="insta-head">
+        <div>
+          <p class="kicker" data-r>Gli ultimi post</p>
+          <h2 class="title" data-split>@locus_parma</h2>
+        </div>
+        <a class="follow" data-r href="https://www.instagram.com/locus_parma/" target="_blank" rel="noopener"><span>Seguici su Instagram</span><i>↗</i></a>
+      </div>
+      <div class="strip" id="strip" aria-label="Gli ultimi post di Instagram"></div>
+    </section>
+      <nav class="stanza-altre" aria-label="le altre stanze">
+        <span>Le altre stanze</span>
+          <a href="#conosci">Conosci</a>
+          <a href="#costruisci">Costruisci</a>
+          <a href="#posto">Trova il tuo posto</a>
+        <a class="torna" href="#scelta">&larr; Ingresso</a>
+      </nav>
+    </div>
 
+    <!-- STANZA 3: COSTRUISCI -->
+    <div class="stanza" id="costruisci" data-stanza="costruisci" hidden>
+      <header class="stanza-testa" data-tone="2">
+        <a class="torna-ingresso" href="#scelta">&larr; Torna all'ingresso</a>
+        <p class="kicker">Stanza 3 di 4</p>
+        <h2 class="display">Costruisci</h2>
+        <p class="lead">Come si entra in Locus e come si resta in contatto.</p>
+      </header>
     <!-- COME SI ENTRA (dalla presentazione "Come funziona Locus", direttivo del 12/11/2026) -->
     <section id="come-si-entra" class="block ingresso" data-tone="2">
       <p class="kicker" data-r>Come funziona Locus</p>
@@ -256,7 +332,6 @@
         <li data-r style="--d:.2s"><h3>Ogni gruppo ha le sue regole</h3><p>Tutti i gruppi sono moderati. Il Martedì è un gruppo di lavoro basato sulla fiducia, per questo vale anche la riservatezza.</p></li>
       </ul>
     </section>
-
     <!-- TESSERATI -->
     <section id="tesserati" class="block join" data-tone="3">
       <p class="kicker" data-r>Tesserati</p>
@@ -311,7 +386,6 @@
         <p class="caffe-nota">Il pagamento passa da PayPal. È una donazione libera, non una quota associativa.</p>
       </div>
     </section>
-
     <!-- NEWSLETTER: le iscrizioni entrano nella tabella newsletter di Supabase (src/chi.js) -->
     <section id="newsletter" class="block nl" data-tone="3">
       <p class="kicker" data-r>Newsletter</p>
@@ -330,7 +404,23 @@
         </form>
       </div>
     </section>
+      <nav class="stanza-altre" aria-label="le altre stanze">
+        <span>Le altre stanze</span>
+          <a href="#conosci">Conosci</a>
+          <a href="#incontra">Incontra</a>
+          <a href="#posto">Trova il tuo posto</a>
+        <a class="torna" href="#scelta">&larr; Ingresso</a>
+      </nav>
+    </div>
 
+    <!-- STANZA 4: TROVA IL TUO POSTO -->
+    <div class="stanza" id="posto" data-stanza="posto" hidden>
+      <header class="stanza-testa" data-tone="0">
+        <a class="torna-ingresso" href="#scelta">&larr; Torna all'ingresso</a>
+        <p class="kicker">Stanza 4 di 4</p>
+        <h2 class="display">Trova il tuo posto</h2>
+        <p class="lead">I contatti di Locus e il modo più rapido per scriverci.</p>
+      </header>
     <!-- CONTATTI -->
     <section id="contatti" class="block contacts" data-tone="0">
       <p class="kicker" data-r>Contatti</p>
@@ -365,18 +455,37 @@
         </form>
       </div>
     </section>
+      <nav class="stanza-altre" aria-label="le altre stanze">
+        <span>Le altre stanze</span>
+          <a href="#conosci">Conosci</a>
+          <a href="#incontra">Incontra</a>
+          <a href="#costruisci">Costruisci</a>
+        <a class="torna" href="#scelta">&larr; Ingresso</a>
+      </nav>
+    </div>
 
-    <!-- INSTAGRAM -->
-    <section id="instagram" class="block insta" data-tone="1">
-      <div class="insta-head">
-        <div>
-          <p class="kicker" data-r>Gli ultimi post</p>
-          <h2 class="title" data-split>@locus_parma</h2>
-        </div>
-        <a class="follow" data-r href="https://www.instagram.com/locus_parma/" target="_blank" rel="noopener"><span>Seguici su Instagram</span><i>↗</i></a>
-      </div>
-      <div class="strip" id="strip" aria-label="Gli ultimi post di Instagram"></div>
-    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   </main>
 
   <footer class="foot">
@@ -395,6 +504,8 @@
 
   <div id="cursor"><span></span><span></span><span></span><span></span></div>
   <div class="grain"></div>
+  <div id="passaggio" aria-hidden="true"></div>
+  <a class="pill-ingresso" href="#scelta">&larr; Ingresso</a>
   <div id="veil" class="on"></div>
   <script type="module" src="/src/chi.js"></script>
 </body>
