@@ -94,6 +94,7 @@ function passa(id, { da = null, sezione = null, storia = true } = {}) {
     if (!stanzaOra) smalto?.senza(); // le porte spariscono subito, sotto il velo
     anim = passaggio.animate({ opacity: [0, 1] }, { duration: 450, easing: 'ease-out' });
   }
+  const dalla = stanzaOra;
   anim.onfinish = () => {
     mostra(id);
     salta(sezione || (id ? null : $('#scelta')));
@@ -101,6 +102,9 @@ function passa(id, { da = null, sezione = null, storia = true } = {}) {
       const url = sezione ? '#' + sezione.id : id ? '#' + id : location.pathname + location.search;
       history.pushState({ stanza: id }, '', url);
     }
+    // chi usa la tastiera si ritrova all'inizio della stanza, o sulla porta da cui è uscito
+    const fuoco = id ? $(`#${id} .stanza-testa .display`) : $(`.porta[data-stanza="${dalla || ''}"]`) || $('.porta');
+    if (fuoco) { if (id) fuoco.setAttribute('tabindex', '-1'); fuoco.focus({ preventScroll: true }); }
     passaggio.animate({ opacity: [1, 0] }, { duration: 650, easing: 'ease-in-out' }).onfinish = () => {
       passaggio.classList.remove('on');
       inCorso = false;

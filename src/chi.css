@@ -679,10 +679,20 @@ body.in-stanza .pill-ingresso { opacity: 1; transform: none; pointer-events: aut
 .pill-ingresso:hover { background: var(--crema); color: var(--nero); }
 
 @media (max-width: 860px) {
-  .parentesi { grid-template-columns: 1fr 1fr; gap: 26px 18px; }
+  /* 1. più aria tra le righe: con 26 px gli angoli di una porta toccavano quelli della porta sotto */
+  .parentesi { grid-template-columns: 1fr 1fr; gap: 58px 18px; }
+  /* 2. il nome lungo resta su due righe dentro la cornice */
+  .porta[data-stanza="posto"] .nome { font-size: clamp(22px, 6.2vw, 30px); }
   .porta { height: clamp(240px, 42svh, 380px); }
   .scelta { padding-top: 14vh; }
 }
 @media (max-width: 420px) {
   .porta .frase { font-size: 14px; }
 }
+
+/* i pilastri della Risposta portano alle loro stanze */
+.vai-stanza { display: inline-flex; gap: 8px; align-items: center; margin-top: 18px; text-decoration: none; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #ffa898; }
+.vai-stanza i { font-style: normal; transition: transform .5s var(--ease); }
+.vai-stanza:hover i { transform: translateX(6px); }
+/* il titolo della stanza riceve il fuoco della tastiera all'apertura, senza cornice */
+.stanza-testa .display:focus { outline: none; }
