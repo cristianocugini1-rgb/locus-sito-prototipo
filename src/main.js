@@ -680,6 +680,9 @@ RINGS.forEach((r, i) => {
   // la vernice più morbida del 21/12 serve solo alla L: sui cerchi tirava all'arancione, qui resta quella lucida di prima
   tubeMat.roughness = 0.22;
   tubeMat.clearcoatRoughness = 0.03;
+  // la luce da dentro accesa sul telefono (L_ACCESA) è solo per la L: copiata qui, col bagliore faceva i cerchi arancioni
+  tubeMat.emissive.set(0x000000);
+  tubeMat.emissiveIntensity = 1;
   // un po' di luce sul lato interno del tubo, quello che guarda il centro del cerchio, come su Igloo
   const uInner = { value: new THREE.Color() };
   tubeMat.onBeforeCompile = (sh) => {
