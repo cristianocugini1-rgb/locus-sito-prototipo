@@ -107,10 +107,11 @@ html.menu-open, body.menu-open { overflow: hidden; overscroll-behavior: none; }
 h3 { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 19px; margin: 0 0 10px; letter-spacing: .01em; }
 
 /* sezioni */
-.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--pad) 12vh; position: relative; }
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: calc(130px + env(safe-area-inset-top)) var(--pad) 12vh; position: relative; }
 .block { padding: 22vh var(--pad) 10vh; }
 .scroll-hint {
-  position: absolute; right: var(--pad); bottom: 12vh; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  /* resta nella prima schermata anche ora che il rullino allunga l'apertura */
+  position: absolute; right: var(--pad); top: calc(88vh - 95px); text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 10px;
   font-family: 'EB Garamond', serif; font-style: italic; opacity: .6;
 }
 .scroll-hint i { width: 1px; height: 60px; background: linear-gradient(var(--crema), transparent); animation: drip 2.2s var(--ease) infinite; transform-origin: top; }
@@ -233,8 +234,8 @@ figcaption { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1
 .track span { font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: clamp(30px, 3.4vw, 54px); opacity: .85; white-space: nowrap; }
 .track span:nth-child(odd) { opacity: .45; }
 /* nell'apertura la striscia sta sotto la nota, più piccola, e lascia posto all'invito a scorrere */
-/* il rullino in cima all'apertura, sotto il menu: grande e tutto in luce */
-.hero .rullino { margin: calc(110px + env(safe-area-inset-top)) 0 auto; padding-bottom: 6vh; }
+/* dal 21/12/2026 il rullino sta sotto il titolo e la nota (riscontro sulla gerarchia: prima chi siamo, poi con chi abbiamo lavorato) */
+.hero .rullino { margin: 9vh 0 0; }
 .hero .rullino .kicker { margin: 0; }
 .hero .marquee .track { gap: 80px; }
 /* nomi in Bricolage Grotesque minuscolo: l'Anton resta solo al titolo, così fascia e titolo si staccano (18/11, scelto da Cristiano su prove-fascia.html) */
@@ -691,6 +692,9 @@ figcaption { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1
 .stanza-altre span { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; opacity: .5; margin-right: 8px; }
 .stanza-altre a:not(.torna) { border-color: #ffa898; color: #ffa898; }
 .stanza-altre a:not(.torna):hover { background: #ffa898; color: var(--nero); }
+/* la stanza in cui ti trovi resta accesa, così si vede sempre dove sei */
+.stanza-altre a.qui { background: #ffa898; color: var(--nero); }
+.stanza-altre a.qui small { font-size: 10px; letter-spacing: .18em; opacity: .65; margin-left: 6px; }
 /* nella stanza resta sempre a portata il ritorno all'ingresso */
 .pill-ingresso {
   position: fixed; right: var(--pad); bottom: calc(22px + env(safe-area-inset-bottom)); z-index: 28; text-decoration: none;
