@@ -61,9 +61,12 @@ export function avviaSmalto({ margineAlto = () => 22 } = {}) {
   const FOV = 12;
   const camera = new THREE.PerspectiveCamera(FOV, 1, 1, 20000);
   let W = 0, H = 0;
-  const dimensiona = () => {
-    W = innerWidth; H = innerHeight;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  // il canvas cambia misura solo quando serve (passa da "pagina" a "schermo" o cambia la sezione)
+  const dimensiona = (w, h) => {
+    w = Math.round(w); h = Math.round(h);
+    if (w === W && h === H) return;
+    W = w; H = h;
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
     const D = (H / 2) / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
@@ -72,8 +75,28 @@ export function avviaSmalto({ margineAlto = () => 22 } = {}) {
     camera.lookAt(W / 2, -H / 2, 0);
     camera.updateProjectionMatrix();
   };
-  dimensiona();
-  addEventListener('resize', dimensiona);
+
+  // Due modi di stare nella pagina (21/12/2026, dopo la prova sul telefono):
+  // "pagina": il canvas è appoggiato sulla sezione delle porte e scorre con il testo. Sul telefono lo scorrimento
+  //   col dito va più veloce del disegno, e un canvas fisso faceva restare indietro le parentesi rispetto alle parole.
+  // "schermo": il canvas è fisso e copre lo schermo, solo mentre gli angoli volano ai bordi e svaniscono
+  //   (in quel momento la pagina sotto non scorre).
+  let modo = 'pagina';
+  const sezione = () => document.getElementById('scelta');
+  function sistema() {
+    if (modo === 'schermo') {
+      canvas.style.position = 'fixed'; canvas.style.top = '0px'; canvas.style.height = '100%';
+      dimensiona(document.documentElement.clientWidth, innerHeight);
+      return { ox: 0, oy: 0 };
+    }
+    const r = sezione()?.getBoundingClientRect();
+    if (!r || !r.height) return null;
+    canvas.style.position = 'absolute';
+    canvas.style.top = `${Math.round(r.top + scrollY)}px`;
+    canvas.style.height = `${Math.round(r.height)}px`;
+    dimensiona(document.documentElement.clientWidth, r.height);
+    return { ox: 0, oy: r.top };
+  }
 
   // un angolo a forma di L estrusa, come la L del logo: lato lungo in verticale, curva esterna morbida
   const geometrie = new Map();
@@ -115,51 +138,56 @@ export function avviaSmalto({ margineAlto = () => 22 } = {}) {
     return a;
   }
 
-  // la stanza: gli angoli della porta scelta volano ai bordi dello schermo mentre la stanza si apre
-  let scelta = null, stanzaAperta = false, t0 = 0, durata = 1000, verso = 1;
+  // fasi: "ingresso" (porte ferme), "volo" (gli angoli della porta scelta vanno ai bordi), "stanza" (lì svaniscono piano)
+  let scelta = null, fase = 'ingresso', t0 = 0, durata = 1000;
   const easing = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
   const api = {
-    apri(porta, ms) { scelta = porta; stanzaAperta = true; t0 = performance.now(); durata = ms; verso = 1; },
-    senza() { scelta = null; stanzaAperta = true; },
-    mostra() { scelta = null; stanzaAperta = false; },
-    chiudi(ms) {
-      if (!stanzaAperta) return;
-      t0 = performance.now(); durata = ms; verso = -1;
-      setTimeout(() => { stanzaAperta = false; scelta = null; }, ms);
-    },
+    apri(porta, ms) { scelta = porta; fase = 'volo'; modo = 'schermo'; t0 = performance.now(); durata = ms; },
+    senza() { fase = 'stanza'; modo = 'schermo'; },
+    mostra() { scelta = null; fase = 'ingresso'; modo = 'pagina'; },
   };
 
   const MARGINE = 22;
   const INCLINA = Number(Q.get('inclina') ?? 0); // 21/12: dritti, inclinati sembravano storti (?inclina=0.12 per riprovare)
+  // velocità delle dissolvenze, legate al tempo e non ai fotogrammi (sul telefono i fotogrammi sono meno):
+  // gli angoli arrivati ai bordi svaniscono piano, in circa un secondo e mezzo (scelta di Cristiano del 21/12)
+  const SVANISCE = 2.2, VELOCE = 26, NORMALE = 10;
+  let prima = performance.now();
   (function giro() {
     requestAnimationFrame(giro);
-    const ora = performance.now();
-    let p = Math.min(1, (ora - t0) / durata);
-    p = easing(verso > 0 ? p : 1 - p);
+    const adesso = performance.now();
+    const dt = Math.min(0.1, (adesso - prima) / 1000);
+    prima = adesso;
+    const base = sistema();
+    if (!base) { if (canvas.dataset.pieno) { renderer.clear(); canvas.dataset.pieno = ''; } return; }
+    const p = fase === 'ingresso' ? 0 : easing(Math.min(1, (performance.now() - t0) / durata));
+    const VH = innerHeight, VW = document.documentElement.clientWidth;
     let visibili = 0;
     document.querySelectorAll('.porta .ang').forEach((el) => {
       const a = angoloDi(el);
       const r = el.getBoundingClientRect();
-      const inScena = r.width > 0 && r.bottom > -50 && r.top < H + 50;
       const mia = scelta && el.closest('.porta') === scelta;
-      // si vedono sull'ingresso; a stanza aperta restano solo quelli della porta scelta
-      const meta = inScena && (!stanzaAperta || mia) ? 1 : 0;
-      a.alfa += (meta - a.alfa) * (stanzaAperta && !mia ? 0.35 : 0.15);
-      a.mesh.visible = a.alfa > 0.01 && r.width > 0;
+      const vola = mia && fase !== 'ingresso';
+      const inScena = r.width > 0 && r.bottom > -50 && r.top < VH + 50;
+      const meta = fase === 'ingresso' ? (inScena ? 1 : 0) : fase === 'volo' && mia ? 1 : 0;
+      const passo = 1 - Math.exp(-dt * (vola && fase === 'stanza' ? SVANISCE : fase !== 'ingresso' ? VELOCE : NORMALE));
+      a.alfa += (meta - a.alfa) * passo;
+      if (r.width > 0) { a.w = r.width; a.h = r.height; a.x0 = r.left; a.y0 = r.top; }
+      a.mesh.visible = a.alfa > 0.01 && (r.width > 0 || (vola && a.w));
       if (!a.mesh.visible) return;
       visibili++;
       a.mat.opacity = a.alfa;
       a.mat.depthWrite = a.alfa > 0.99;
-      const g = geometria(r.width, r.height);
+      const g = geometria(a.w, a.h);
       if (a.mesh.geometry !== g) a.mesh.geometry = g;
       const [sx, sy] = SEGNO[a.tipo];
-      // punto d'aggancio: l'angolo esterno del riquadro HTML
-      let x = sx > 0 ? r.left : r.right, y = sy > 0 ? r.top : r.bottom;
-      if (mia) {
-        const tx = sx > 0 ? MARGINE : W - MARGINE, ty = sy > 0 ? margineAlto() : H - MARGINE;
+      // punto d'aggancio: l'angolo esterno del riquadro HTML (in coordinate dello schermo)
+      let x = sx > 0 ? a.x0 : a.x0 + a.w, y = sy > 0 ? a.y0 : a.y0 + a.h;
+      if (vola) {
+        const tx = sx > 0 ? MARGINE : VW - MARGINE, ty = sy > 0 ? margineAlto() : VH - MARGINE;
         x += (tx - x) * p; y += (ty - y) * p;
       }
-      a.mesh.position.set(x, -y, 0);
+      a.mesh.position.set(x - base.ox, -(y - base.oy), 0);
       a.mesh.scale.set(sx, sy, 1);
       // ogni angolo è appena girato verso l'esterno, come la L inclinata: così la faccia davanti prende le luci dello studio
       a.mesh.rotation.set(-sy * INCLINA, -sx * INCLINA, 0);

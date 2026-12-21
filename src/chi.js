@@ -91,6 +91,7 @@ function passa(id, { da = null, sezione = null, storia = true } = {}) {
     anim = passaggio.animate({ clipPath: [`inset(${r.top}px ${W - r.right}px ${H - r.bottom}px ${r.left}px round 18px)`, 'inset(0px 0px 0px 0px round 0px)'] },
       { duration: 1100, easing: 'cubic-bezier(.7, 0, .2, 1)' });
   } else {
+    if (!stanzaOra) smalto?.senza(); // le porte spariscono subito, sotto il velo
     anim = passaggio.animate({ opacity: [0, 1] }, { duration: 450, easing: 'ease-out' });
   }
   anim.onfinish = () => {
