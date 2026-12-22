@@ -78,6 +78,7 @@ const SCHEDE = [
   { id: 'messaggi', nome: 'Messaggi', livelli: ['redazione', 'completo'], apri: () => messaggi() },
   { id: 'beta', nome: 'Beta', livelli: ['redazione', 'completo'], apri: () => beta() },
   { id: 'tessere', nome: 'Tessere', livelli: ['completo'], apri: () => tessere() },
+  { id: 'newsletter', nome: 'Newsletter', livelli: ['completo'], apri: () => newsletter() },
   { id: 'bandi', nome: 'Bandi', livelli: ['completo'], apri: () => bandi() },
   { id: 'statistiche', nome: 'Statistiche', livelli: ['completo'], apri: () => statistiche() },
   { id: 'persone', nome: 'Persone', livelli: ['completo'], apri: () => persone() },
@@ -878,6 +879,60 @@ async function contaMessaggi(n) {
   }
   b.querySelector('.conta')?.remove();
   if (n) b.insertAdjacentHTML('beforeend', ` <span class="conta">${n}</span>`);
+}
+
+/* ------------------------------------------------------------------ */
+/* newsletter (dal 22/12/2026): chi si è iscritto dal modulo di        */
+/* chi-siamo. Solo livello completo. Niente cancellazioni: chi chiede  */
+/* di uscire si segna come disiscritto e non entra più negli invii.    */
+/* ------------------------------------------------------------------ */
+async function newsletter() {
+  vista.innerHTML = `<div class="testa"><div><h2>Newsletter</h2>
+      <p class="aiuto">Le persone iscritte dal modulo "Newsletter" del sito, con il loro consenso. Per un invio copia le email degli iscritti attivi e mettile in Ccn (copia nascosta), mai in chiaro. Se qualcuno chiede di uscire, segnalo come disiscritto.</p></div></div>
+    <div id="n-box">Carico…</div>`;
+  const { data, error } = await sb.from('newsletter').select('*').order('iscritto_il', { ascending: false });
+  if (error) return ($('#n-box').textContent = spiegaErrore(error));
+  const attivi = data.filter((r) => !r.disiscritto_il);
+  const usciti = data.filter((r) => r.disiscritto_il);
+  const quando = (t) => new Date(t).toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' });
+  const mese = new Date(); mese.setDate(mese.getDate() - 30);
+  const nuovi30 = attivi.filter((r) => new Date(r.iscritto_il) >= mese).length;
+  const riga = (r) => `<tr data-id="${r.id}">
+      <td>${esc(r.email)}</td><td>${esc(r.nome || '')}</td><td>${quando(r.iscritto_il)}</td><td>${esc(r.provenienza || '')}</td>
+      <td>${r.disiscritto_il ? `uscito il ${quando(r.disiscritto_il)} <button data-azione="riattiva">Riattiva</button>` : '<button data-azione="esci">Segna disiscritto</button>'}</td></tr>`;
+  const tabella = (righe) => `<table class="tab-nl"><thead><tr><th>Email</th><th>Nome</th><th>Iscritto il</th><th>Da dove</th><th></th></tr></thead><tbody>${righe.map(riga).join('')}</tbody></table>`;
+  $('#n-box').innerHTML = `
+    <p class="aiuto"><b>${attivi.length}</b> iscritti attivi · ${nuovi30} negli ultimi 30 giorni · ${usciti.length} disiscritti</p>
+    <div class="azioni">
+      <button class="primo" id="nl-copia" ${attivi.length ? '' : 'disabled'}>Copia le email degli iscritti attivi</button>
+      <button id="nl-csv" ${data.length ? '' : 'disabled'}>Scarica l'elenco (CSV)</button>
+      <span class="aiuto" id="nl-esito"></span>
+    </div>
+    <h3>Iscritti <span class="quanti">${attivi.length}</span></h3>
+    ${attivi.length ? tabella(attivi) : '<p class="vuoto">Ancora nessun iscritto.</p>'}
+    ${usciti.length ? `<details><summary>Disiscritti (${usciti.length})</summary>${tabella(usciti)}</details>` : ''}`;
+  $('#nl-copia')?.addEventListener('click', async () => {
+    const elenco = attivi.map((r) => r.email).join(', ');
+    try { await navigator.clipboard.writeText(elenco); $('#nl-esito').textContent = `Copiate ${attivi.length} email: incollale in Ccn.`; }
+    catch { prompt('Copia le email:', elenco); }
+  });
+  $('#nl-csv')?.addEventListener('click', () => {
+    const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const csv = ['email;nome;iscritto_il;provenienza;disiscritto_il', ...data.map((r) => [r.email, r.nome, r.iscritto_il, r.provenienza, r.disiscritto_il].map(q).join(';'))].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = `newsletter-locus-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+  });
+  $('#n-box').querySelectorAll('button[data-azione]').forEach((b) => {
+    b.onclick = async () => {
+      const id = b.closest('[data-id]').dataset.id;
+      const cambio = b.dataset.azione === 'esci' ? { disiscritto_il: new Date().toISOString() } : { disiscritto_il: null };
+      const { error: e } = await sb.from('newsletter').update(cambio).eq('id', id);
+      if (e) return alert(spiegaErrore(e));
+      newsletter();
+    };
+  });
 }
 
 /* ------------------------------------------------------------------ */

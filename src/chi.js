@@ -25,9 +25,16 @@ const progress = $('#progress');
 function menu(aperto) {
   document.body.classList.toggle('menu-open', aperto);
   document.documentElement.classList.toggle('menu-open', aperto);
+  $('#burger').setAttribute('aria-expanded', aperto ? 'true' : 'false'); // 22/12, accessibilità: il lettore sa se è aperto
   if (aperto) lenis.stop(); else lenis.start();
 }
+$('#burger').setAttribute('aria-controls', 'menu');
+$('#burger').setAttribute('aria-expanded', 'false');
 $('#burger').addEventListener('click', () => menu(!document.body.classList.contains('menu-open')));
+// 22/12, accessibilità: Esc chiude il menu a tendina e riporta il focus sul bottone
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { menu(false); $('#burger').focus({ preventScroll: true }); }
+});
 
 // voce di menu attiva
 const sections = $$('main section[id]');
@@ -766,3 +773,6 @@ mf?.addEventListener('submit', async (e) => {
     mEsito.textContent = 'Il messaggio non è partito. Riprova tra poco o scrivici a locus.parma@gmail.com.';
   } finally { bottone.disabled = false; }
 });
+
+/* 22/12, prova di leggibilità: ?rosso=chiaro usa #e25a40 (contrasto 4,95) al posto di #d0462e (3,9) per le scritte rosse */
+if (new URLSearchParams(location.search).get('rosso') === 'chiaro') document.documentElement.style.setProperty('--rosso-vivo', '#e25a40');

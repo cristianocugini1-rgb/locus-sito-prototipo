@@ -240,3 +240,7 @@ html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent
   #enter { animation: none; }
   .salta i, .salta { transition: none; }
 }
+
+/* 22/12, accessibilità: chi usa la tastiera vede sempre dove si trova (col mouse non compare nulla: è :focus-visible).
+   I campi dei moduli hanno già la loro linea che si accende, quindi restano fuori */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }

@@ -20,7 +20,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Locus","description":"Cultura urbana e comunità a Parma. Un media, una comunità, una voce per gli under 35.","url":"https://cristianocugini1-rgb.github.io/locus-sito-prototipo/","logo":"https://cristianocugini1-rgb.github.io/locus-sito-prototipo/img/logo-locus-bianco.png","email":"locus.parma@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Parma","addressCountry":"IT"},"sameAs":["https://www.instagram.com/locus_parma"]}</script>
 </head>
 <body>
-  <canvas id="bg"></canvas>
+  <canvas id="bg" aria-hidden="true"></canvas>
   <div class="bar"><i id="progress"></i></div>
 
   <header class="nav">
@@ -142,6 +142,12 @@
       </div>
       <div class="strip" id="strip" aria-label="Gli ultimi post di Instagram"></div>
     </section>
+    <!-- 22/12: fascia di foto tra i testi (Conosci, prima del manifesto) -->
+    <div class="fascia-foto">
+        <figure data-r style="--d:0.0s"><img src="/foto/foto-07.jpg" alt="Una ragazza parla durante una serata di Locus" loading="lazy" /></figure>
+        <figure data-r style="--d:0.1s"><img src="/foto/foto-03.jpg" alt="Il pubblico ascolta durante una Grande Bolla" loading="lazy" /></figure>
+        <figure data-r style="--d:0.2s"><img src="/foto/foto-05.jpg" alt="Gli ospiti sul palco di una serata di Locus" loading="lazy" /></figure>
+    </div>
     <!-- IL MANIFESTO: anteprima; il testo intero sta in manifesto.html (src/manifesto.js, costante MANIFESTO). Se cambiano i titoli dei capitoli, cambiarli anche qui -->
     <section id="manifesto" class="block manif" data-tone="1">
       <p class="kicker" data-r>Il manifesto</p>
@@ -163,14 +169,29 @@
       <p class="kicker" data-r>La squadra</p>
       <h2 class="title" data-split>Chi siamo.</h2>
       <p class="lead narrow" data-r>Il direttivo è stato eletto il 10 ottobre 2026 e resta in carica fino al 2029. Con noi lavorano 35 volontari che si occupano di comunicazione, organizzazione ed eventi.</p>
-      <ul class="team">
-        <li data-r><b>Filippo Mazzieri</b><span>Presidente</span></li>
-        <li data-r style="--d:.05s"><b>Letizia Zanoletti</b><span>Vicepresidente</span></li>
-        <li data-r style="--d:.1s"><b>Emanuele Costa</b><span>Segretario</span></li>
-        <li data-r style="--d:.15s"><b>Giuseppe Cipollina</b><span>Tesoriere</span></li>
-        <li data-r style="--d:.2s"><b>Fatima Di Prima</b><span>Consigliera</span></li>
-        <li data-r style="--d:.25s"><b>Maria Bergamaschi</b><span>Consigliera</span></li>
-        <li data-r style="--d:.3s"><b>Simona Mora</b><span>Consigliera</span></li>
+      <!-- 22/12: la squadra con le foto (ritratti lime dal Drive CHI SIAMO, public/squadra/NN.jpg; chi è chi in prove-media/squadra-drive/nomi-22-12.md) -->
+      <p class="kicker team-sub" data-r>Il direttivo</p>
+      <ul class="team team-foto">
+        <li data-r style="--d:0.00s"><figure><img src="/squadra/21.jpg" alt="Filippo Mazzieri" loading="lazy" /></figure><b>Filippo Mazzieri</b><span>Presidente</span></li>
+        <li data-r style="--d:0.05s"><figure><img src="/squadra/15.jpg" alt="Maria Letizia Zanoletti" loading="lazy" /></figure><b>Maria Letizia Zanoletti</b><span>Vicepresidente</span></li>
+        <li data-r style="--d:0.10s"><figure><img src="/squadra/17.jpg" alt="Giuseppe Cipollina" loading="lazy" /></figure><b>Giuseppe Cipollina</b><span>Tesoriere</span></li>
+        <li data-r style="--d:0.15s"><figure><img src="/squadra/11.jpg" alt="Fatima Di Prima" loading="lazy" /></figure><b>Fatima Di Prima</b><span>Consigliera</span></li>
+        <li data-r style="--d:0.20s"><figure><img src="/squadra/04.jpg" alt="Maria Bergamaschi" loading="lazy" /></figure><b>Maria Bergamaschi</b><span>Consigliera</span></li>
+      </ul>
+      <p class="kicker team-sub" data-r>Con noi</p>
+      <ul class="team team-foto">
+        <li data-r style="--d:0.00s"><figure><img src="/squadra/10.jpg" alt="Alessandra" loading="lazy" /></figure><b>Alessandra</b></li>
+        <li data-r style="--d:0.05s"><figure><img src="/squadra/12.jpg" alt="Anastasia" loading="lazy" /></figure><b>Anastasia</b></li>
+        <li data-r style="--d:0.10s"><figure><img src="/squadra/03.jpg" alt="Cristiano Cugini" loading="lazy" /></figure><b>Cristiano Cugini</b></li>
+        <li data-r style="--d:0.15s"><figure><img src="/squadra/16.jpg" alt="Dea" loading="lazy" /></figure><b>Dea</b></li>
+        <li data-r style="--d:0.20s"><figure><img src="/squadra/06.jpg" alt="Edoardo" loading="lazy" /></figure><b>Edoardo</b></li>
+        <li data-r style="--d:0.25s"><figure><img src="/squadra/09.jpg" alt="Emanuele Costa" loading="lazy" /></figure><b>Emanuele Costa</b><span>Segretario</span></li>
+        <li data-r style="--d:0.30s"><figure><img src="/squadra/01.jpg" alt="Gloria" loading="lazy" /></figure><b>Gloria</b></li>
+        <li data-r style="--d:0.35s"><figure><img src="/squadra/20.jpg" alt="Lorenzo Ghirardi" loading="lazy" /></figure><b>Lorenzo Ghirardi</b></li>
+        <li data-r style="--d:0.40s"><figure><img src="/squadra/13.jpg" alt="Margherita" loading="lazy" /></figure><b>Margherita</b></li>
+        <li data-r style="--d:0.45s"><figure><img src="/squadra/02.jpg" alt="Pietro Vescovini" loading="lazy" /></figure><b>Pietro Vescovini</b></li>
+        <li data-r style="--d:0.50s"><figure><img src="/squadra/18.jpg" alt="Simona" loading="lazy" /></figure><b>Simona</b></li>
+        <li data-r style="--d:0.55s"><figure><img src="/squadra/19.jpg" alt="Simona" loading="lazy" /></figure><b>Simona</b></li>
       </ul>
     </section>
       <nav class="stanza-altre" aria-label="le stanze di Locus">
@@ -247,7 +268,13 @@
         </div>
       </div>
     </section>
-    <!-- IL FUTURO: dal 22/12 solo Festival, Locus Media House e Cameretta (Cameretta da scrivere: manca il testo) -->
+    <!-- 22/12: fascia di foto tra i testi (Incontra, prima del Futuro) -->
+    <div class="fascia-foto">
+        <figure data-r style="--d:0.0s"><img src="/foto/foto-10.jpg" alt="Una serata di Locus all'aperto sotto le lucine" loading="lazy" /></figure>
+        <figure data-r style="--d:0.1s"><img src="/foto/foto-12.jpg" alt="Un locale pieno durante una serata di Locus" loading="lazy" /></figure>
+        <figure data-r style="--d:0.2s"><img src="/foto/foto-14.jpg" alt="Un ospite racconta la sua storia seduto sul palco" loading="lazy" /></figure>
+    </div>
+    <!-- IL FUTURO: dal 22/12 solo Festival, Locus Media House e Cameretta (testo dal documento CAMERETTA.docx, data da definire) -->
     <section id="futuro" class="block future" data-tone="3">
       <p class="kicker" data-r>Il futuro</p>
       <h2 class="title" data-split>Cosa arriva.</h2>
@@ -290,6 +317,12 @@
       <p class="ing-mese" data-r><span>Un mese per conoscerci.</span> Il mese da osservatore serve a conoscersi da entrambe le parti. Tu vedi come lavoriamo e capisci se fa per te, noi capiamo come e quanto puoi contribuire. Alla fine si parla con il direttivo di motivazioni e disponibilità.</p>
 
     </section>
+    <!-- 22/12: fascia di foto tra i testi (Costruisci, tra il percorso e la tessera) -->
+    <div class="fascia-foto">
+        <figure data-r style="--d:0.0s"><img src="/foto/foto-11.jpg" alt="Persone sedute al tavolo durante una serata di Locus" loading="lazy" /></figure>
+        <figure data-r style="--d:0.1s"><img src="/img/meetup.jpg" alt="La presentazione di un Meet Up di Locus" loading="lazy" /></figure>
+        <figure data-r style="--d:0.2s"><img src="/foto/foto-09.jpg" alt="Il pubblico in sala durante un incontro di Locus" loading="lazy" /></figure>
+    </div>
     <!-- TESSERATI -->
     <section id="tesserati" class="block join" data-tone="3">
       <p class="kicker" data-r>Tesserati</p>
@@ -362,6 +395,12 @@
         <h2 class="display">Trova il tuo posto</h2>
         <p class="lead">I contatti di Locus, la newsletter e il modo più rapido per scriverci.</p>
       </header>
+    <!-- 22/12: fascia di foto tra i testi (Trova il tuo posto, sotto il titolo) -->
+    <div class="fascia-foto">
+        <figure data-r style="--d:0.0s"><img src="/foto/foto-06.jpg" alt="Il pubblico in un locale con le locandine dei concerti alle pareti" loading="lazy" /></figure>
+        <figure data-r style="--d:0.1s"><img src="/foto/foto-15.jpg" alt="Una cantante con la chitarra durante una serata di Locus" loading="lazy" /></figure>
+        <figure data-r style="--d:0.2s"><img src="/foto/foto-02.jpg" alt="La sala affrescata piena durante una Grande Bolla" loading="lazy" /></figure>
+    </div>
     <!-- CONTATTI -->
     <section id="contatti" class="block contacts" data-tone="0">
       <p class="kicker" data-r>Contatti</p>
