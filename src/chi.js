@@ -56,7 +56,7 @@ sections.forEach((s) => io.observe(s));
    ogni porta apre una stanza con le sue sezioni. Le vecchie ancore (#tesserati, #scrivici, #eventi...) aprono
    la stanza giusta e scendono alla sezione. Prova di partenza: prove-ingresso.html                      */
 /* ------------------------------------------------------------------ */
-const STANZE = ['conosci', 'incontra', 'costruisci', 'posto'];
+const STANZE = ['conosci', 'incontra', 'costruisci', 'chisiamo']; // dal 22/12 (fase 2) Trova il tuo posto è in home, Chi siamo è una stanza
 const vistaIngresso = $('.vista-ingresso');
 const passaggio = $('#passaggio');
 // gli angoli in 3D nello smalto della L; se il WebGL non parte restano quelli disegnati in CSS
@@ -197,6 +197,16 @@ function ordinaAppuntamenti() {
   });
 }
 ordinaAppuntamenti();
+// 22/12 (fase 2): in home i tre appuntamenti più vicini, copiati dal calendario di Incontra; se non ce ne sono, la sezione sparisce
+function riempiProssimi() {
+  const lista = $('#prossimi-lista');
+  if (!lista) return;
+  const primi = $$('#upcoming > article[data-date]').slice(0, 3); // solo quelli con una data vera
+  lista.innerHTML = '';
+  primi.forEach((a) => { const c = a.cloneNode(true); c.classList.add('in'); lista.appendChild(c); });
+  $('#prossimi').hidden = !primi.length;
+}
+riempiProssimi();
 const MESI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
 appuntamenti().then((elenco) => {
   const vivi = elenco.filter((e) => e.stato === 'visibile' && e.titolo);
@@ -211,6 +221,7 @@ appuntamenti().then((elenco) => {
     </article>`;
   }).join('');
   ordinaAppuntamenti();
+  riempiProssimi();
   $$('#upcoming [data-r]').forEach((a) => reveal.observe(a));
 }).catch(() => { /* restano quelli scritti nella pagina */ });
 

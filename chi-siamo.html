@@ -26,13 +26,12 @@
   <header class="nav">
     <a class="logo" href="./" data-dissolve aria-label="torna all'inizio"><img src="/img/logo-locus-bianco.png" alt="locus" /></a>
     <nav id="menu" data-lenis-prevent>
-      <!-- dal 21/12/2026 la pagina è un ingresso con quattro stanze (src/chi.js, blocco "stanze") -->
+      <!-- dal 22/12/2026 (fase 2): l'ingresso è la home; tre stanze più Chi siamo; Trova il tuo posto porta ai contatti in home -->
+      <a href="manifesto.html">Il manifesto</a>
       <a href="#conosci">Conosci</a>
       <a href="#incontra">Incontra</a>
       <a href="#costruisci">Costruisci</a>
-      <a href="#posto">Trova il tuo posto</a>
-      <a href="manifesto.html">Il manifesto</a>
-      <a href="#tesserati" class="hl">Tesserati</a>
+      <a href="#contatti">Trova il tuo posto</a>
     </nav>
     <button id="burger" aria-label="menu"><span></span><span></span></button>
   </header>
@@ -52,7 +51,16 @@
           <span>TEDx</span><span>Festival della Lentezza</span><span>The Hub</span><span>The Parmigianer</span><span>Progetto SUM</span><span>Il Borgo</span><span>Dailab</span><span>Parma 2027</span><span>Pagella Politica</span><span>Comin &amp; Partners</span>
         </div></div>
       </div>
-      <a class="scroll-hint" href="#scelta"><span>scorri</span><i></i></a>
+      <a class="scroll-hint" href="#prossimi"><span>scorri</span><i></i></a>
+    </section>
+
+    <!-- I PROSSIMI EVENTI (22/12, fase 2): i tre più vicini, copiati da src/chi.js dal calendario di Incontra -->
+    <section id="prossimi" class="block prossimi" data-tone="0">
+      <div class="prossimi-testa">
+        <p class="kicker" data-r>Prossimi eventi</p>
+        <a class="follow" data-r href="#eventi"><span>Tutto il calendario</span><i>&rarr;</i></a>
+      </div>
+      <div class="upcoming prossimi-lista" id="prossimi-lista"></div>
     </section>
 
     <!-- LA SCELTA: quattro porte nelle parentesi del logo, in smalto 3D come la L (src/parentesi-smalto.js) -->
@@ -63,13 +71,13 @@
           <i class="ang a1"><b></b></i><i class="ang a2"><b></b></i><i class="ang a3"><b></b></i><i class="ang a4"><b></b></i>
           <span class="n">01</span>
           <span class="nome">Conosci</span>
-          <span class="frase">Chi siamo, cosa pensiamo e chi fa Locus.</span>
+          <span class="frase">Il media: i temi di Parma raccontati con i dati.</span>
         </button>
         <button class="porta" type="button" data-stanza="incontra">
           <i class="ang a1"><b></b></i><i class="ang a2"><b></b></i><i class="ang a3"><b></b></i><i class="ang a4"><b></b></i>
           <span class="n">02</span>
           <span class="nome">Incontra</span>
-          <span class="frase">Le serate, i format e i prossimi appuntamenti.</span>
+          <span class="frase">Le serate, i format e il calendario.</span>
         </button>
         <button class="porta" type="button" data-stanza="costruisci">
           <i class="ang a1"><b></b></i><i class="ang a2"><b></b></i><i class="ang a3"><b></b></i><i class="ang a4"><b></b></i>
@@ -77,12 +85,74 @@
           <span class="nome">Costruisci</span>
           <span class="frase">Come funziona Locus e come si diventa soci.</span>
         </button>
-        <button class="porta" type="button" data-stanza="posto">
-          <i class="ang a1"><b></b></i><i class="ang a2"><b></b></i><i class="ang a3"><b></b></i><i class="ang a4"><b></b></i>
-          <span class="n">04</span>
-          <span class="nome">Trova il tuo posto</span>
-          <span class="frase">I contatti di Locus, la newsletter e il modo più rapido per scriverci.</span>
-        </button>
+      </div>
+      <!-- 22/12: due porte piccole con le parentesi in CSS (il 3D resta sulle tre grandi) -->
+      <div class="porte-mini" data-r style="--d:.2s">
+        <a class="porta-mini" href="manifesto.html"><i class="pm a1"></i><i class="pm a2"></i><i class="pm a3"></i><i class="pm a4"></i>
+          <span class="nome">Il manifesto</span><span class="frase">Perché siamo nati, in sei capitoli.</span></a>
+        <a class="porta-mini" href="#chisiamo"><i class="pm a1"></i><i class="pm a2"></i><i class="pm a3"></i><i class="pm a4"></i>
+          <span class="nome">Chi siamo</span><span class="frase">Il direttivo e le persone che fanno Locus.</span></a>
+      </div>
+    </section>
+
+    <!-- LA TESSERA IN HOME (22/12, fase 2): richiamo breve, il modulo resta in Costruisci -->
+    <section id="tessera-home" class="block tessera-home" data-tone="3">
+      <div class="th-testo">
+        <p class="kicker" data-r>Tesserati</p>
+        <h2 class="title" data-split>Entra in Locus.</h2>
+        <p class="lead narrow" data-r>Con 15 euro l'anno diventi socio: voti in assemblea, proponi progetti e partecipi insieme ai volontari.</p>
+      </div>
+      <a class="th-vai" data-r href="#tesserati"><span>Fai la tessera</span><i>&rarr;</i></a>
+    </section>
+
+    <!-- CONTATTI -->
+    <section id="contatti" class="block contacts" data-tone="0">
+      <p class="kicker" data-r>Contatti</p>
+      <h2 class="title" data-split>Vieni a trovarci.</h2>
+      <p class="lead narrow" data-r>Puoi incontrarci al Meet Up, il primo sabato del mese, oppure scriverci.</p>
+      <div class="links">
+        <a data-r href="mailto:locus.parma@gmail.com"><span>Email</span><b>locus.parma@gmail.com</b></a>
+        <a data-r style="--d:.1s" href="https://www.instagram.com/locus_parma/" target="_blank" rel="noopener"><span>Instagram</span><b>@locus_parma</b></a>
+      </div>
+      <!-- SCRIVICI: i messaggi entrano nella tabella messaggi di Supabase e si leggono nel gestionale, scheda Messaggi (src/chi.js) -->
+      <div class="scrivici" id="scrivici">
+        <div class="scrivici-testo" data-r>
+          <p class="kicker">Scrivici</p>
+          <h3>Dicci cosa ne pensi.</h3>
+          <p>Un suggerimento, un'impressione su una serata, un'idea per un format nuovo: leggiamo tutto quello che ci scrivete e lo portiamo nel direttivo. Il nome e l'email servono solo se vuoi una risposta.</p>
+        </div>
+        <form class="join-form scrivici-form" id="msg-form" data-r style="--d:.15s" novalidate>
+          <fieldset class="tipi">
+            <legend>Di cosa si tratta</legend>
+            <label><input type="radio" name="tipo" value="suggerimento" checked /><span>Un suggerimento</span></label>
+            <label><input type="radio" name="tipo" value="impressione" /><span>Un'impressione</span></label>
+            <label><input type="radio" name="tipo" value="idea" /><span>Un'idea</span></label>
+            <label><input type="radio" name="tipo" value="altro" /><span>Altro</span></label>
+          </fieldset>
+          <label><span>Il tuo messaggio</span><textarea name="testo" rows="5" maxlength="3000" required></textarea></label>
+          <div class="row">
+            <label><span>Nome (se vuoi)</span><input name="nome" autocomplete="given-name" maxlength="80" /></label>
+            <label><span>Email (se vuoi una risposta)</span><input name="email" type="email" autocomplete="email" maxlength="200" /></label>
+          </div>
+          <button type="submit" class="send"><span>Invia</span><i></i></button>
+          <p class="form-msg" id="msg-esito" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+    <!-- NEWSLETTER: le iscrizioni entrano nella tabella newsletter di Supabase (src/chi.js) -->
+    <section id="newsletter" class="block nl" data-tone="1">
+      <p class="kicker" data-r>Newsletter</p>
+      <div class="nl-grid">
+        <div class="nl-testo" data-r>
+          <p class="lead">Iscriviti alla newsletter per rimanere aggiornato su tutte le nostre iniziative.</p>
+        </div>
+        <form class="join-form nl-form" id="nl" data-r style="--d:.15s" novalidate>
+          <label><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+          <label><span>Nome (se vuoi)</span><input name="nome" autocomplete="given-name" maxlength="80" /></label>
+          <label class="check"><input type="checkbox" name="consenso" required /><span>Acconsento a ricevere la newsletter di Locus e al trattamento della mia email per questo scopo. [link all'informativa privacy]</span></label>
+          <button type="submit" class="send"><span>Iscriviti</span><i></i></button>
+          <p class="form-msg" id="nl-msg" aria-live="polite"></p>
+        </form>
       </div>
     </section>
     </div>
@@ -93,42 +163,24 @@
         <a class="torna-ingresso" href="#scelta">&larr; Torna all'ingresso</a>
         <p class="kicker">Stanza 1 di 4</p>
         <h2 class="display">Conosci</h2>
-        <p class="lead">Chi siamo, cosa pensiamo e chi fa Locus.</p>
+        <p class="lead">Il media di Locus: i temi che toccano chi vive a Parma, raccontati con i dati.</p>
       </header>
-    <!-- LA RISPOSTA -->
+    <!-- IL MEDIA (22/12, fase 2): Conosci contiene solo la parte media -->
     <section id="cosa" class="block" data-tone="1">
-      <div class="triad">
-        <article data-r style="--d:.1s">
-          <span class="num">01</span>
-          <h3>Conosci</h3>
-          <p class="tag">Il media, contro la frattura</p>
-          <p>La politica parla poco di casa, lavoro, salute mentale, costo della vita e clima. Locus porta questi temi nel dibattito pubblico partendo dai dati su Parma.</p>
-        </article>
-        <article data-r style="--d:.25s">
-          <span class="num">02</span>
-          <h3>Incontra</h3>
-          <p class="tag">I format, contro la solitudine</p>
-          <p>Serate dal vivo in cui persone diverse si confrontano e restano in contatto, per uscire dall'isolamento. Il primo passo è il Meet Up, che si tiene il primo sabato del mese.</p>
-          <a class="vai-stanza" href="#incontra">Entra in Incontra <i>&rarr;</i></a>
-        </article>
-        <article data-r style="--d:.4s">
-          <span class="num">03</span>
-          <h3>Costruisci</h3>
-          <p class="tag">Il modello, contro l'anestesia</p>
-          <p>Raccogliamo i bisogni e le richieste della comunità, li trasformiamo in proposte e li portiamo fino a chi decide.</p>
-          <a class="vai-stanza" href="#costruisci">Entra in Costruisci <i>&rarr;</i></a>
-        </article>
-      </div>
+      <p class="kicker" data-r>Il media</p>
+      <h2 class="title" data-split>Contro la frattura.</h2>
+      <p class="lead narrow" data-r>La politica parla poco di casa, lavoro, salute mentale, costo della vita e clima. Locus porta questi temi nel dibattito pubblico partendo dai dati su Parma.</p>
+      <p class="narrow media-come" data-r>Lo fa con i caroselli su Instagram: ogni carosello prende un tema che tocca chi vive a Parma, lo spiega con numeri verificati e con le fonti, e apre la discussione che poi continua alle serate.</p>
     </section>
     <!-- I CAROSELLI (22/12): gli ultimi caroselli di Locus, da sfogliare. src/caroselli.js, dati in public/caroselli.json -->
     <section id="caroselli" class="block insta car-sez" data-tone="1">
       <div class="insta-head">
         <div>
-          <p class="kicker" data-r>Il media</p>
+          <p class="kicker" data-r>I caroselli</p>
           <h2 class="title" data-split>Gli ultimi caroselli.</h2>
         </div>
       </div>
-      <p class="lead narrow" data-r>Ogni carosello prende un tema che tocca chi vive a Parma e lo racconta con i dati. Tocca una copertina per sfogliarlo.</p>
+      <p class="lead narrow" data-r>Tocca una copertina per sfogliarlo.</p>
       <div class="strip" id="car-strip" aria-label="Gli ultimi caroselli di Locus"></div>
     </section>
     <!-- INSTAGRAM (dal 22/12 in Conosci, prima in Trova il tuo posto) -->
@@ -142,64 +194,18 @@
       </div>
       <div class="strip" id="strip" aria-label="Gli ultimi post di Instagram"></div>
     </section>
-    <!-- 22/12: fascia di foto tra i testi (Conosci, prima del manifesto) -->
+    <!-- 22/12: fascia di foto tra i testi (Conosci, in fondo) -->
     <div class="fascia-foto">
         <figure data-r style="--d:0.0s"><img src="/foto/foto-07.jpg" alt="Una ragazza parla durante una serata di Locus" loading="lazy" /></figure>
         <figure data-r style="--d:0.1s"><img src="/foto/foto-03.jpg" alt="Il pubblico ascolta durante una Grande Bolla" loading="lazy" /></figure>
         <figure data-r style="--d:0.2s"><img src="/foto/foto-05.jpg" alt="Gli ospiti sul palco di una serata di Locus" loading="lazy" /></figure>
     </div>
-    <!-- IL MANIFESTO: anteprima; il testo intero sta in manifesto.html (src/manifesto.js, costante MANIFESTO). Se cambiano i titoli dei capitoli, cambiarli anche qui -->
-    <section id="manifesto" class="block manif" data-tone="1">
-      <p class="kicker" data-r>Il manifesto</p>
-      <h2 class="title" data-split>Viva, comune, croccante.</h2>
-      <p class="lead narrow" data-r>Il manifesto programmatico di Locus racconta perché siamo nati e cosa vogliamo fare della città. Si legge come un piccolo libro, in sei capitoli.</p>
-      <blockquote class="manif-cit" data-r>«Ciò che ci guida è il pensiero che ciò che c’è là fuori è anche nostro e che dipende solo da noi costruirlo.»</blockquote>
-      <ol class="manif-lista">
-        <li data-r><b>01</b>Riempire il vuoto</li>
-        <li data-r style="--d:.05s"><b>02</b>Libero ma non vuoto</li>
-        <li data-r style="--d:.1s"><b>03</b>La città, anzitutto</li>
-        <li data-r style="--d:.15s"><b>04</b>Gli spazi della città</li>
-        <li data-r style="--d:.2s"><b>05</b>Libera e paritaria</li>
-        <li data-r style="--d:.25s"><b>06</b>Viva, comune, croccante</li>
-      </ol>
-      <a class="follow manif-vai" data-r href="manifesto.html"><span>Leggi il manifesto</span><i>&rarr;</i></a>
-    </section>
-    <!-- LA SQUADRA -->
-    <section id="squadra" class="block" data-tone="2">
-      <p class="kicker" data-r>La squadra</p>
-      <h2 class="title" data-split>Chi siamo.</h2>
-      <p class="lead narrow" data-r>Il direttivo è stato eletto il 10 ottobre 2026 e resta in carica fino al 2029. Con noi lavorano 35 volontari che si occupano di comunicazione, organizzazione ed eventi.</p>
-      <!-- 22/12: la squadra con le foto (ritratti lime dal Drive CHI SIAMO, public/squadra/NN.jpg; chi è chi in prove-media/squadra-drive/nomi-22-12.md) -->
-      <p class="kicker team-sub" data-r>Il direttivo</p>
-      <ul class="team team-foto">
-        <li data-r style="--d:0.00s"><figure><img src="/squadra/21.jpg" alt="Filippo Mazzieri" loading="lazy" /></figure><b>Filippo Mazzieri</b><span>Presidente</span></li>
-        <li data-r style="--d:0.05s"><figure><img src="/squadra/15.jpg" alt="Maria Letizia Zanoletti" loading="lazy" /></figure><b>Maria Letizia Zanoletti</b><span>Vicepresidente</span></li>
-        <li data-r style="--d:0.10s"><figure><img src="/squadra/17.jpg" alt="Giuseppe Cipollina" loading="lazy" /></figure><b>Giuseppe Cipollina</b><span>Tesoriere</span></li>
-        <li data-r style="--d:0.15s"><figure><img src="/squadra/11.jpg" alt="Fatima Di Prima" loading="lazy" /></figure><b>Fatima Di Prima</b><span>Consigliera</span></li>
-        <li data-r style="--d:0.20s"><figure><img src="/squadra/04.jpg" alt="Maria Bergamaschi" loading="lazy" /></figure><b>Maria Bergamaschi</b><span>Consigliera</span></li>
-      </ul>
-      <p class="kicker team-sub" data-r>Con noi</p>
-      <ul class="team team-foto">
-        <li data-r style="--d:0.00s"><figure><img src="/squadra/10.jpg" alt="Alessandra" loading="lazy" /></figure><b>Alessandra</b></li>
-        <li data-r style="--d:0.05s"><figure><img src="/squadra/12.jpg" alt="Anastasia" loading="lazy" /></figure><b>Anastasia</b></li>
-        <li data-r style="--d:0.10s"><figure><img src="/squadra/03.jpg" alt="Cristiano Cugini" loading="lazy" /></figure><b>Cristiano Cugini</b></li>
-        <li data-r style="--d:0.15s"><figure><img src="/squadra/16.jpg" alt="Dea" loading="lazy" /></figure><b>Dea</b></li>
-        <li data-r style="--d:0.20s"><figure><img src="/squadra/06.jpg" alt="Edoardo" loading="lazy" /></figure><b>Edoardo</b></li>
-        <li data-r style="--d:0.25s"><figure><img src="/squadra/09.jpg" alt="Emanuele Costa" loading="lazy" /></figure><b>Emanuele Costa</b><span>Segretario</span></li>
-        <li data-r style="--d:0.30s"><figure><img src="/squadra/01.jpg" alt="Gloria" loading="lazy" /></figure><b>Gloria</b></li>
-        <li data-r style="--d:0.35s"><figure><img src="/squadra/20.jpg" alt="Lorenzo Ghirardi" loading="lazy" /></figure><b>Lorenzo Ghirardi</b></li>
-        <li data-r style="--d:0.40s"><figure><img src="/squadra/13.jpg" alt="Margherita" loading="lazy" /></figure><b>Margherita</b></li>
-        <li data-r style="--d:0.45s"><figure><img src="/squadra/02.jpg" alt="Pietro Vescovini" loading="lazy" /></figure><b>Pietro Vescovini</b></li>
-        <li data-r style="--d:0.50s"><figure><img src="/squadra/18.jpg" alt="Simona" loading="lazy" /></figure><b>Simona</b></li>
-        <li data-r style="--d:0.55s"><figure><img src="/squadra/19.jpg" alt="Simona" loading="lazy" /></figure><b>Simona</b></li>
-      </ul>
-    </section>
       <nav class="stanza-altre" aria-label="le stanze di Locus">
         <span>Le stanze</span>
           <a class="qui" href="#conosci" aria-current="location">Conosci <small>sei qui</small></a>
           <a href="#incontra">Incontra</a>
           <a href="#costruisci">Costruisci</a>
-          <a href="#posto">Trova il tuo posto</a>
+          <a href="#chisiamo">Chi siamo</a>
         <a class="torna" href="#scelta">&larr; Ingresso</a>
       </nav>
     </div>
@@ -290,7 +296,7 @@
           <a href="#conosci">Conosci</a>
           <a class="qui" href="#incontra" aria-current="location">Incontra <small>sei qui</small></a>
           <a href="#costruisci">Costruisci</a>
-          <a href="#posto">Trova il tuo posto</a>
+          <a href="#chisiamo">Chi siamo</a>
         <a class="torna" href="#scelta">&larr; Ingresso</a>
       </nav>
     </div>
@@ -382,85 +388,59 @@
           <a href="#conosci">Conosci</a>
           <a href="#incontra">Incontra</a>
           <a class="qui" href="#costruisci" aria-current="location">Costruisci <small>sei qui</small></a>
-          <a href="#posto">Trova il tuo posto</a>
+          <a href="#chisiamo">Chi siamo</a>
         <a class="torna" href="#scelta">&larr; Ingresso</a>
       </nav>
     </div>
 
-    <!-- STANZA 4: TROVA IL TUO POSTO -->
-    <div class="stanza" id="posto" data-stanza="posto" hidden>
-      <header class="stanza-testa" data-tone="0">
+    <!-- STANZA 4: CHI SIAMO (22/12, fase 2): la squadra, prima dentro Conosci -->
+    <div class="stanza" id="chisiamo" data-stanza="chisiamo" hidden>
+      <header class="stanza-testa" data-tone="2">
         <a class="torna-ingresso" href="#scelta">&larr; Torna all'ingresso</a>
         <p class="kicker">Stanza 4 di 4</p>
-        <h2 class="display">Trova il tuo posto</h2>
-        <p class="lead">I contatti di Locus, la newsletter e il modo più rapido per scriverci.</p>
+        <h2 class="display">Chi siamo</h2>
+        <p class="lead">Il direttivo e le persone che fanno Locus ogni settimana.</p>
       </header>
-    <!-- 22/12: fascia di foto tra i testi (Trova il tuo posto, sotto il titolo) -->
-    <div class="fascia-foto">
-        <figure data-r style="--d:0.0s"><img src="/foto/foto-06.jpg" alt="Il pubblico in un locale con le locandine dei concerti alle pareti" loading="lazy" /></figure>
-        <figure data-r style="--d:0.1s"><img src="/foto/foto-15.jpg" alt="Una cantante con la chitarra durante una serata di Locus" loading="lazy" /></figure>
-        <figure data-r style="--d:0.2s"><img src="/foto/foto-02.jpg" alt="La sala affrescata piena durante una Grande Bolla" loading="lazy" /></figure>
-    </div>
-    <!-- CONTATTI -->
-    <section id="contatti" class="block contacts" data-tone="0">
-      <p class="kicker" data-r>Contatti</p>
-      <h2 class="title" data-split>Vieni a trovarci.</h2>
-      <p class="lead narrow" data-r>Puoi incontrarci al Meet Up, il primo sabato del mese, oppure scriverci.</p>
-      <div class="links">
-        <a data-r href="mailto:locus.parma@gmail.com"><span>Email</span><b>locus.parma@gmail.com</b></a>
-        <a data-r style="--d:.1s" href="https://www.instagram.com/locus_parma/" target="_blank" rel="noopener"><span>Instagram</span><b>@locus_parma</b></a>
-      </div>
-      <!-- SCRIVICI: i messaggi entrano nella tabella messaggi di Supabase e si leggono nel gestionale, scheda Messaggi (src/chi.js) -->
-      <div class="scrivici" id="scrivici">
-        <div class="scrivici-testo" data-r>
-          <p class="kicker">Scrivici</p>
-          <h3>Dicci cosa ne pensi.</h3>
-          <p>Un suggerimento, un'impressione su una serata, un'idea per un format nuovo: leggiamo tutto quello che ci scrivete e lo portiamo nel direttivo. Il nome e l'email servono solo se vuoi una risposta.</p>
-        </div>
-        <form class="join-form scrivici-form" id="msg-form" data-r style="--d:.15s" novalidate>
-          <fieldset class="tipi">
-            <legend>Di cosa si tratta</legend>
-            <label><input type="radio" name="tipo" value="suggerimento" checked /><span>Un suggerimento</span></label>
-            <label><input type="radio" name="tipo" value="impressione" /><span>Un'impressione</span></label>
-            <label><input type="radio" name="tipo" value="idea" /><span>Un'idea</span></label>
-            <label><input type="radio" name="tipo" value="altro" /><span>Altro</span></label>
-          </fieldset>
-          <label><span>Il tuo messaggio</span><textarea name="testo" rows="5" maxlength="3000" required></textarea></label>
-          <div class="row">
-            <label><span>Nome (se vuoi)</span><input name="nome" autocomplete="given-name" maxlength="80" /></label>
-            <label><span>Email (se vuoi una risposta)</span><input name="email" type="email" autocomplete="email" maxlength="200" /></label>
-          </div>
-          <button type="submit" class="send"><span>Invia</span><i></i></button>
-          <p class="form-msg" id="msg-esito" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-
-    <!-- NEWSLETTER: le iscrizioni entrano nella tabella newsletter di Supabase (src/chi.js) -->
-    <section id="newsletter" class="block nl" data-tone="1">
-      <p class="kicker" data-r>Newsletter</p>
-      <div class="nl-grid">
-        <div class="nl-testo" data-r>
-          <p class="lead">Iscriviti alla newsletter per rimanere aggiornato su tutte le nostre iniziative.</p>
-        </div>
-        <form class="join-form nl-form" id="nl" data-r style="--d:.15s" novalidate>
-          <label><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
-          <label><span>Nome (se vuoi)</span><input name="nome" autocomplete="given-name" maxlength="80" /></label>
-          <label class="check"><input type="checkbox" name="consenso" required /><span>Acconsento a ricevere la newsletter di Locus e al trattamento della mia email per questo scopo. [link all'informativa privacy]</span></label>
-          <button type="submit" class="send"><span>Iscriviti</span><i></i></button>
-          <p class="form-msg" id="nl-msg" aria-live="polite"></p>
-        </form>
-      </div>
+    <!-- LA SQUADRA -->
+    <section id="squadra" class="block" data-tone="2">
+      <p class="kicker" data-r>La squadra</p>
+      <h2 class="title" data-split>Chi fa Locus.</h2>
+      <p class="lead narrow" data-r>Il direttivo è stato eletto il 10 ottobre 2026 e resta in carica fino al 2029. Con noi lavorano 35 volontari che si occupano di comunicazione, organizzazione ed eventi.</p>
+      <!-- 22/12: la squadra con le foto (ritratti lime dal Drive CHI SIAMO, public/squadra/NN.jpg; chi è chi in prove-media/squadra-drive/nomi-22-12.md) -->
+      <p class="kicker team-sub" data-r>Il direttivo</p>
+      <ul class="team team-foto">
+        <li data-r style="--d:0.00s"><figure><img src="/squadra/21.jpg" alt="Filippo Mazzieri" loading="lazy" /></figure><b>Filippo Mazzieri</b><span>Presidente</span></li>
+        <li data-r style="--d:0.05s"><figure><img src="/squadra/15.jpg" alt="Maria Letizia Zanoletti" loading="lazy" /></figure><b>Maria Letizia Zanoletti</b><span>Vicepresidente</span></li>
+        <li data-r style="--d:0.10s"><figure><img src="/squadra/17.jpg" alt="Giuseppe Cipollina" loading="lazy" /></figure><b>Giuseppe Cipollina</b><span>Tesoriere</span></li>
+        <li data-r style="--d:0.15s"><figure><img src="/squadra/11.jpg" alt="Fatima Di Prima" loading="lazy" /></figure><b>Fatima Di Prima</b><span>Consigliera</span></li>
+        <li data-r style="--d:0.20s"><figure><img src="/squadra/04.jpg" alt="Maria Bergamaschi" loading="lazy" /></figure><b>Maria Bergamaschi</b><span>Consigliera</span></li>
+      </ul>
+      <p class="kicker team-sub" data-r>Con noi</p>
+      <ul class="team team-foto">
+        <li data-r style="--d:0.00s"><figure><img src="/squadra/10.jpg" alt="Alessandra" loading="lazy" /></figure><b>Alessandra</b></li>
+        <li data-r style="--d:0.05s"><figure><img src="/squadra/12.jpg" alt="Anastasia" loading="lazy" /></figure><b>Anastasia</b></li>
+        <li data-r style="--d:0.10s"><figure><img src="/squadra/03.jpg" alt="Cristiano Cugini" loading="lazy" /></figure><b>Cristiano Cugini</b></li>
+        <li data-r style="--d:0.15s"><figure><img src="/squadra/16.jpg" alt="Dea" loading="lazy" /></figure><b>Dea</b></li>
+        <li data-r style="--d:0.20s"><figure><img src="/squadra/06.jpg" alt="Edoardo" loading="lazy" /></figure><b>Edoardo</b></li>
+        <li data-r style="--d:0.25s"><figure><img src="/squadra/09.jpg" alt="Emanuele Costa" loading="lazy" /></figure><b>Emanuele Costa</b><span>Segretario</span></li>
+        <li data-r style="--d:0.30s"><figure><img src="/squadra/01.jpg" alt="Gloria" loading="lazy" /></figure><b>Gloria</b></li>
+        <li data-r style="--d:0.35s"><figure><img src="/squadra/20.jpg" alt="Lorenzo Ghirardi" loading="lazy" /></figure><b>Lorenzo Ghirardi</b></li>
+        <li data-r style="--d:0.40s"><figure><img src="/squadra/13.jpg" alt="Margherita" loading="lazy" /></figure><b>Margherita</b></li>
+        <li data-r style="--d:0.45s"><figure><img src="/squadra/02.jpg" alt="Pietro Vescovini" loading="lazy" /></figure><b>Pietro Vescovini</b></li>
+        <li data-r style="--d:0.50s"><figure><img src="/squadra/18.jpg" alt="Simona" loading="lazy" /></figure><b>Simona</b></li>
+        <li data-r style="--d:0.55s"><figure><img src="/squadra/19.jpg" alt="Simona" loading="lazy" /></figure><b>Simona</b></li>
+      </ul>
     </section>
       <nav class="stanza-altre" aria-label="le stanze di Locus">
         <span>Le stanze</span>
           <a href="#conosci">Conosci</a>
           <a href="#incontra">Incontra</a>
           <a href="#costruisci">Costruisci</a>
-          <a class="qui" href="#posto" aria-current="location">Trova il tuo posto <small>sei qui</small></a>
+          <a class="qui" href="#chisiamo" aria-current="location">Chi siamo <small>sei qui</small></a>
         <a class="torna" href="#scelta">&larr; Ingresso</a>
       </nav>
     </div>
+
 
 
 

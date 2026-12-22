@@ -13,17 +13,17 @@ if (q === '0') sessionStorage.removeItem(CHIAVE);
 
 // [nome nel menu, stanza, classe]
 const PRIMO = [
-  ['Chi siamo', 'conosci'],
+  ['Media', 'conosci'],
   ['Eventi', 'incontra'],
   ['Tesserati', 'costruisci', 'hl'],
-  ['Contatti', 'posto'],
+  ['Chi siamo', 'chisiamo'],
+  ['Contatti', 'contatti'], // dal 22/12 (fase 2) i contatti stanno in home
   ['Manifesto', null],
 ];
 const SECONDO = {
-  conosci: [['La risposta', 'cosa'], ['Caroselli', 'caroselli'], ['Instagram', 'instagram'], ['Il manifesto', 'manifesto'], ['Squadra', 'squadra']],
+  conosci: [['Il media', 'cosa'], ['Caroselli', 'caroselli'], ['Instagram', 'instagram']],
   incontra: [['Format', 'format'], ['Calendario', 'eventi'], ['In arrivo', 'futuro']],
   costruisci: [['Come si entra', 'come-si-entra'], ['Tessera', 'tesserati']],
-  posto: [['Scrivici', 'contatti'], ['Newsletter', 'newsletter']],
 };
 
 if (sessionStorage.getItem(CHIAVE) === 'due') {

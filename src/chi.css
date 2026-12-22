@@ -775,3 +775,47 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-v
   .fascia-foto figure { border-radius: 24px; }
   .fascia-foto figure:nth-child(3) { display: none; }
 }
+
+/* ------------------------------------------------------------------ */
+/* 22/12, fase 2: la nuova home (ingresso)                             */
+/* ------------------------------------------------------------------ */
+/* banda iniziale più bassa: non occupa più tutto lo schermo */
+.hero { min-height: 74vh; padding-bottom: 7vh; }
+.hero .rullino { margin-top: 6vh; }
+@media (max-width: 760px) { .hero { min-height: 82svh; } }
+/* prossimi eventi */
+.prossimi { padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(30px, 4vw, 60px); }
+.prossimi-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 16px 30px; flex-wrap: wrap; }
+.prossimi-testa .kicker { margin: 0; }
+.prossimi-lista { margin-top: 26px; }
+/* le porte: dopo le tre grandi, due piccole */
+.scelta { min-height: 0; padding-bottom: clamp(60px, 8vw, 120px); }
+.porte-mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 30px); max-width: 980px; margin: clamp(30px, 4vw, 60px) auto 0; }
+.porta-mini { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 26px 34px; color: var(--crema); text-decoration: none; transition: background .5s; border-radius: 6px; }
+.porta-mini .nome { font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: clamp(24px, 2.2vw, 34px); line-height: 1; }
+.porta-mini .frase { font-family: 'EB Garamond', serif; font-style: italic; font-size: 18px; opacity: .8; }
+.porta-mini .pm { position: absolute; width: 26px; height: 26px; border: 0 solid #f3eeea; transition: translate .5s var(--ease); }
+.porta-mini .a1 { top: 0; left: 0; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 8px; }
+.porta-mini .a2 { top: 0; right: 0; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 8px; }
+.porta-mini .a3 { bottom: 0; left: 0; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 8px; }
+.porta-mini .a4 { bottom: 0; right: 0; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 8px; }
+.porta-mini:hover, .porta-mini:focus-visible { background: rgba(245, 228, 203, .06); }
+.porta-mini:hover .nome, .porta-mini:focus-visible .nome { color: #ffa898; }
+.porta-mini:hover .a1 { translate: -6px -6px; } .porta-mini:hover .a2 { translate: 6px -6px; }
+.porta-mini:hover .a3 { translate: -6px 6px; } .porta-mini:hover .a4 { translate: 6px 6px; }
+@media (max-width: 760px) { .porte-mini { grid-template-columns: 1fr; } }
+/* la tessera in home: richiamo breve, il modulo sta in Costruisci */
+.tessera-home { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px 60px; flex-wrap: wrap; }
+.tessera-home .lead { margin-bottom: 0; }
+.th-vai { display: inline-flex; align-items: center; gap: 16px; padding: 20px 34px; border-radius: 60px; background: var(--crema); color: var(--nero); text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; transition: background .5s, color .5s; }
+.th-vai:hover, .th-vai:focus-visible { background: var(--lime); }
+.th-vai i { font-style: normal; font-size: 20px; }
+/* Conosci: la seconda frase del media */
+.media-come { margin-top: 18px; font-size: 18px; opacity: .85; line-height: 1.55; }
+/* 22/12: tre porte invece di quattro, centrate (prima la griglia a quattro colonne le lasciava a sinistra) */
+.scelta > .kicker { text-align: center; }
+.parentesi { grid-template-columns: repeat(3, 1fr); max-width: 1240px; margin-left: auto; margin-right: auto; }
+@media (max-width: 860px) {
+  .parentesi { grid-template-columns: 1fr 1fr; }
+  .parentesi .porta:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 9px); }
+}
