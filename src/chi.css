@@ -231,6 +231,10 @@ figcaption { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1
 .marquee { overflow: hidden; margin: 10px calc(var(--pad) * -1) 0; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 .track { display: flex; gap: 64px; width: max-content; animation: run 38s linear infinite; padding: 10px 0; }
 .marquee:hover .track { animation-play-state: paused; }
+/* 22/12: il rullino si trascina col dito (src/chi.js); con lo script attivo la corsa la fa lui e non l'animazione */
+.marquee { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.marquee.trascina { cursor: grabbing; }
+.marquee.manuale .track { animation: none; will-change: transform; }
 .track span { font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: clamp(30px, 3.4vw, 54px); opacity: .85; white-space: nowrap; }
 .track span:nth-child(odd) { opacity: .45; }
 /* nell'apertura la striscia sta sotto la nota, più piccola, e lascia posto all'invito a scorrere */

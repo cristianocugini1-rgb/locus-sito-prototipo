@@ -469,6 +469,61 @@ addEventListener('resize', () => {
 });
 
 /* ------------------------------------------------------------------ */
+/* il rullino di "Con chi lavoriamo": corre da solo e si trascina col dito, a destra e a sinistra */
+/* ------------------------------------------------------------------ */
+$$('.marquee').forEach((mq) => {
+  const track = $('.track', mq);
+  const copia = track?.querySelector('span[aria-hidden]');
+  if (!track || !copia) return;
+  const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let periodo = 0, x = 0, v = 0, visibile = false, giu = false, preso = false, id = 0, x0 = 0, y0 = 0, ultimoX = 0, ultimoT = 0, ultimaV = 0, tPrima = 0;
+  const misura = () => { periodo = copia.offsetLeft - track.children[0].offsetLeft; };
+  const deriva = () => -periodo / 38000; // px per ms: come l'animazione di prima, un giro in 38 secondi
+  const avvolgi = () => { if (periodo) x = ((x % periodo) - periodo) % periodo; };
+  const disegna = () => { track.style.transform = `translate3d(${x}px, 0, 0)`; };
+  function ciclo(t) {
+    if (!visibile) { tPrima = 0; return; }
+    const dt = Math.min(48, t - (tPrima || t)); tPrima = t;
+    if (!giu) {
+      // l'impulso del dito si spegne piano e lascia il posto alla corsa di sempre
+      const d = ridotto ? 0 : deriva();
+      v += (d - v) * (1 - Math.exp(-dt / 700));
+      x += v * dt;
+    }
+    avvolgi(); disegna();
+    requestAnimationFrame(ciclo);
+  }
+  new IntersectionObserver((en) => {
+    const era = visibile; visibile = en[0].isIntersecting;
+    if (visibile && !era) { misura(); mq.classList.add('manuale'); requestAnimationFrame(ciclo); }
+  }).observe(mq);
+  addEventListener('resize', misura);
+  mq.addEventListener('pointerdown', (e) => {
+    if (e.button > 0) return;
+    giu = true; preso = false; id = e.pointerId; x0 = ultimoX = e.clientX; y0 = e.clientY; ultimoT = performance.now(); ultimaV = 0; v = 0;
+  });
+  mq.addEventListener('pointermove', (e) => {
+    if (!giu || e.pointerId !== id) return;
+    if (!preso) {
+      // si comincia a trascinare solo se il dito va di lato: se va su o giù è lo scorrimento della pagina
+      if (Math.abs(e.clientX - x0) < 6 || Math.abs(e.clientX - x0) < Math.abs(e.clientY - y0)) return;
+      preso = true; mq.classList.add('trascina'); try { mq.setPointerCapture(id); } catch (_) { /* niente */ }
+    }
+    const t = performance.now(), dx = e.clientX - ultimoX;
+    x += dx;
+    if (t > ultimoT) ultimaV = ultimaV * 0.5 + (dx / (t - ultimoT)) * 0.5;
+    ultimoX = e.clientX; ultimoT = t;
+  });
+  const lascia = (e) => {
+    if (e.pointerId !== id) return;
+    giu = false; mq.classList.remove('trascina');
+    v = preso ? Math.max(-3, Math.min(3, ultimaV)) : deriva();
+  };
+  ['pointerup', 'pointercancel'].forEach((ev) => mq.addEventListener(ev, lascia));
+  mq.addEventListener('dragstart', (e) => e.preventDefault());
+});
+
+/* ------------------------------------------------------------------ */
 /* ingresso e uscita: velo, e musica che si dissolve                    */
 /* ------------------------------------------------------------------ */
 const veil = $('#veil');
