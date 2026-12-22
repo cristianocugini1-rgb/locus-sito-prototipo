@@ -830,3 +830,11 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-v
   .porta .nome, .porta[data-stanza] .nome { font-size: clamp(44px, 13vw, 56px); }
   .porta .frase { font-size: 17px; max-width: 26ch; margin-top: 12px; }
 }
+/* 22/12: la bio di chi l'ha mandata: una riga sempre visibile, il resto si apre */
+.team-foto .bio-breve { font-family: 'EB Garamond', serif; font-style: italic; font-size: 17px; line-height: 1.3; opacity: .75; margin-top: 2px; }
+.team-foto .bio { margin-top: 8px; }
+.team-foto .bio summary { cursor: pointer; list-style: none; display: inline-block; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #ffa898; padding: 4px 0; }
+.team-foto .bio summary::-webkit-details-marker { display: none; }
+.team-foto .bio summary::after { content: ' +'; }
+.team-foto .bio[open] summary::after { content: ' \2212'; }
+.team-foto .bio p { font-size: 15px; line-height: 1.5; opacity: .85; margin: 8px 0 0; }
