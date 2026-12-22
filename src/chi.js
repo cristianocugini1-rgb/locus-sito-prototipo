@@ -504,6 +504,22 @@ logo.addEventListener('pointermove', (e) => {
 logo.addEventListener('contextmenu', (e) => e.preventDefault());
 logo.addEventListener('dragstart', (e) => e.preventDefault());
 
+// 22/12: a pagina caricata, in un momento libero, si scaricano in silenzio l'ingresso (il logo "locus" porta lì) e i suoi file:
+// finiscono nella cache del browser, così dopo la dissolvenza non resta il nero in attesa del caricamento
+(window.requestIdleCallback || setTimeout)(async () => {
+  try {
+    const r = await fetch(logo.href);
+    const d = new DOMParser().parseFromString(await r.text(), 'text/html');
+    const visti = new Set([r.url]);
+    d.querySelectorAll('script[src], link[rel="stylesheet"][href], link[rel="modulepreload"][href]').forEach((e) => {
+      const u = new URL(e.getAttribute('src') || e.getAttribute('href'), r.url).href;
+      if (visti.has(u)) return;
+      visti.add(u);
+      const l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; document.head.appendChild(l);
+    });
+  } catch (e) { /* niente: l'ingresso si carica come prima */ }
+}, { timeout: 5000 });
+
 $$('[data-dissolve]').forEach((a) => {
   a.addEventListener('click', (e) => {
     e.preventDefault();
