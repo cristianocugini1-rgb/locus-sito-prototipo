@@ -723,3 +723,8 @@ body.in-stanza .pill-ingresso { opacity: 1; transform: none; pointer-events: aut
 .vai-stanza:hover i { transform: translateX(6px); }
 /* il titolo della stanza riceve il fuoco della tastiera all'apertura, senza cornice */
 .stanza-testa .display:focus { outline: none; }
+
+/* 22/12: in Incontra i numeri stanno in cima, prima dei format; il Futuro ha due riquadri (in attesa della Cameretta) */
+.numbers.numbers-su { margin-top: 0; margin-bottom: 10px; }
+.numbers-su + .source { margin-bottom: clamp(60px, 8vw, 110px); }
+.horizon { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
