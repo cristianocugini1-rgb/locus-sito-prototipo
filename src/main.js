@@ -1515,7 +1515,14 @@ function componiHero(a, s) {
   heroX = 0;
   if (!tEl || !sEl) return s;
   sEl.style.left = ''; sEl.classList.remove('salta-alto');
-  if (a < 1) return s; // in verticale resta l'impaginazione del telefono
+  if (a < 1) { // 22/12: telefono. La bolla sta a metà tra "Vai al sito" (in alto) e la scritta, senza toccarle
+    const pxU = (VH / 2) / (9 * tanV), sr = sEl.getBoundingClientRect();
+    const su = sr.bottom + 0.03 * VH, giu = tEl.offsetTop - 0.03 * VH; // banda libera, in pixel dall'alto
+    let R = 2.95 * s * pxU;
+    if (2 * R > giu - su) { const k = Math.max(0.6, (giu - su) / (2 * R)); s *= k; R *= k; }
+    heroY = (VH / 2 - (su + giu) / 2) / pxU;
+    return s;
+  }
   const W = innerWidth, pxU = (VH / 2) / (9 * tanV); // pixel per unità alla distanza della bolla
   const fine = tEl.offsetLeft + tEl.offsetWidth; // dove finisce la scritta
   const m = 0.06 * W, gap = Math.max(40, 0.045 * W), gapS = Math.max(36, 0.03 * W), sw = sEl.offsetWidth;
@@ -1545,9 +1552,8 @@ function fit() {
   camera.aspect = a;
   camera.updateProjectionMatrix();
   // 22/12 sera: in orizzontale la bolla non sta più ferma al centro ma nello spazio libero a destra della scritta
+  heroY = 0; // in verticale la ricalcola componiHero, a metà tra "Vai al sito" e la scritta
   hero.scale.setScalar(componiHero(a, a < 0.8 ? 0.8 : 1));
-  // 22/12: sul telefono L e bolla salgono un poco, così "Riempi il vuoto" sta sotto la bolla senza toccarla
-  heroY = a < 0.8 ? 0.35 : 0;
   // sul telefono le foto si stringono verso il centro, perché stiano nella vista
   const gs = clamp((2 * 10 * tanV * a * 0.96) / 13.5, 0.42, 1);
   gallery.scale.set(gs, gs, 1);
