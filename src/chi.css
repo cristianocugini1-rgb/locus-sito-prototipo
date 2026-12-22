@@ -845,3 +845,11 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-v
 .team-foto .bio summary::after { content: ' +'; }
 .team-foto .bio[open] summary::after { content: ' \2212'; }
 .team-foto .bio p { font-size: 15px; line-height: 1.5; opacity: .85; margin: 8px 0 0; }
+
+/* 22/12: da telefono almeno due persone per riga */
+@media (max-width: 640px) {
+  .team.team-foto { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
+  .team-foto figure { border-radius: 20px; }
+  .team-foto .bio-breve { font-size: 15px; }
+  .team.team-foto b { font-size: 16px; }
+}

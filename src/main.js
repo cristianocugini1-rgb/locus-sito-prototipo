@@ -325,6 +325,7 @@ const DOT = dotTexture();
 /* 1. APERTURA: la L di vetro rosso dentro la bolla                    */
 /* ------------------------------------------------------------------ */
 const hero = new THREE.Group();
+let pMenu = 1; // dove compare il menu in alto: lo fissa il primo anello
 let heroY = 0; // spostamento in alto di L e bolla sul telefono (si calcola insieme alle misure dello schermo)
 scene.add(hero);
 
@@ -2015,6 +2016,7 @@ function frame(time) {
       ? Math.min(seg(-d, 0.3, 2.5), i < RINGS.length - 1 ? 1 - seg(-d, 15, 17.5) : 1 - seg(p, 0.44, 0.48))
       : Math.min(seg(d, 14, 8), 1 - seg(d, 2, -1.5));
     showLayer(layers.r[i], vis);
+    if (i === 0 && vis > 0.3) pMenu = Math.min(pMenu, p); // il punto del percorso in cui compare "Conosci." 
     if (d < 16 && d > -2) mood = r.mood;
   });
   bloom.strength = 0.45 + RINGS.reduce((s, r) => s + r.flash, 0) * 0.35;
@@ -2105,8 +2107,8 @@ function frame(time) {
   const saltaV = gate.classList.contains('out') ? 0.75 * (1 - seg(p, 0.006, 0.03)) : 0;
   layers.salta.style.opacity = saltaV.toFixed(3);
   layers.salta.style.pointerEvents = saltaV > 0.3 ? 'auto' : 'none';
-  // 22/12: il menu in alto non sta sulla schermata della L, compare dal secondo schermo (gli anelli)
-  document.body.classList.toggle('oltre-hero', p > 0.05);
+  // 22/12: il menu in alto compare con il primo anello ("Conosci."), non appena sparisce la L (prima era p > 0.05)
+  document.body.classList.toggle('oltre-hero', p >= pMenu);
   if (p > 0.95) segnala('home', 'fine-percorso');
 
   /* suono: il colore cambia con la sezione e si apre con la velocità */
