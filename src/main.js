@@ -22,6 +22,14 @@ const seg = (p, a, b) => clamp((p - a) / (b - a));
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const win = (p, a, b, c, d) => Math.min(seg(p, a, b), 1 - seg(p, c, d));
 const isTouch = matchMedia('(hover: none)').matches;
+// 22/12: sul telefono la barra degli indirizzi compare e sparisce mentre si scorre, e ogni volta il browser cambia
+// altezza alla finestra: la scena si ridisegnava e "saltava". La scena usa allora l'altezza grande (barra nascosta,
+// 100lvh) e non si ricalcola se cambia solo l'altezza; si ricalcola quando cambia la larghezza (rotazione).
+const misuraLvh = document.createElement('div');
+misuraLvh.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100lvh;visibility:hidden;pointer-events:none';
+document.body.appendChild(misuraLvh);
+const altezzaScena = () => (isTouch ? Math.max(innerHeight, misuraLvh.offsetHeight || 0) : innerHeight);
+let VH = altezzaScena(), larghezzaScena = innerWidth;
 const small = Math.min(innerWidth, innerHeight) < 700;
 // versione leggera per i dispositivi deboli: meno grani, meno risoluzione, stesso racconto.
 // ?leggero la forza per le prove, ?pieno la toglie.
@@ -57,9 +65,9 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: !TEL_LEGGERO, powe
 // video integrata non ce la fa con bagliore e antialiasing; si disegna al massimo ~2,4 milioni di pixel e si allarga.
 // ?pixel=5000000 per provare altri tetti
 const PIXEL_MAX = Number(Q.get('pixel')) || (LEGGERO ? 1.4e6 : 2.4e6);
-const PR_TETTO = Math.sqrt(PIXEL_MAX / (innerWidth * innerHeight));
+const PR_TETTO = Math.sqrt(PIXEL_MAX / (innerWidth * VH));
 renderer.setPixelRatio(Math.min(devicePixelRatio, LEGGERO ? 1.5 : 2, Math.max(0.75, PR_TETTO)));
-renderer.setSize(innerWidth, innerHeight);
+renderer.setSize(innerWidth, VH);
 renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.toneMappingExposure = 1.05;
 
@@ -92,7 +100,7 @@ function studioEnv() {
 }
 scene.environment = studioEnv();
 
-const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 200);
+const camera = new THREE.PerspectiveCamera(45, innerWidth / VH, 0.1, 200);
 camera.position.set(0, 0, 9);
 
 scene.add(new THREE.AmbientLight('#ffd9c0', 0.25));
@@ -105,10 +113,10 @@ scene.add(rimLight);
 
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.45, 0.45, 0.9);
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, VH / 2), 0.45, 0.45, 0.9);
 composer.addPass(bloom);
 // sul telefono il bagliore si calcola a un quarto dei pixel invece che a metà: è già sfocato, la differenza non si vede
-if (TEL_LEGGERO) { const sz = bloom.setSize.bind(bloom); bloom.setSize = (w, h) => sz(w * 0.5, h * 0.5); bloom.setSize(innerWidth * renderer.getPixelRatio(), innerHeight * renderer.getPixelRatio()); }
+if (TEL_LEGGERO) { const sz = bloom.setSize.bind(bloom); bloom.setSize = (w, h) => sz(w * 0.5, h * 0.5); bloom.setSize(innerWidth * renderer.getPixelRatio(), VH * renderer.getPixelRatio()); }
 
 // effetti al passaggio dentro i cerchi, in prova: ?effetto=velo, ?effetto=onda, ?effetto=no; senza niente, tutti e due
 // dal 10/11: senza niente, velo trasparente e portale; ?effetto=velo, ?effetto=portale, ?effetto=no.
@@ -124,7 +132,7 @@ const LIQUIDO = new THREE.Vector3(0.26, 0.006, 0.003);
 
 // onda nell'aria: lo schermo si increspa per un attimo, un anello che parte dal centro e si allarga
 const ondaPass = new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, uK: { value: 1 }, uAmp: { value: 0 }, uAspect: { value: innerWidth / innerHeight } },
+  uniforms: { tDiffuse: { value: null }, uK: { value: 1 }, uAmp: { value: 0 }, uAspect: { value: innerWidth / VH } },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
   fragmentShader: /* glsl */ `
     uniform sampler2D tDiffuse; uniform float uK, uAmp, uAspect; varying vec2 vUv;
@@ -165,7 +173,7 @@ composer.addPass(sfocaPass);
 
 // riempi il vuoto: dopo il tuffo lo schermo è tutto smalto rosso, e si riapre dal centro con un bordo liquido
 const riapriPass = new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, uOpen: { value: 1 }, uTime: { value: 0 }, uAspect: { value: innerWidth / innerHeight }, uCol: { value: LIQUIDO.clone().multiplyScalar(1.15) } },
+  uniforms: { tDiffuse: { value: null }, uOpen: { value: 1 }, uTime: { value: 0 }, uAspect: { value: innerWidth / VH }, uCol: { value: LIQUIDO.clone().multiplyScalar(1.15) } },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
   fragmentShader: /* glsl */ `
     uniform sampler2D tDiffuse; uniform float uOpen, uTime, uAspect; uniform vec3 uCol; varying vec2 vUv;
@@ -202,7 +210,7 @@ const R_CODA = 0.009;          // raggio della coda dove si attacca alla testa
 const PASSO = 14;              // pixel tra un punto e l'altro: le capsule riempiono lo spazio in mezzo
 const bollaPass = new ShaderPass({
   uniforms: {
-    tDiffuse: { value: null }, uAsp: { value: innerWidth / innerHeight }, uN: { value: 0 },
+    tDiffuse: { value: null }, uAsp: { value: innerWidth / VH }, uN: { value: 0 },
     uEnv: { value: stanzaRT.texture },
     uP: { value: Array.from({ length: NB }, () => new THREE.Vector3()) },
   },
@@ -283,17 +291,17 @@ function aggiornaBolla(t) {
     const vita = Math.max(1 - (t - s.t0) / VITA_SCIA, 0);
     const testa = i === pts.length - 1;
     // la testa è la bolla piccola; la coda parte sottile e si assottiglia fino a sparire
-    u[i].set(s.x / innerWidth, 1 - s.y / innerHeight, testa ? R_TESTA * Math.pow(vita, 0.5) : R_CODA * Math.pow(vita, 1.1));
+    u[i].set(s.x / innerWidth, 1 - s.y / VH, testa ? R_TESTA * Math.pow(vita, 0.5) : R_CODA * Math.pow(vita, 1.1));
   }
   bollaPass.uniforms.uN.value = pts.length;
-  bollaPass.uniforms.uAsp.value = innerWidth / innerHeight;
+  bollaPass.uniforms.uAsp.value = innerWidth / VH;
   bollaPass.enabled = pts.length > 0;
 }
 
 composer.addPass(new OutputPass());
 // antialiasing alla fine della catena: senza, i bordi escono a scalini.
 // (l'antialiasing multisample va in conflitto con il bagliore su alcune schede video e fa sparire la scena)
-composer.addPass(new SMAAPass(innerWidth * renderer.getPixelRatio(), innerHeight * renderer.getPixelRatio()));
+composer.addPass(new SMAAPass(innerWidth * renderer.getPixelRatio(), VH * renderer.getPixelRatio()));
 
 /* ------------------------------------------------------------------ */
 /* texture tonda per i grani                                           */
@@ -1499,7 +1507,7 @@ function updateSparks(dt) {
 const TAN_V = Math.tan(THREE.MathUtils.degToRad(22.5));
 let tanV = TAN_V, focusScale = 1.05;
 function fit() {
-  const a = innerWidth / innerHeight;
+  const a = innerWidth / VH;
   // in verticale si allarga il campo finché la scena non sta in larghezza
   tanV = a < 1 ? Math.max(TAN_V, 0.31 / a) : TAN_V;
   camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(tanV));
@@ -1749,7 +1757,7 @@ function setPR(v) {
   pr = v;
   renderer.setPixelRatio(pr);
   composer.setPixelRatio(pr);
-  composer.setSize(innerWidth, innerHeight);
+  composer.setSize(innerWidth, VH);
   bUni.uPixel.value = pr;
 }
 const FIXED_Q = new URLSearchParams(location.search).has('fisso');
@@ -2107,10 +2115,13 @@ addEventListener('pageshow', (e) => {
 if (import.meta.env.DEV) window.__dbg = { scene, renderer, composer, backGlow, lMesh, lMat, bubble, setPR };
 
 addEventListener('resize', () => {
+  if (isTouch && innerWidth === larghezzaScena && altezzaScena() <= VH + 2) return; // solo la barra degli indirizzi: la scena resta ferma
+  VH = altezzaScena();
+  larghezzaScena = innerWidth;
   fit();
-  renderer.setSize(innerWidth, innerHeight);
-  composer.setSize(innerWidth, innerHeight);
-  bloom.resolution.set(innerWidth / 2, innerHeight / 2);
-  ondaPass.uniforms.uAspect.value = innerWidth / innerHeight;
-  riapriPass.uniforms.uAspect.value = innerWidth / innerHeight;
+  renderer.setSize(innerWidth, VH);
+  composer.setSize(innerWidth, VH);
+  bloom.resolution.set(innerWidth / 2, VH / 2);
+  ondaPass.uniforms.uAspect.value = innerWidth / VH;
+  riapriPass.uniforms.uAspect.value = innerWidth / VH;
 });
