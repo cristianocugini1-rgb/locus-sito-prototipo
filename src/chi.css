@@ -472,6 +472,12 @@ figcaption { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1
 .caffe-cifre a { min-width: 66px; padding: 14px 16px; text-align: center; border: 1px solid #fff; color: #fff; text-decoration: none; font-family: 'Anton', sans-serif; font-size: 22px; transition: background .3s, color .3s; }
 .caffe-cifre a:hover, .caffe-cifre a:focus-visible { background: #fff; color: var(--nero); }
 .caffe .caffe-nota { font-size: 13px; opacity: .6; }
+/* 5x1000: stesso riquadro del caffè, al posto delle cifre il codice fiscale da copiare */
+.cinque-cf { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.cinque-cf span { flex-basis: 100%; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+.cinque-cf b { font-family: 'Anton', sans-serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 46px); letter-spacing: .06em; user-select: all; }
+.cinque-copia { padding: 12px 18px; border: 1px solid #fff; background: none; color: #fff; font: inherit; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: background .3s, color .3s; }
+.cinque-copia:hover, .cinque-copia:focus-visible { background: #fff; color: var(--nero); }
 .join-form { display: grid; gap: 18px; padding: clamp(24px, 3vw, 44px); border: 1px solid rgba(245, 228, 203, .16); background: rgba(20, 4, 4, .6); backdrop-filter: blur(10px); }
 .join-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .join-form label { display: grid; gap: 6px; position: relative; }

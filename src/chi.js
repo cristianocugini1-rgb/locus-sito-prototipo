@@ -816,3 +816,10 @@ mf?.addEventListener('submit', async (e) => {
 
 /* 22/12, prova di leggibilità: ?rosso=chiaro usa #e25a40 (contrasto 4,95) al posto di #d0462e (3,9) per le scritte rosse */
 if (new URLSearchParams(location.search).get('rosso') === 'chiaro') document.documentElement.style.setProperty('--rosso-vivo', '#e25a40');
+
+/* 5x1000: il pulsante copia il codice fiscale e lo dice per due secondi */
+document.querySelectorAll('.cinque-copia').forEach((b) => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.cf); b.textContent = 'copiato'; }
+  catch { b.textContent = 'tienilo premuto per copiarlo'; }
+  setTimeout(() => { b.textContent = 'copia'; }, 2000);
+}));

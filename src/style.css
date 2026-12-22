@@ -198,7 +198,7 @@ html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent
 @media (max-width: 700px) {
   #topnav { left: 18px; right: 52px; top: calc(16px + env(safe-area-inset-top)); gap: 0; justify-content: space-between; }
   #topnav a { font-size: 10px; letter-spacing: .12em; }
-  #topnav a:nth-child(2) { display: none; }
+  #topnav a:nth-child(1) { display: none; } /* sul telefono il manifesto si raggiunge da chi-siamo */
   #sound { top: calc(20px + env(safe-area-inset-top)); right: 14px; }
   /* 22/12: da 12vh a 7,5vh, così "Riempi il vuoto" sta sotto la bolla e non ci si appoggia sopra */
   .hero { left: 7vw; right: 7vw; bottom: calc(7.5vh + env(safe-area-inset-bottom)); }
