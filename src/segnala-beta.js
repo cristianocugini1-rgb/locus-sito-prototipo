@@ -33,7 +33,7 @@ const a = document.createElement('a');
 a.className = 'segnala-beta';
 a.target = '_blank';
 a.rel = 'noopener';
-a.innerHTML = '<i aria-hidden="true"></i>Segnala Beta';
+a.innerHTML = '<i aria-hidden="true"></i>Segnala problema';
 a.setAttribute('aria-label', 'Segnala un problema o un\'idea sulla versione beta del sito');
 const aggiorna = () => { a.href = `${import.meta.env.BASE_URL}beta.html?pagina=${encodeURIComponent(pagina().replace(/ /g, '-'))}`; };
 aggiorna();
