@@ -802,11 +802,12 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-v
 .porta-mini { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 26px 34px; color: var(--crema); text-decoration: none; transition: background .5s; border-radius: 6px; }
 .porta-mini .nome { font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: clamp(24px, 2.2vw, 34px); line-height: 1; }
 .porta-mini .frase { font-family: 'EB Garamond', serif; font-style: italic; font-size: 18px; opacity: .8; }
-.porta-mini .pm { position: absolute; width: 26px; height: 26px; border: 0 solid #f3eeea; transition: translate .5s var(--ease); }
-.porta-mini .a1 { top: 0; left: 0; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 8px; }
-.porta-mini .a2 { top: 0; right: 0; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 8px; }
-.porta-mini .a3 { bottom: 0; left: 0; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 8px; }
-.porta-mini .a4 { bottom: 0; right: 0; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 8px; }
+/* 22/12 sera: angoli come quelli del logo, spigoli vivi e spessi (un terzo del braccio) */
+.porta-mini .pm { position: absolute; width: 28px; height: 28px; border: 0 solid #f3eeea; transition: translate .5s var(--ease); }
+.porta-mini .a1 { top: 0; left: 0; border-top-width: 9px; border-left-width: 9px; }
+.porta-mini .a2 { top: 0; right: 0; border-top-width: 9px; border-right-width: 9px; }
+.porta-mini .a3 { bottom: 0; left: 0; border-bottom-width: 9px; border-left-width: 9px; }
+.porta-mini .a4 { bottom: 0; right: 0; border-bottom-width: 9px; border-right-width: 9px; }
 .porta-mini:hover, .porta-mini:focus-visible { background: rgba(245, 228, 203, .06); }
 .porta-mini:hover .nome, .porta-mini:focus-visible .nome { color: #ffa898; }
 .porta-mini:hover .a1 { translate: -6px -6px; } .porta-mini:hover .a2 { translate: 6px -6px; }

@@ -1,20 +1,21 @@
-/* PROVA del 22/12/2026, solo in locale: le tre porte della home (Conosci, Incontra, Costruisci) come
-   riquadri con la foto, sullo stile dei format di Incontra, al posto delle parentesi.
-   Si accende con ?porte=quadri e resta accesa nella scheda (sessionStorage); ?porte=0 la spegne.
+/* Le tre porte di chi-siamo (Conosci, Incontra, Costruisci) come riquadri con la foto, sullo stile dei
+   format di Incontra, al posto delle parentesi 3D. Dal 22/12 sera sono accese per tutti;
+   ?porte=parentesi rimette le parentesi 3D (resta nella scheda), ?porte=quadri torna ai riquadri.
    Deve girare prima di chi.js: toglie gli angoli .ang, così le parentesi 3D non partono sulle porte. */
 
 const CHIAVE = 'locus-porte';
 const q = new URLSearchParams(location.search).get('porte');
-if (q === 'quadri') sessionStorage.setItem(CHIAVE, 'quadri');
-if (q === '0') sessionStorage.removeItem(CHIAVE);
+if (q === 'parentesi' || q === '0') sessionStorage.setItem(CHIAVE, 'parentesi');
+if (q === 'quadri') sessionStorage.removeItem(CHIAVE);
 
+const B = import.meta.env.BASE_URL;
 const FOTO = {
-  conosci: ['img/strada-parma.jpg', 'Il media, contro la frattura'],
-  incontra: ['img/evento-palco.jpg', 'I format, contro la solitudine'],
-  costruisci: ['img/tavoli-cibo.jpg', "Il modello, contro l'anestesia"],
+  conosci: [B + 'img/evento-palco.jpg', 'Il media, contro la frattura'],
+  incontra: [B + 'img/porta-incontra.jpg', 'I format, contro la solitudine'],
+  costruisci: [B + 'img/porta-costruisci.jpg', "Il modello, contro l'anestesia"],
 };
 
-if (sessionStorage.getItem(CHIAVE) === 'quadri') {
+if (sessionStorage.getItem(CHIAVE) !== 'parentesi') {
   document.documentElement.classList.add('porte-quadri');
   document.querySelectorAll('#scelta .porta').forEach((p) => {
     const [foto, riga] = FOTO[p.dataset.stanza] || [];
