@@ -471,10 +471,13 @@ if (L_BIANCA) {
 const corners = [];
 [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([sx, sy]) => {
   const g = new THREE.Group();
-  const h = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.05, 0.05), brMat);
-  const v = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.55, 0.05), brMat);
-  h.position.set(-sx * 0.25, 0, 0);
-  v.position.set(0, -sy * 0.25, 0);
+  // 22/12: spessore da 0,05 a 0,11 (richiesta di Cristiano, in due passi); ?parentesi= per provarne altri
+  const BR_SP = Number(new URLSearchParams(location.search).get('parentesi')) || 0.11;
+  const h = new THREE.Mesh(new THREE.BoxGeometry(0.55, BR_SP, BR_SP), brMat);
+  const v = new THREE.Mesh(new THREE.BoxGeometry(BR_SP, 0.55, BR_SP), brMat);
+  // 22/12: i bracci arrivano fino al bordo esterno dello spessore, così l'angolo è pieno e non ha la tacca
+  h.position.set(sx * (BR_SP / 2 - 0.275), 0, 0);
+  v.position.set(0, sy * (BR_SP / 2 - 0.275), 0);
   g.add(h, v);
   g.userData = { sx, sy };
   brackets.add(g);
