@@ -94,6 +94,7 @@ html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent
 }
 .go:hover { background: var(--crema); color: var(--nero); }
 .gos { display: flex; gap: 14px; margin-top: 40px; }
+.go-batt { display: inline-block; margin-top: 28px; }
 .gos .go { margin-top: 0; }
 
 /* ingresso */

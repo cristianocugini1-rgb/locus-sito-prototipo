@@ -361,6 +361,9 @@ const lMat = new THREE.MeshPhysicalMaterial({
 const L_ACCESA = Q.has('accesa') ? Q.get('accesa') !== '0' : (isTouch || innerWidth < innerHeight);
 // 21/12 pomeriggio: da 0,55 a 0,4 e poi a 0,32, Cristiano la voleva più scura sul telefono (sotto lo 0,3 si rischia di nuovo rosso su rosso)
 if (L_ACCESA) { lMat.emissive.set('#c0180c'); lMat.emissiveIntensity = 0.32; }
+// 22/12: la L di apertura in smalto BIANCO (osservazioni del direttivo), come le parentesi delle porte di Chi siamo.
+// ?l=rosso torna allo smalto rosso. La L ha un materiale suo (lBiancaMat): lMat resta rosso, e con lui angoli e cerchi che ne sono copie
+const L_BIANCA = Q.get('l') !== 'rosso' && Q.get('l') !== 'carta';
 // dall'11/11 in prova: la L di carta, la stessa carta rossa dei cigni (cotta in Blender, blender/carta-texture.py).
 // Spigoli netti, come un cartoncino piegato; niente riflessi dello studio.
 // Il 10/11 Cristiano ha preferito lo smalto: la carta resta solo per confronto, con ?l=carta.
@@ -382,7 +385,16 @@ const lCartaMat = L_CARTA ? (() => {
     emissive: '#ffffff', emissiveMap: map, emissiveIntensity: 0.08, flatShading: true,
   });
 })() : null;
-const lMesh = new THREE.Mesh(L_CARTA ? makeL(1) : makeL(), L_CARTA ? lCartaMat : lMat);
+const lBiancaMat = L_BIANCA ? (() => {
+  const b = lMat.clone();
+  b.color.set('#f2eeea');
+  b.sheenColor.set('#ffe6dc');
+  b.sheen = 0.25;
+  b.iridescence = 0.08;
+  b.emissive.set(0x000000); // sul rosso del fondo il bianco si vede da solo: niente luce da dentro
+  return b;
+})() : null;
+const lMesh = new THREE.Mesh(L_CARTA ? makeL(1) : makeL(), L_CARTA ? lCartaMat : L_BIANCA ? lBiancaMat : lMat);
 hero.add(lMesh);
 
 // controluce: un alone caldo dietro la L, che il vetro raccoglie e accende di rosso
@@ -420,6 +432,13 @@ brMat.clearcoatRoughness = 0.03;
 // la luce da dentro del telefono (L_ACCESA) resta solo sulla L: sugli angoli, col bagliore, tirava all'arancione
 brMat.emissive.set(0x000000);
 brMat.emissiveIntensity = 1;
+// 22/12: con la L bianca anche le parentesi del mirino sono bianche (richiesta di Cristiano); ?l=rosso le riporta rosse
+if (L_BIANCA) {
+  brMat.color.copy(lBiancaMat.color);
+  brMat.sheenColor.copy(lBiancaMat.sheenColor);
+  brMat.sheen = lBiancaMat.sheen;
+  brMat.iridescence = lBiancaMat.iridescence;
+}
 const corners = [];
 [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([sx, sy]) => {
   const g = new THREE.Group();
@@ -1500,7 +1519,8 @@ const gate = $('gate'), cursor = $('cursor'), veil = $('veil');
 const layers = {
   hero: $('l-hero'), salta: $('l-salta'), r: [$('l-r1'), $('l-r2'), $('l-r3')], gal: $('l-gal'), batt: $('l-batt'), end: $('l-end'),
 };
-const goLinks = [...document.querySelectorAll('.go')];
+const goLinks = [...document.querySelectorAll('.closing .go')];
+const goBatt = document.querySelector('.go-batt');
 $('l-salta').addEventListener('click', () => segnala('home', 'salta'));
 if (isTouch) document.querySelectorAll('[data-touch]').forEach((el) => { el.textContent = el.dataset.touch; });
 
@@ -2000,7 +2020,10 @@ function frame(time) {
     }
   }
   updateSparks(dt);
-  showLayer(layers.batt, win(p, 0.79, 0.83, 0.9, 0.93));
+  // 22/12: la scritta e il suo "Chi siamo" arrivano col Battistero che si forma (prima da 0,79): "deve comparire subito"
+  const battV = win(p, 0.72, 0.76, 0.9, 0.93);
+  showLayer(layers.batt, battV);
+  if (goBatt) goBatt.style.pointerEvents = battV > 0.6 ? 'auto' : 'none';
 
   /* apertura e chiusura */
   showLayer(layers.hero, gate.classList.contains('out') ? 1 - seg(p, 0.012, 0.05) : 0);
