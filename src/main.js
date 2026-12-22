@@ -392,6 +392,20 @@ const lBiancaMat = L_BIANCA ? (() => {
   b.sheen = 0.25;
   b.iridescence = 0.08;
   b.emissive.set(0x000000); // sul rosso del fondo il bianco si vede da solo: niente luce da dentro
+  // 22/12 sera: il bianco lucido specchiava le strisce dello studio a piena forza e il bagliore (bloom) le allargava:
+  // la L sembrava a chiazze, quasi sfocata, soprattutto sul telefono dove resta ferma. Smalto satinato: riflessi
+  // morbidi e deboli, niente velatura iridescente né sheen, così la superficie resta un bianco uniforme.
+  // ?l=lucida torna allo smalto di prima, per confronto
+  if (Q.get('l') !== 'lucida') {
+    b.roughness = 0.5;
+    b.clearcoat = 0.35;
+    b.clearcoatRoughness = 0.35;
+    b.specularIntensity = 0.35;
+    b.specularColor.set('#ffffff');
+    b.sheen = 0;
+    b.iridescence = 0;
+    b.envMapIntensity = 0.55;
+  }
   return b;
 })() : null;
 const lMesh = new THREE.Mesh(L_CARTA ? makeL(1) : makeL(), L_CARTA ? lCartaMat : L_BIANCA ? lBiancaMat : lMat);
