@@ -1506,6 +1506,37 @@ function updateSparks(dt) {
 /* ------------------------------------------------------------------ */
 const TAN_V = Math.tan(THREE.MathUtils.degToRad(22.5));
 let tanV = TAN_V, focusScale = 1.05;
+let heroX = 0; // spostamento a destra di L e bolla sugli schermi orizzontali (calcolato in componiHero)
+/* 22/12 sera, prima schermata senza menu: scritta a sinistra, bolla al centro dello spazio che resta, "Vai al sito"
+   subito dopo la bolla. Su un portatile la bolla al centro dello schermo copriva la fine di "Riempi il vuoto";
+   sugli schermi larghi restava vuota tutta la destra. Se non c'è posto la bolla si stringe (fino a 0,7). */
+function componiHero(a, s) {
+  const tEl = document.getElementById('l-hero'), sEl = document.getElementById('l-salta');
+  heroX = 0;
+  if (!tEl || !sEl) return s;
+  sEl.style.left = ''; sEl.classList.remove('salta-alto');
+  if (a < 1) return s; // in verticale resta l'impaginazione del telefono
+  const W = innerWidth, pxU = (VH / 2) / (9 * tanV); // pixel per unità alla distanza della bolla
+  const fine = tEl.offsetLeft + tEl.offsetWidth; // dove finisce la scritta
+  const m = 0.06 * W, gap = Math.max(40, 0.045 * W), gapS = Math.max(36, 0.03 * W), sw = sEl.offsetWidth;
+  const spazio = W - m - fine - gap; // da dopo la scritta al margine destro
+  let R = 2.95 * s * pxU; // raggio della bolla, bordo compreso
+  let resto = spazio - 2 * R - gapS - sw;
+  if (resto < 0) {
+    const k = (spazio - gapS - sw) / (2 * R);
+    if (k >= 0.7) { s *= k; R *= k; resto = 0; }
+    else { // non ci sta neanche stretta: "Vai al sito" va in alto a destra, come in verticale
+      sEl.classList.add('salta-alto');
+      const k2 = Math.min(1, spazio / (2 * R)); s *= k2; R *= k2; resto = spazio - 2 * R;
+      heroX = (fine + gap + resto / 2 + R - W / 2) / pxU;
+      return s;
+    }
+  }
+  const cx = fine + gap + resto / 2 + R; // il vuoto avanzato si divide a metà: tra scritta e bolla, e dopo "Vai al sito"
+  heroX = (cx - W / 2) / pxU;
+  sEl.style.left = Math.round(cx + R + gapS) + 'px';
+  return s;
+}
 function fit() {
   const a = innerWidth / VH;
   // in verticale si allarga il campo finché la scena non sta in larghezza
@@ -1513,7 +1544,8 @@ function fit() {
   camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(tanV));
   camera.aspect = a;
   camera.updateProjectionMatrix();
-  hero.scale.setScalar(a < 0.8 ? 0.8 : 1);
+  // 22/12 sera: in orizzontale la bolla non sta più ferma al centro ma nello spazio libero a destra della scritta
+  hero.scale.setScalar(componiHero(a, a < 0.8 ? 0.8 : 1));
   // 22/12: sul telefono L e bolla salgono un poco, così "Riempi il vuoto" sta sotto la bolla senza toccarla
   heroY = a < 0.8 ? 0.35 : 0;
   // sul telefono le foto si stringono verso il centro, perché stiano nella vista
@@ -1524,6 +1556,7 @@ function fit() {
   focusScale = Math.min((0.88 * W) / PW, (0.8 * H) / PH) / gs;
 }
 fit();
+document.fonts?.ready.then(fit); // la larghezza della scritta cambia quando arriva Anton
 
 /* ------------------------------------------------------------------ */
 /* scroll morbido e interfaccia                                        */
@@ -1853,7 +1886,7 @@ function frame(time) {
   /* 1. bolla e L */
   hero.visible = cz > -9;
   const leave = V2 ? ease(seg(p, 0.09, 0.21)) : ease(seg(p, 0.07, 0.2));
-  hero.position.set(leave * -1.5, heroY + leave * 6.5, -leave * 4);
+  hero.position.set(heroX + leave * -1.5, heroY + leave * 6.5, -leave * 4);
   hero.rotation.z = leave * 0.5;
   if (hero.visible) {
     if (p > 0.025) pop();

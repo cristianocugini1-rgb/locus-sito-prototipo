@@ -231,6 +231,8 @@ html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent
 .salta:hover { border-color: rgba(245, 228, 203, .9); }
 .salta:hover i { transform: translateX(6px); }
 /* in verticale non c'è spazio di fianco: sta sopra il titolo, in alto a destra della bolla */
+/* 22/12 sera: anche in orizzontale quando accanto alla bolla non c'è posto (classe da componiHero in main.js) */
+.salta.salta-alto { left: auto; right: 6vw; top: 11vh; margin-top: 0; font-size: 21px; }
 @media (max-aspect-ratio: 1/1) { .salta { left: auto; right: 6vw; top: 11vh; margin-top: 0; font-size: 21px; } }
 
 /* ingresso: la linea sottile si riempie mentre arrivano i modelli; "entra" compare quando è tutto pronto */
