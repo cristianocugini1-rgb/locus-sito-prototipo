@@ -821,3 +821,12 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-v
   .parentesi { grid-template-columns: 1fr 1fr; }
   .parentesi .porta:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 9px); }
 }
+/* 22/12: sul telefono le porte una per riga e più grandi (richiesta di Cristiano): a due per riga i nomi
+   restavano a 30 px, più piccoli del giorno dei prossimi eventi (40 px) */
+@media (max-width: 600px) {
+  .parentesi { grid-template-columns: 1fr; gap: 30px; max-width: 440px; }
+  .parentesi .porta:last-child { grid-column: auto; width: auto; justify-self: stretch; }
+  .porta { height: clamp(210px, 30svh, 260px); padding: 8% 10%; }
+  .porta .nome, .porta[data-stanza] .nome { font-size: clamp(44px, 13vw, 56px); }
+  .porta .frase { font-size: 17px; max-width: 26ch; margin-top: 12px; }
+}
