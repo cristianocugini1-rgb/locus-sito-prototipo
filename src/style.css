@@ -180,7 +180,9 @@ html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent
   position: fixed; top: 22px; right: 74px; z-index: 15; display: flex; gap: 26px;
   opacity: 0; transition: opacity 1.4s ease 1s;
 }
-.entered #topnav { opacity: 1; }
+/* 22/12: non sulla schermata della L, solo dal secondo schermo in poi (classe oltre-hero da main.js) */
+#topnav { pointer-events: none; transition: opacity .5s ease; }
+.entered.oltre-hero #topnav { opacity: 1; pointer-events: auto; transition: opacity .8s ease; }
 #topnav a {
   color: var(--crema); text-decoration: none; font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
   opacity: .7; position: relative; padding: 6px 0; transition: opacity .4s;

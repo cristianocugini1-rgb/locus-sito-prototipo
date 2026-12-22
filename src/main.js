@@ -2063,6 +2063,8 @@ function frame(time) {
   const saltaV = gate.classList.contains('out') ? 0.75 * (1 - seg(p, 0.006, 0.03)) : 0;
   layers.salta.style.opacity = saltaV.toFixed(3);
   layers.salta.style.pointerEvents = saltaV > 0.3 ? 'auto' : 'none';
+  // 22/12: il menu in alto non sta sulla schermata della L, compare dal secondo schermo (gli anelli)
+  document.body.classList.toggle('oltre-hero', p > 0.05);
   if (p > 0.95) segnala('home', 'fine-percorso');
 
   /* suono: il colore cambia con la sezione e si apre con la velocità */
