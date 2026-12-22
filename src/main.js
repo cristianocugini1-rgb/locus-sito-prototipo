@@ -317,6 +317,7 @@ const DOT = dotTexture();
 /* 1. APERTURA: la L di vetro rosso dentro la bolla                    */
 /* ------------------------------------------------------------------ */
 const hero = new THREE.Group();
+let heroY = 0; // spostamento in alto di L e bolla sul telefono (si calcola insieme alle misure dello schermo)
 scene.add(hero);
 
 // L con le grazie, disegnata a mano finché non arriva il logo originale
@@ -1505,6 +1506,8 @@ function fit() {
   camera.aspect = a;
   camera.updateProjectionMatrix();
   hero.scale.setScalar(a < 0.8 ? 0.8 : 1);
+  // 22/12: sul telefono L e bolla salgono un poco, così "Riempi il vuoto" sta sotto la bolla senza toccarla
+  heroY = a < 0.8 ? 0.35 : 0;
   // sul telefono le foto si stringono verso il centro, perché stiano nella vista
   const gs = clamp((2 * 10 * tanV * a * 0.96) / 13.5, 0.42, 1);
   gallery.scale.set(gs, gs, 1);
@@ -1842,7 +1845,7 @@ function frame(time) {
   /* 1. bolla e L */
   hero.visible = cz > -9;
   const leave = V2 ? ease(seg(p, 0.09, 0.21)) : ease(seg(p, 0.07, 0.2));
-  hero.position.set(leave * -1.5, leave * 6.5, -leave * 4);
+  hero.position.set(leave * -1.5, heroY + leave * 6.5, -leave * 4);
   hero.rotation.z = leave * 0.5;
   if (hero.visible) {
     if (p > 0.025) pop();

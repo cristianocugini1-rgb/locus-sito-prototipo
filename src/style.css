@@ -200,7 +200,9 @@ html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent
   #topnav a { font-size: 10px; letter-spacing: .12em; }
   #topnav a:nth-child(2) { display: none; }
   #sound { top: calc(20px + env(safe-area-inset-top)); right: 14px; }
-  .hero { left: 7vw; right: 7vw; bottom: calc(12vh + env(safe-area-inset-bottom)); }
+  /* 22/12: da 12vh a 7,5vh, così "Riempi il vuoto" sta sotto la bolla e non ci si appoggia sopra */
+  .hero { left: 7vw; right: 7vw; bottom: calc(7.5vh + env(safe-area-inset-bottom)); }
+  .hero .hint { margin-top: 14px; }
   .title { font-size: clamp(50px, 15vw, 80px); }
   .title.small { font-size: clamp(40px, 11vw, 64px); }
   .ring-label { left: 7vw; bottom: 14vh; }
