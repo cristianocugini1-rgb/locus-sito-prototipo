@@ -640,7 +640,7 @@ figcaption { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1
   background: radial-gradient(ellipse at 50% 50%, rgba(255, 120, 90, .34), rgba(208, 70, 46, .12) 45%, transparent 72%);
   opacity: 0; transform: scale(.85); transition: opacity .8s var(--ease), transform .8s var(--ease);
 }
-.porta .n { position: absolute; top: 9%; left: 0; right: 0; font-size: 12px; letter-spacing: .22em; opacity: .55; }
+.porta .n { position: absolute; top: calc(var(--iy, 0px) + 9%); /* 22/12: resta dentro gli angoli avvicinati */ left: 0; right: 0; font-size: 12px; letter-spacing: .22em; opacity: .55; }
 .porta .nome { font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: clamp(30px, 3.4vw, 58px); line-height: .92; transition: color .5s; }
 .porta .frase { font-family: 'EB Garamond', serif; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.3; margin-top: 16px; opacity: .75; max-width: 22ch; }
 .porta:hover::before, .porta:focus-visible::before { opacity: 1; transform: scale(1); }
@@ -650,8 +650,9 @@ figcaption { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1
 /* gli angoli: di solito sono disegnati in 3D (canvas #smalto) e questi restano invisibili a fare da guida;
    se il 3D non parte si vedono questi, in smalto disegnato */
 .ang {
-  --s: clamp(12px, 1.3vw, 20px); --r: calc(var(--s) * 1.9);
-  position: absolute; box-sizing: border-box; width: 30%; height: 26%;
+  /* 22/12: ridotte del 40% (richiesta di Cristiano); prima --s clamp(12px, 1.3vw, 20px), 30% x 26% */
+  --s: clamp(7px, .78vw, 12px); --r: calc(var(--s) * 1.9);
+  position: absolute; box-sizing: border-box; width: 18%; height: 15.6%;
   border: 0 solid #f3eeea; border-top-width: var(--s); border-left-width: var(--s); border-top-left-radius: var(--r);
   filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .55)) drop-shadow(0 0 16px rgba(208, 70, 46, .3));
   transition: translate .8s var(--ease);
@@ -659,10 +660,11 @@ figcaption { font-family: 'EB Garamond', serif; font-style: italic; font-size: 1
 .ang::after, .ang b { content: ''; position: absolute; pointer-events: none; box-sizing: border-box; border: 0 solid; }
 .ang::after { top: -6px; left: -6px; width: calc(100% + 6px); height: calc(100% + 6px); border-top-width: 6px; border-left-width: 6px; border-color: rgba(25, 0, 0, .6); border-top-left-radius: calc(var(--r) - var(--s) + 6px); filter: blur(2px); }
 .ang b { top: calc(var(--s) * -.62); left: calc(var(--s) * -.62); width: calc(100% + var(--s) * .62); height: calc(100% + var(--s) * .62); border-top-width: calc(var(--s) * .32); border-left-width: calc(var(--s) * .32); border-color: rgba(255, 80, 48, .45); border-top-left-radius: calc(var(--r) * .7); filter: blur(2px); }
-.ang.a1 { top: 0; left: 0; }
-.ang.a2 { top: 0; right: 0; transform: scaleX(-1); }
-.ang.a3 { bottom: 0; left: 0; transform: scaleY(-1); }
-.ang.a4 { bottom: 0; right: 0; transform: scale(-1, -1); }
+/* --ix e --iy: di quanto gli angoli entrano verso le parole (calcolati in src/chi.js, avvicinaAngoli) */
+.ang.a1 { top: var(--iy, 0px); left: var(--ix, 0px); }
+.ang.a2 { top: var(--iy, 0px); right: var(--ix, 0px); transform: scaleX(-1); }
+.ang.a3 { bottom: var(--iy, 0px); left: var(--ix, 0px); transform: scaleY(-1); }
+.ang.a4 { bottom: var(--iy, 0px); right: var(--ix, 0px); transform: scale(-1, -1); }
 .porta:hover .a1, .porta:focus-visible .a1 { translate: -12px -12px; }
 .porta:hover .a2, .porta:focus-visible .a2 { translate: 12px -12px; }
 .porta:hover .a3, .porta:focus-visible .a3 { translate: -12px 12px; }

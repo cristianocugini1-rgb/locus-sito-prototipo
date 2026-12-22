@@ -107,7 +107,7 @@ export function avviaSmalto({ margineAlto = () => 22 } = {}) {
   // un angolo a forma di L estrusa, come la L del logo: lato lungo in verticale, curva esterna morbida
   const geometrie = new Map();
   function geometria(w, h) {
-    const s = Math.max(16, Math.min(28, w * 0.2)); // spessore (21/12: raddoppiato, Cristiano li trovava sottili)
+    const s = Math.max(9.6, Math.min(16.8, w * 0.2)); // spessore (21/12: raddoppiato; 22/12: tutto l'angolo ridotto del 40%, prima 16-28)
     const chiave = `${Math.round(w)}x${Math.round(h)}`;
     if (geometrie.has(chiave)) return geometrie.get(chiave);
     const b = s * 0.3; // la smussatura allarga il profilo: lo disegno più stretto della stessa misura

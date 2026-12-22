@@ -61,6 +61,35 @@ const vistaIngresso = $('.vista-ingresso');
 const passaggio = $('#passaggio');
 // gli angoli in 3D nello smalto della L; se il WebGL non parte restano quelli disegnati in CSS
 const smalto = avviaSmalto({ margineAlto: () => nav.getBoundingClientRect().bottom + 14 });
+// 22/12: gli angoli si avvicinano alle parole del 30% (richiesta di Cristiano). Misuro lo spazio vuoto tra il bordo
+// della porta e il testo vero (nome e frase, non le loro scatole) e sposto gli angoli verso dentro del 30% di quello spazio;
+// gli angoli 3D seguono da soli, perché leggono la posizione degli angoli HTML.
+const VICINE = 0.3;
+function avvicinaAngoli() {
+  // la stessa misura per tutte le porte (la più piccola), così le tre cornici restano uguali
+  const porte = [...document.querySelectorAll('#scelta .porta')];
+  let gx = Infinity, gy = Infinity;
+  porte.forEach((p) => {
+    const r = p.getBoundingClientRect();
+    if (!r.width) return;
+    let t = Infinity, b = -Infinity, l = Infinity, d = -Infinity;
+    p.querySelectorAll('.nome, .frase').forEach((el) => {
+      const rg = document.createRange(); rg.selectNodeContents(el);
+      for (const q of rg.getClientRects()) { t = Math.min(t, q.top); b = Math.max(b, q.bottom); l = Math.min(l, q.left); d = Math.max(d, q.right); }
+    });
+    if (t === Infinity) return;
+    gx = Math.min(gx, l - r.left, r.right - d);
+    gy = Math.min(gy, t - r.top, r.bottom - b);
+  });
+  if (gx === Infinity) return;
+  porte.forEach((p) => {
+    p.style.setProperty('--ix', `${(VICINE * Math.max(0, gx)).toFixed(1)}px`);
+    p.style.setProperty('--iy', `${(VICINE * Math.max(0, gy)).toFixed(1)}px`);
+  });
+}
+avvicinaAngoli();
+document.fonts?.ready.then(avvicinaAngoli);
+addEventListener('resize', avvicinaAngoli);
 let stanzaOra = null; // la stanza aperta; null = l'ingresso
 let inCorso = false;
 function stanzaDi(el) { return el?.closest?.('.stanza')?.dataset.stanza || null; }
