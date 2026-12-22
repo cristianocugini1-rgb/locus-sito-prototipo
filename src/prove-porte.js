@@ -53,7 +53,7 @@ if (sessionStorage.getItem(CHIAVE) !== 'parentesi') {
     }
     .porte-quadri .porta:hover .ph, .porte-quadri .porta:focus-visible .ph { opacity: .62; transform: scale(1); }
     .porte-quadri .porta:hover { border-color: rgba(245, 228, 203, .4); }
-    .porte-quadri .porta .n { top: 26px; left: 30px; right: auto; }
+    .porte-quadri .porta .n { display: none; }
     .porte-quadri .porta .riga { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: #ffa898; margin-bottom: 12px; }
     .porte-quadri .porta .frase { max-width: 28ch; }
     .porte-quadri .porta .entra { margin-top: 22px; display: inline-flex; gap: 10px; align-items: center; font-size: 12px; letter-spacing: .25em; text-transform: uppercase; opacity: .75; transition: opacity .5s, gap .6s var(--ease); }
