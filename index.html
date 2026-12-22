@@ -22,6 +22,19 @@
        invece di restare fermi sull'ingresso con "entra" spento -->
   <script>try { if (!document.createElement('canvas').getContext('webgl2')) location.replace('chi-siamo.html'); } catch (e) { location.replace('chi-siamo.html'); }</script>
   <link rel="stylesheet" href="/src/style.css" />
+  <!-- 22/12: mentre si guarda l'introduzione si scaricano in silenzio la pagina Chi siamo e i suoi file, così dopo la dissolvenza
+       non resta il nero in attesa del caricamento (finiscono nella cache del browser, non vengono eseguiti) -->
+  <script>
+    addEventListener('load', () => (window.requestIdleCallback || setTimeout)(async () => {
+      try {
+        const r = await fetch('chi-siamo.html');
+        const d = new DOMParser().parseFromString(await r.text(), 'text/html');
+        const url = new Set([r.url]);
+        d.querySelectorAll('script[src], link[rel="stylesheet"][href], link[rel="modulepreload"][href]').forEach((e) => url.add(new URL(e.getAttribute('src') || e.getAttribute('href'), r.url).href));
+        url.forEach((u) => { if (u !== r.url) { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; document.head.appendChild(l); } });
+      } catch (e) { /* niente: la pagina si carica come prima */ }
+    }, { timeout: 4000 }));
+  </script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Locus","description":"Cultura urbana e comunità a Parma. Un media, una comunità, una voce per gli under 35.","url":"https://cristianocugini1-rgb.github.io/locus-sito-prototipo/","logo":"https://cristianocugini1-rgb.github.io/locus-sito-prototipo/img/logo-locus-bianco.png","email":"locus.parma@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Parma","addressCountry":"IT"},"sameAs":["https://www.instagram.com/locus_parma"]}</script>
 </head>
 <body>

@@ -131,9 +131,13 @@ function passa(id, { da = null, sezione = null, storia = true } = {}) {
     anim = passaggio.animate({ opacity: [0, 1] }, { duration: 450, easing: 'ease-out' });
   }
   const dalla = stanzaOra;
-  anim.onfinish = () => {
+  anim.onfinish = async () => {
     mostra(id);
     salta(sezione || (id ? null : $('#scelta')));
+    // 22/12: il cambio di stanza (display, layout, immagini) è un lavoro pesante sul telefono. Prima la dissolvenza in uscita
+    // partiva subito e si mangiava lo scatto: schermo scuro fermo, poi tutto di colpo. Ora si aspetta che la stanza sia
+    // disegnata sotto il velo e che le sue scritte abbiano già cominciato a comparire, e solo dopo il velo si alza.
+    await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
     if (storia) {
       const url = sezione ? '#' + sezione.id : id ? '#' + id : location.pathname + location.search;
       history.pushState({ stanza: id }, '', url);

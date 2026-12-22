@@ -87,6 +87,8 @@ function trama() {
 }
 export const PORCELLANA = Q.get('costruisci') === 'porcellana';
 
+// 22/12/2026: pagine, fili e cigni più chiari del 40% (colore e luce propria moltiplicati; i valori sopra 1 li gestisce il tone mapping)
+const SCHIARITA = 1.4;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -153,7 +155,7 @@ export function creaMondi(scene, { ringZ, small }) {
   const NF = small ? 20 : 34;
   const nuovaPagina = (pg) => new THREE.MeshStandardMaterial({
     map: stampaPagina(pg), roughness: 0.85, metalness: 0, side: THREE.DoubleSide,
-    emissive: '#5a4a3c', emissiveIntensity: 0.35, transparent: true, opacity: 0,
+    emissive: '#5a4a3c', emissiveIntensity: 0.35 * SCHIARITA, color: new THREE.Color(SCHIARITA, SCHIARITA, SCHIARITA), transparent: true, opacity: 0,
   });
   // si stampa quando il carattere del libro è pronto, altrimenti uscirebbe in Georgia
   const pronto = document.fonts ? document.fonts.load('400 27px "EB Garamond"').catch(() => {}) : Promise.resolve();
@@ -176,8 +178,8 @@ export function creaMondi(scene, { ringZ, small }) {
   const fili = new THREE.Group();
   scene.add(fili);
   const filoMat = FILO_ORO
-    ? new THREE.MeshStandardMaterial({ color: '#dcb05a', metalness: 1, roughness: 0.28, emissive: '#7a5414', transparent: true, opacity: 0 })
-    : new THREE.MeshPhysicalMaterial({ color: '#b3121a', metalness: 0.05, roughness: 0.38, sheen: 1, sheenColor: new THREE.Color('#ff9a8a'), sheenRoughness: 0.35, emissive: '#3a0204', transparent: true, opacity: 0 });
+    ? new THREE.MeshStandardMaterial({ color: new THREE.Color('#dcb05a').multiplyScalar(SCHIARITA), metalness: 1, roughness: 0.28, emissive: '#7a5414', emissiveIntensity: SCHIARITA, transparent: true, opacity: 0 })
+    : new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#b3121a').multiplyScalar(SCHIARITA), metalness: 0.05, roughness: 0.38, sheen: 1, sheenColor: new THREE.Color('#ff9a8a'), sheenRoughness: 0.35, emissive: '#3a0204', emissiveIntensity: SCHIARITA, transparent: true, opacity: 0 });
   // coppie di fili: i due fili di ogni coppia arrivano da lati opposti, si cercano e si chiudono in un nodo stretto.
   // Il nodo è un trifoglio: ogni filo ne disegna metà, e ognuno finisce dove è entrato l'altro.
   // I nodi stanno attorno al percorso a profondità diverse e si stringono uno dopo l'altro, mentre ti avvicini.
@@ -251,9 +253,9 @@ export function creaMondi(scene, { ringZ, small }) {
   // Niente riflessi dello studio e niente lucido: è quello che la faceva sembrare plastificata.
   // Un velo di peluria (sheen) sui bordi, come le fibre della carta controluce.
   const origamiMat = new THREE.MeshPhysicalMaterial({
-    color: '#ffffff', roughness: 1, metalness: 0, envMapIntensity: 0.12, specularIntensity: 0.15,
+    color: new THREE.Color(SCHIARITA, SCHIARITA, SCHIARITA), roughness: 1, metalness: 0, envMapIntensity: 0.12, specularIntensity: 0.15,
     sheen: 0.5, sheenRoughness: 0.9, sheenColor: new THREE.Color('#ff9c8c'),
-    flatShading: true, side: THREE.DoubleSide, emissive: '#ffffff', emissiveIntensity: 0.07, transparent: true, opacity: 0,
+    flatShading: true, side: THREE.DoubleSide, emissive: '#ffffff', emissiveIntensity: 0.07 * SCHIARITA, transparent: true, opacity: 0,
   });
   const NC = 7;
   loader.load(`${MODELLI}cigno.glb`, (gltf) => {
