@@ -81,7 +81,7 @@
           <i class="ang a1"><b></b></i><i class="ang a2"><b></b></i><i class="ang a3"><b></b></i><i class="ang a4"><b></b></i>
           <span class="n">04</span>
           <span class="nome">Trova il tuo posto</span>
-          <span class="frase">I contatti di Locus, la newsletter, Instagram e il modo più rapido per scriverci.</span>
+          <span class="frase">I contatti di Locus, la newsletter e il modo più rapido per scriverci.</span>
         </button>
       </div>
     </section>
@@ -119,6 +119,28 @@
           <a class="vai-stanza" href="#costruisci">Entra in Costruisci <i>&rarr;</i></a>
         </article>
       </div>
+    </section>
+    <!-- I CAROSELLI (22/12): gli ultimi caroselli di Locus, da sfogliare. src/caroselli.js, dati in public/caroselli.json -->
+    <section id="caroselli" class="block insta car-sez" data-tone="1">
+      <div class="insta-head">
+        <div>
+          <p class="kicker" data-r>Il media</p>
+          <h2 class="title" data-split>Gli ultimi caroselli.</h2>
+        </div>
+      </div>
+      <p class="lead narrow" data-r>Ogni carosello prende un tema che tocca chi vive a Parma e lo racconta con i dati. Tocca una copertina per sfogliarlo.</p>
+      <div class="strip" id="car-strip" aria-label="Gli ultimi caroselli di Locus"></div>
+    </section>
+    <!-- INSTAGRAM (dal 22/12 in Conosci, prima in Trova il tuo posto) -->
+    <section id="instagram" class="block insta" data-tone="1">
+      <div class="insta-head">
+        <div>
+          <p class="kicker" data-r>Gli ultimi post</p>
+          <h2 class="title" data-split>@locus_parma</h2>
+        </div>
+        <a class="follow" data-r href="https://www.instagram.com/locus_parma/" target="_blank" rel="noopener"><span>Seguici su Instagram</span><i>↗</i></a>
+      </div>
+      <div class="strip" id="strip" aria-label="Gli ultimi post di Instagram"></div>
     </section>
     <!-- IL MANIFESTO: anteprima; il testo intero sta in manifesto.html (src/manifesto.js, costante MANIFESTO). Se cambiano i titoli dei capitoli, cambiarli anche qui -->
     <section id="manifesto" class="block manif" data-tone="1">
@@ -338,7 +360,7 @@
         <a class="torna-ingresso" href="#scelta">&larr; Torna all'ingresso</a>
         <p class="kicker">Stanza 4 di 4</p>
         <h2 class="display">Trova il tuo posto</h2>
-        <p class="lead">I contatti di Locus, la newsletter, Instagram e il modo più rapido per scriverci.</p>
+        <p class="lead">I contatti di Locus, la newsletter e il modo più rapido per scriverci.</p>
       </header>
     <!-- CONTATTI -->
     <section id="contatti" class="block contacts" data-tone="0">
@@ -375,7 +397,6 @@
       </div>
     </section>
 
-    <!-- INSTAGRAM -->
     <!-- NEWSLETTER: le iscrizioni entrano nella tabella newsletter di Supabase (src/chi.js) -->
     <section id="newsletter" class="block nl" data-tone="1">
       <p class="kicker" data-r>Newsletter</p>
@@ -391,16 +412,6 @@
           <p class="form-msg" id="nl-msg" aria-live="polite"></p>
         </form>
       </div>
-    </section>
-    <section id="instagram" class="block insta" data-tone="1">
-      <div class="insta-head">
-        <div>
-          <p class="kicker" data-r>Gli ultimi post</p>
-          <h2 class="title" data-split>@locus_parma</h2>
-        </div>
-        <a class="follow" data-r href="https://www.instagram.com/locus_parma/" target="_blank" rel="noopener"><span>Seguici su Instagram</span><i>↗</i></a>
-      </div>
-      <div class="strip" id="strip" aria-label="Gli ultimi post di Instagram"></div>
     </section>
       <nav class="stanza-altre" aria-label="le stanze di Locus">
         <span>Le stanze</span>
@@ -458,5 +469,6 @@
   <!-- prova del menu a due livelli, solo con ?menu=due -->
   <script type="module" src="/src/menu-unico.js"></script>
   <script type="module" src="/src/chi.js"></script>
+  <script type="module" src="/src/caroselli.js"></script>
 </body>
 </html>

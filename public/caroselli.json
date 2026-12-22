@@ -1,0 +1,54 @@
+{
+ "nota": "Ultimi caroselli di @locus_parma (sezione media di Conosci). Immagini in public/caroselli/<id>/, originali in prove-media/caroselli-originali. Aggiornati a mano il 22/12/2026.",
+ "caroselli": [
+  {
+   "id": "DhGKXGdgo-9",
+   "titolo": "Scade il 31 dicembre",
+   "data": "2026-12-18",
+   "slide": 20,
+   "link": "https://www.instagram.com/locus_parma/p/DhGKXGdgo-9/"
+  },
+  {
+   "id": "Dgzh4gDArBO",
+   "titolo": "L'artista di Sanremo ridisegna il logo di Parma",
+   "data": "2026-12-11",
+   "slide": 8,
+   "link": "https://www.instagram.com/locus_parma/p/Dgzh4gDArBO/"
+  },
+  {
+   "id": "DgkFXwSEbl-",
+   "titolo": "Sotto l'albero, il conto",
+   "data": "2026-12-05",
+   "slide": 9,
+   "link": "https://www.instagram.com/locus_parma/p/DgkFXwSEbl-/"
+  },
+  {
+   "id": "DgPi7CEAtHr",
+   "titolo": "Il regalo più caro è il biglietto",
+   "data": "2026-11-27",
+   "slide": 9,
+   "link": "https://www.instagram.com/locus_parma/p/DgPi7CEAtHr/"
+  },
+  {
+   "id": "DgKb5lngiaK",
+   "titolo": "La violenza invisibile",
+   "data": "2026-11-25",
+   "slide": 20,
+   "link": "https://www.instagram.com/locus_parma/p/DgKb5lngiaK/"
+  },
+  {
+   "id": "Df680iLgqc9",
+   "titolo": "Multe a Parma: sicurezza o bancomat?",
+   "data": "2026-11-19",
+   "slide": 10,
+   "link": "https://www.instagram.com/locus_parma/p/Df680iLgqc9/"
+  },
+  {
+   "id": "DfnTcBcoSde",
+   "titolo": "Un figlio? Sì. Ma non adesso.",
+   "data": "2026-11-11",
+   "slide": 10,
+   "link": "https://www.instagram.com/locus_parma/p/DfnTcBcoSde/"
+  }
+ ]
+}

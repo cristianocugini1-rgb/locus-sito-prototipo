@@ -20,10 +20,10 @@ const PRIMO = [
   ['Manifesto', null],
 ];
 const SECONDO = {
-  conosci: [['La risposta', 'cosa'], ['Il manifesto', 'manifesto'], ['Squadra', 'squadra']],
+  conosci: [['La risposta', 'cosa'], ['Caroselli', 'caroselli'], ['Instagram', 'instagram'], ['Il manifesto', 'manifesto'], ['Squadra', 'squadra']],
   incontra: [['Format', 'format'], ['Calendario', 'eventi'], ['In arrivo', 'futuro']],
   costruisci: [['Come si entra', 'come-si-entra'], ['Tessera', 'tesserati']],
-  posto: [['Scrivici', 'contatti'], ['Newsletter', 'newsletter'], ['Instagram', 'instagram']],
+  posto: [['Scrivici', 'contatti'], ['Newsletter', 'newsletter']],
 };
 
 if (sessionStorage.getItem(CHIAVE) === 'due') {
