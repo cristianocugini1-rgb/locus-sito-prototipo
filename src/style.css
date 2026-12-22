@@ -100,7 +100,11 @@ html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent
 /* ingresso */
 #gate {
   position: fixed; inset: 0; z-index: 20;
-  background: var(--nero);
+  /* 22/12: stesso rosso del fondo animato (fondo-rosso.js), così nel mezzo secondo prima che parta non si vede un viola */
+  background:
+    radial-gradient(circle at 82% 22%, #400605 0%, rgba(33, 6, 5, 0) 55%),
+    radial-gradient(circle at 50% 50%, #380605 0%, rgba(33, 6, 5, 0) 45%),
+    #210605;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   transition: opacity 1.6s ease, visibility 1.6s;
 }
