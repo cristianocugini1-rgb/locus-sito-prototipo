@@ -185,8 +185,8 @@ html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent
   opacity: 0; transition: opacity 1.4s ease 1s;
 }
 /* 22/12: non sulla schermata della L, solo dal secondo schermo in poi (classe oltre-hero da main.js) */
-#topnav { pointer-events: none; transition: opacity .5s ease; }
-.entered.oltre-hero #topnav { opacity: 1; pointer-events: auto; transition: opacity .8s ease; }
+/* 22/12 sera: su richiesta di Cristiano il menu in alto non compare mai nella prima pagina (si entra nel sito con "Vai al sito") */
+#topnav { display: none; }
 #topnav a {
   color: var(--crema); text-decoration: none; font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
   opacity: .7; position: relative; padding: 6px 0; transition: opacity .4s;
