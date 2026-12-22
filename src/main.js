@@ -31,6 +31,9 @@ const LEGGERO = Q.has('leggero') || (!Q.has('pieno') && (isTouch ? (cores <= 6 |
 // chi ha chiesto al sistema meno movimento: niente rollio, niente sfocatura, movimenti più calmi
 const MENO_MOTO = matchMedia('(prefers-reduced-motion: reduce)').matches || Q.has('calmo');
 const smallQ = small || LEGGERO;
+// 22/12: sul telefono 25 visite su 33 finivano alla risoluzione minima. Tre alleggerimenti solo per il telefono
+// (scorrimento nativo, niente antialiasing doppio, bagliore a metà risoluzione); ?telefono=prima li toglie, per confronto
+const TEL_LEGGERO = isTouch && Q.get('telefono') !== 'prima';
 // versione 2 (12/11, in prova, solo in locale): ?versione=2. All'apertura c'è solo la bolla, la L compare quando
 // la bolla scoppia; al posto dei tre cerchi ci sono le parentesi del logo, i quattro angoli del mirino attorno a locus
 const V2 = Q.get('versione') === '2';
@@ -48,7 +51,8 @@ const COL = {
 /* renderer, scena, camera                                             */
 /* ------------------------------------------------------------------ */
 const canvas = document.getElementById('gl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+// sul telefono l'antialiasing del canvas lavorava per niente: l'immagine arriva già finita dagli effetti, e i bordi li liscia SMAA
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !TEL_LEGGERO, powerPreference: 'high-performance' });
 // tetto di pixel disegnati (12/11 sera): sugli schermi larghi (es. 2752x1152 a 125%, 5 milioni di pixel) una scheda
 // video integrata non ce la fa con bagliore e antialiasing; si disegna al massimo ~2,4 milioni di pixel e si allarga.
 // ?pixel=5000000 per provare altri tetti
@@ -103,6 +107,8 @@ const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.45, 0.45, 0.9);
 composer.addPass(bloom);
+// sul telefono il bagliore si calcola a un quarto dei pixel invece che a metà: è già sfocato, la differenza non si vede
+if (TEL_LEGGERO) { const sz = bloom.setSize.bind(bloom); bloom.setSize = (w, h) => sz(w * 0.5, h * 0.5); bloom.setSize(innerWidth * renderer.getPixelRatio(), innerHeight * renderer.getPixelRatio()); }
 
 // effetti al passaggio dentro i cerchi, in prova: ?effetto=velo, ?effetto=onda, ?effetto=no; senza niente, tutti e due
 // dal 10/11: senza niente, velo trasparente e portale; ?effetto=velo, ?effetto=portale, ?effetto=no.
@@ -1524,16 +1530,17 @@ const PAG_LUNGA = TRATTI.reduce((s, [a, b, k]) => s + (b - a) * PAG * k, 0);
 const percorso = (r) => { const t = TRATTI.find((x) => r <= x[4]) || TRATTI.at(-1); return lerp(t[0], t[1], seg(r, t[3], t[4])); };
 const scrollDi = (q) => { const t = TRATTI.find((x) => q <= x[1]) || TRATTI.at(-1); return lerp(t[3], t[4], seg(q, t[0], t[1])); };
 document.getElementById('scroll').style.height = `${PAG_LUNGA}svh`;
-const lenis = new Lenis({ lerp: 0.07, smoothWheel: true, syncTouch: true, syncTouchLerp: 0.075 });
+// sul telefono lo scorrimento resta quello del sistema: con syncTouch lo muoveva il sito a ogni fotogramma, e quando
+// i fotogrammi calavano anche il dito sembrava impastato. La scena segue comunque la posizione dello scorrimento
+const lenis = new Lenis({ lerp: 0.07, smoothWheel: true, syncTouch: !TEL_LEGGERO, syncTouchLerp: 0.075 });
 lenis.stop();
 document.body.classList.add('locked');
 
 const $ = (id) => document.getElementById(id);
 const gate = $('gate'), cursor = $('cursor'), veil = $('veil');
 const layers = {
-  hero: $('l-hero'), salta: $('l-salta'), r: [$('l-r1'), $('l-r2'), $('l-r3')], gal: $('l-gal'), batt: $('l-batt'), end: $('l-end'),
+  hero: $('l-hero'), salta: $('l-salta'), r: [$('l-r1'), $('l-r2'), $('l-r3')], gal: $('l-gal'), batt: $('l-batt'),
 };
-const goLinks = [...document.querySelectorAll('.closing .go')];
 const goBatt = document.querySelector('.go-batt');
 $('l-salta').addEventListener('click', () => segnala('home', 'salta'));
 if (isTouch) document.querySelectorAll('[data-touch]').forEach((el) => { el.textContent = el.dataset.touch; });
@@ -2035,7 +2042,8 @@ function frame(time) {
   }
   updateSparks(dt);
   // 22/12: la scritta e il suo "Chi siamo" arrivano col Battistero che si forma (prima da 0,79): "deve comparire subito"
-  const battV = win(p, 0.72, 0.76, 0.9, 0.93);
+  // 22/12: senza la chiusura, "Il nostro posto" e "Chi siamo" restano fino in fondo
+  const battV = seg(p, 0.72, 0.76);
   showLayer(layers.batt, battV);
   if (goBatt) goBatt.style.pointerEvents = battV > 0.6 ? 'auto' : 'none';
 
@@ -2044,10 +2052,7 @@ function frame(time) {
   const saltaV = gate.classList.contains('out') ? 0.75 * (1 - seg(p, 0.006, 0.03)) : 0;
   layers.salta.style.opacity = saltaV.toFixed(3);
   layers.salta.style.pointerEvents = saltaV > 0.3 ? 'auto' : 'none';
-  const endV = seg(p, 0.92, 0.96); // dall'11/11 un po' prima (era 0,94 a 0,985): "Chi siamo" arriva prima
-  showLayer(layers.end, endV);
-  if (endV > 0.6) segnala('home', 'fine-percorso');
-  goLinks.forEach((l) => { l.style.pointerEvents = endV > 0.6 ? 'auto' : 'none'; });
+  if (p > 0.95) segnala('home', 'fine-percorso');
 
   /* suono: il colore cambia con la sezione e si apre con la velocità */
   if (p > 0.47 && p < 0.76) mood = 0.6;
